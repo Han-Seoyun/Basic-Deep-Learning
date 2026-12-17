@@ -42,7 +42,7 @@ class SemanticRetryTests(unittest.TestCase):
             self.assertEqual(api.call_count,2)
             retry=json.loads((archive/'semantic_retry_request.json').read_bytes())
             self.assertEqual((retry['model'],retry['reasoning_effort'],retry['max_tokens']),
-                             (gate.MODEL,'max',8000))
+                             (gate.MODEL,'max',49152))
             packet=json.loads(retry['messages'][1]['content'])
             self.assertEqual(packet['manuscript_sha256'],gate._digest(self.data))
             self.assertIn('experiment/source_review/course_evidence.json',packet['evidence']['support'])

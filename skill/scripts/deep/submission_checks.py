@@ -105,7 +105,7 @@ def instructions(facts, citations):
         "개요와 결론까지 2,596은 활성 기준 통과, GNINA 투입은 2,509개, 집계는 2,507개로 구분한다. "
         "유사도 0.40에서 활성 목적 순서를 AttentiveFP, ExtraTrees, 평균, 최솟값으로 두면 최초 Pareto 우선 결과는 1/1/1/1개, 유사도 우선은 15/16/16/15개다. 후속은 각각 7/6/7/8개와 8/7/8/8개다. "
         "모델의 시험 성능과 문헌의 결과를 분리하고, 적용 범위는 경험적 오차로 해석한다. 최초 선별 표는 최초 선별 결과에 둔다. "
-        "표의 caption과 필요한 추가 열 및 해석은 직접 작성한다. 나머지 표와 그림은 필요에 따라 구성한다. "
+        "표의 caption과 필요한 추가 열 및 해석은 직접 작성한다. resource_profile과 domain_validation 그림을 각각 한 번 넣는다. 비교는 그림과 표로, 판단은 짧은 평서문으로 쓴다. 나머지 도표는 필요에 따라 구성한다. "
         "최초 표의 데이터베이스 통계와 생성 요청은 참고값이다. 합산 입력은 처리 행과 유효 구조다. "
         "후속 표는 서로 겹치는 평가 집단이다. 81개에서 65개를 선정하며 256개는 별도 진단이다. "
         "본문은 표의 숫자 나열을 줄이고 비교 이유와 의사결정을 설명한다.\n"
@@ -480,25 +480,40 @@ def check_course_claims(blocks, facts, errors, warnings):
             cnn = course.get("CNNscore", {})
             if not cnn or not re.search(r"CNNscore", sentence, re.I):
                 continue
-            higher_after = re.search(
-                r"(?:높|상회|초과)[^.!?\d]{0,28}?(\d{1,4})\s*개", sentence, re.I)
-            higher_before = re.search(
-                r"(\d{1,4})\s*개(?:의\s*)?(?:구조|화합물|분자).{0,18}(?:CNNscore.{0,12})?(?:가|이)?\s*(?:더\s*)?(?:높|상회|초과)",
-                sentence, re.I)
-            higher = higher_after or higher_before
-            if higher is None:
-                continue
-            count = int(higher.group(1))
-            all_scope = bool(re.search(r"(?:전체|all\s+valid|GNINA[- ]?retained|2,?507)", sentence, re.I))
-            front_scope = bool(re.search(r"(?:Pareto|front|433)", sentence, re.I))
-            if all_scope ^ front_scope:
-                expected = cnn["higher_all"] if all_scope else cnn["higher_front"]
-                if count != expected:
-                    scope = "전체 GNINA-retained" if all_scope else "six-objective Pareto set"
-                    errors.append(f"{where} — {scope} CNNscore 상위 개수 불일치. 기준 {expected}")
-            elif not all_scope and not front_scope:
-                warnings.append(
-                    f"{where} — CNNscore 상위 {count}개의 비교 집합(전체 {cnn['all_valid']}개 또는 Pareto {cnn['front']}개) 명시")
+            # A sentence may state both population counts in comma-separated
+            # clauses.  Evaluate each explicit claim separately so a later,
+            # negated reference to Pareto membership cannot relabel an earlier
+            # five-item comparison list as the full Pareto count.
+            for clause in re.split(r"(?<!\d),(?!\d)|;|\b(?:whereas|while)\b", sentence):
+                higher_after = re.search(
+                    r"(?:높|상회|초과)[^.!?\d]{0,28}?(\d{1,4})\s*개", clause, re.I)
+                higher_before = re.search(
+                    r"(\d{1,4})\s*개(?:의\s*)?(?:구조|화합물|분자).{0,18}(?:CNNscore.{0,12})?(?:가|이)?\s*(?:더\s*)?(?:높|상회|초과)",
+                    clause, re.I)
+                scoped_count = re.search(r"(?:중|of)\s*(\d{1,4})\s*개", clause, re.I)
+                higher = higher_after or higher_before or scoped_count
+                if higher is None:
+                    continue
+                count = int(higher.group(1))
+                all_scope = bool(re.search(
+                    r"(?:전체|all\s+valid|GNINA[- ]?retained|2,?507)", clause, re.I))
+                front_scope = bool(re.search(r"(?:Pareto|front|433)", clause, re.I))
+                if all_scope ^ front_scope:
+                    expected = cnn["higher_all"] if all_scope else cnn["higher_front"]
+                    if count != expected:
+                        scope = "전체 GNINA-retained" if all_scope else "six-objective Pareto set"
+                        errors.append(
+                            f"{where} — {scope} CNNscore 상위 개수 불일치. 기준 {expected}")
+                elif not all_scope and not front_scope:
+                    if not re.search(
+                        r"(?:비교|예시|목록)\s*(?:물질|화합물|구조)|"
+                        r"(?:comparison|example|listed)\s+(?:compound|molecule|structure)",
+                        clause,
+                        re.I,
+                    ):
+                        warnings.append(
+                            f"{where} — CNNscore 상위 {count}개의 비교 집합"
+                            f"(전체 {cnn['all_valid']}개 또는 Pareto {cnn['front']}개) 명시")
 
 
 

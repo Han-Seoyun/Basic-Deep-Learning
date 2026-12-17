@@ -145,13 +145,14 @@ def final_approval(run,doc):
         'such as overview or sections[2].paragraphs[0], a space, then the error and evidence. '
         'Report optional refinements in rationale only. Never repeat the document.')
     system=policy+'\n'+system
-    request=dict(model=model,reasoning_effort='max',temperature=0,max_tokens=8000,
+    request=dict(model=model,reasoning_effort='max',temperature=0,max_tokens=24000,
                  messages=[dict(role='system',content=system),
                            dict(role='user',content=json.dumps(packet,ensure_ascii=False,separators=(',',':')))])
     expected=list(range(1,page['page_count']+1))
     deadline=time.monotonic()+180
     for turn in range(2):
         if turn:
+            request['max_tokens']=49152
             request['messages'][0]['content'] += (
                 ' Previous verdict was incomplete. Send a concise JSON verdict only, covering all measured pages.')
         save(run/'final_request.json',request)
@@ -159,7 +160,7 @@ def final_approval(run,doc):
             data=json.dumps(request,ensure_ascii=False).encode(),
             headers={'Authorization':'Bearer '+os.environ['UPSTAGE_API_KEY'].strip(),'Content-Type':'application/json'})
         try:
-            with urllib.request.urlopen(req,timeout=max(1,int(deadline-time.monotonic()))) as stream:
+            with urllib.request.urlopen(req,timeout=max(1,int((deadline-time.monotonic())*(1 if turn else 0.65)))) as stream:
                 raw=stream.read()
             (run/'final_response.json').write_bytes(raw)
             result=json.loads(raw)
@@ -274,6 +275,25 @@ def reserve(audit, fingerprint, fresh=False):
     return archive
 
 
+def error_document(archive, attempted):
+    """An operational receipt only. No model claims, credentials or exception details."""
+    from docx import Document
+    from docx.shared import Pt
+    destination = ROOT/'report'/f'오류_{archive.name}_재현기록.docx'
+    destination.parent.mkdir(parents=True,exist_ok=True)
+    doc = Document()
+    doc.core_properties.author = 'Reproduction harness'
+    doc.styles['Normal'].font.size = Pt(11)
+    doc.add_heading('재현 실행 오류 기록', 0)
+    doc.add_paragraph('연구 원고 미확보 · 제출 미승인')
+    doc.add_paragraph('실행 번호 ' + archive.name)
+    doc.add_paragraph('Solar 요청 전송을 시도했다.' if attempted else '요청 전 준비 단계에서 중단됐다.')
+    doc.add_paragraph('보존할 수 있는 연구 원고가 없어 실행 상태만 기록했다.')
+    with destination.open('xb') as stream:
+        doc.save(stream)
+    return destination
+
+
 def record_delivery(archive, **delivery):
     """Keep delivery.json authoritative. Preserve preparation stages separately."""
     if delivery.get('status') not in ('approved','pending','no_complete_docx'):
@@ -282,6 +302,22 @@ def record_delivery(archive, **delivery):
     if delivery.get('approved',False) is not approved:
         raise ValueError('Conflicting delivery and approval')
     delivery.update(approved=approved,visual_review_completed=False)
+    if archive.parent.resolve() == (ROOT/'experiment/report_audit').resolve():
+        if delivery['status']=='no_complete_docx':
+            try:
+                receipt=error_document(archive,(archive/'api_started').is_file())
+                delivery.update(diagnostic_file=receipt.name,diagnostic_sha256=digest(receipt))
+                print('오류 기록 DOCX (연구 원고 미확보):',receipt,flush=True)
+            except Exception as exc:
+                delivery['diagnostic_error']=type(exc).__name__
+        if delivery['status']=='pending':
+            for checkpoint in (archive/'runs').glob('*/checkpoint.json'):
+                try:
+                    record=read(checkpoint)
+                    if record.get('sha256')==delivery.get('sha256'):
+                        delivery.update(partial=bool(record.get('partial')),attempt=record['attempt'])
+                except (ValueError, OSError, KeyError, AttributeError):
+                    continue
     # A terminal record is more important than optional state mirroring.
     save(archive/'delivery.json',delivery)
     state_errors=[]
@@ -338,12 +374,20 @@ def main():
     if not args.generate:
         subprocess.run([sys.executable,'-B','skill/scripts/test_isolated_replay.py'],cwd=ROOT,check=True)
         return
-    if not os.environ.get('UPSTAGE_API_KEY','').strip():
-        raise SystemExit('Set UPSTAGE_API_KEY in the environment before --generate')
-    from skill_integrity import check_skill
-    from recover_derived import RECOVERABLE
-    check_skill(ROOT,recoverable=RECOVERABLE)
-    archive=reserve(ROOT/'experiment'/'report_audit',digest(ROOT/'experiment/reproduction.json'),args.fresh)
+    audit_root=ROOT/'experiment'/'report_audit'
+    try:
+        if not os.environ.get('UPSTAGE_API_KEY','').strip():
+            raise ValueError('Set UPSTAGE_API_KEY in the environment before --generate')
+        from skill_integrity import check_skill
+        from recover_derived import RECOVERABLE
+        check_skill(ROOT,recoverable=RECOVERABLE)
+        manifest_digest=digest(ROOT/'experiment/reproduction.json')
+    except Exception as exc:
+        failed=audit_root/datetime.now(KST).strftime('%Y%m%d_%H%M%S_%f')
+        failed.mkdir(parents=True)
+        record_delivery(failed,status='no_complete_docx',reason=str(exc),retryable_before_paid=True)
+        raise
+    archive=reserve(audit_root,manifest_digest,args.fresh)
     pending=ROOT/'report'/('검증대기_'+archive.name+'_SolarMini45.docx')
     print('Audit:',archive,flush=True)
     api_start_marker=archive/'api_started'
@@ -391,6 +435,10 @@ def main():
                 if checks:
                     save(archive/'last_feedback.json',read(max(checks,key=lambda f:f.stat().st_mtime_ns)))
                 reason=str(exc)
+                if checks:
+                    latest=read(archive/'last_feedback.json')
+                    if latest.get('errors'):
+                        reason=f"{latest.get('stage','audit')} · {len(latest['errors'])}건 · {latest['errors'][0]}"
                 blocked=list((work/'report/runs').glob('*/layout_blocked.json'))
                 if blocked:
                     reason=read(blocked[0])['reason']

@@ -65,7 +65,7 @@ def _asset_key(path):
     return folder,re.sub('[-_]','',name)
 
 
-def normalize(data,allowed,catalog):
+def normalize(data,allowed,catalog, *, repair_figures=False):
     doc=copy.deepcopy(data)
     if not isinstance(doc,dict) or not isinstance(doc.get('sections'),list):
         return doc
@@ -83,14 +83,22 @@ def normalize(data,allowed,catalog):
                for g,n in groups for it in g for v in [it.get('after_paragraph',n)]):
             continue
         ordered=[sorted(g,key=lambda t:t.get('after_paragraph',n)) for g,n in groups]
-        if all(g==o for (g,_),o in zip(groups,ordered)):
+        fix_numbers = repair_figures and kind == 'figures'
+        if not fix_numbers and all(g==o for (g,_),o in zip(groups,ordered)):
             continue
         tags=[re.match(label+r'\s*(\d+)\s*[.]',t.get('caption','')) for group in ordered for t in group]
-        if any(m is None for m in tags) or sorted(int(m[1]) for m in tags)!=list(range(1,len(tags)+1)):
+        if not tags or any(m is None for m in tags):
+            continue
+        numbers = [int(m[1]) for m in tags]
+        if min(numbers) < 1 or len(set(numbers)) != len(numbers):
+            continue
+        if not fix_numbers and sorted(numbers) != list(range(1, len(tags)+1)):
             continue
         ids={m[1]:str(i) for i,m in enumerate(tags,1)}
         pattern=re.compile(r'(?<![가-힣A-Za-z])('+label+r'\s*)(\d+)(?!\d)')
         fields=list(_fields(doc))
+        if any(m[2] not in ids for obj,key in fields for m in pattern.finditer(obj[key])):
+            continue
         # A range (표 2–4) or cell cross-reference cannot be remapped safely here.
         if any(re.search(label+r'\s*\d+\s*[-~–,·]\s*\d',o[k]) for o,k in fields):
             continue

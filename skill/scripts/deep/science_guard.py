@@ -284,6 +284,56 @@ def _has_stage_count(sentences: list[tuple[str, str]], value: Any,
     )
 
 
+def _check_generation_metrics(body: str, sections: list[dict[str, Any]],
+                              comparison: dict[str, Any], errors: list[str]) -> None:
+    """Accept the pinned comparison figure while rejecting explicit wrong prose."""
+    figure_path = "experiment/validation_figures/matched_sampling.png"
+    registered = sum(
+        figure.get("path") == figure_path
+        for section in sections[:-1]
+        for figure in section.get("figures", [])
+    ) == 1
+    aliases = {
+        "IntDiv": r"IntDiv|내부\s*다양성",
+        "parent_similarity": r"모화합물(?:\s*평균)?\s*유사도|parent[\s_]*similarity",
+    }
+    method_pattern = re.compile(r"\bprior(?![a-z])|Mol2Mol", re.I)
+    metric_pattern = re.compile("|".join(f"(?P<{key}>{pattern})" for key,pattern in aliases.items()), re.I)
+
+    def compare(method, metric, number):
+        expected = comparison[method][metric]
+        if not _close(number, expected):
+            errors.append(f"과학 계약 — {method} {metric} 수치 불일치. 기준 {expected}")
+
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", body):
+        labels = list(method_pattern.finditer(sentence))
+        methods = ["prior" if label.group().lower() == "prior" else "Mol2Mol" for label in labels]
+        for index, label in enumerate(labels):
+            end = labels[index+1].start() if index+1 < len(labels) else len(sentence)
+            segment = sentence[label.end():end]
+            metrics = list(metric_pattern.finditer(segment))
+            for j, metric in enumerate(metrics):
+                # Never attribute the next metric's value to the preceding label.
+                tail = segment[metric.end():metrics[j+1].start() if j+1 < len(metrics) else None]
+                values = re.findall(r"(?<![\d.])0\.\d+(?!\d)", tail)
+                if not values:
+                    continue
+                if (index == 1 and len(set(methods)) == len(methods) == 2
+                        and re.search(r"각각\s*0\.", tail) and len(values) >= 2):
+                    for name, value in zip(methods, values):
+                        compare(name, metric.lastgroup, value)
+                else:
+                    compare(methods[index], metric.lastgroup, values[0])
+    if registered:
+        return
+    for method in ("prior", "Mol2Mol"):
+        for metric, metric_pattern in aliases.items():
+            _required_number(
+                body, [method, metric_pattern], comparison[method][metric],
+                f"{method} {metric}", errors, 120,
+            )
+
+
 def check(blocks: list[tuple[str, str]], sections: list[dict[str, Any]],
           facts: dict[str, Any], errors: list[str]) -> None:
     """Append deterministic scientific errors to ``errors``."""
@@ -366,11 +416,7 @@ def check(blocks: list[tuple[str, str]], sections: list[dict[str, Any]],
         labels = [row["model"].replace("_mean", ""), row["protocol"].replace("_", r".{0,15}")]
         _required_number(body, labels, row["pooled_RMSE"],
                          f"{row['protocol']} {row['model']} RMSE", errors, 140)
-    gen = c["generation_comparison"]
-    for method in ("prior", "Mol2Mol"):
-        for metric in ("IntDiv", "parent_similarity"):
-            _required_number(body, [method, metric if metric == "IntDiv" else r"모화합물.{0,12}유사도|parent similarity"],
-                             gen[method][metric], f"{method} {metric}", errors, 120)
+    _check_generation_metrics(body, sections, c["generation_comparison"], errors)
 
     # Reject statistical interpretations that the saved design cannot support.
     for loc, sent in sentences:
@@ -408,12 +454,16 @@ def check(blocks: list[tuple[str, str]], sections: list[dict[str, Any]],
         assay_leakage_claim = re.search(
             r"assay.{0,70}(?:누출|leakage).{0,25}(?:입증|확인|증명)", sent, re.I
         )
+        assay_leakage_denied = re.match(
+            r"(?:하지(?:는)?\s*(?:않|못)|된\s*것이\s*아니|했다고\s*볼\s*수\s*없)",
+            sent[assay_leakage_claim.end():] if assay_leakage_claim else "", re.I
+        )
         assay_causal_claim = re.search(
             r"(?:차이|성능\s*(?:저하|상승)).{0,90}"
             r"(?:assay.{0,35})?(?:정보\s*전달|공유\s*분자).{0,35}"
             r"(?:차단|제거|방지).{0,18}(?:결과|때문|원인)", sent, re.I
         )
-        if assay_leakage_claim or assay_causal_claim:
+        if (assay_leakage_claim and not assay_leakage_denied) or assay_causal_claim:
             errors.append(loc + " — assay 분할 비교는 분할 변경에 따른 일반화 성능 민감도로 해석")
         if re.search(r"redocking.{0,50}(?:protocol|프로토콜).{0,25}(?:재현성).{0,15}(?:확인|입증|검증)", sent, re.I):
             errors.append(loc + " — 세 seed redocking은 pose recovery consistency로 해석")
@@ -427,7 +477,12 @@ def check(blocks: list[tuple[str, str]], sections: list[dict[str, Any]],
             errors.append(loc+" — CHEMBL5952135는 사후 비교 대상")
         if re.search(r"(?:입체중심|stereocenter)\s*[2-9]개|고리 질소\s*[124-9]개",sent,re.I) and "CHEMBL4931814" in sent:
             errors.append(loc+" — 주 후보의 입체중심 및 질소 원자 수 오류")
-        if re.search(r"(?:선별|적용)\s*순서.{0,25}(?:차이.{0,5}크지 않|영향.{0,5}없|같다)",sent):
+        if re.search(
+            r"(?:선별|적용)\s*순서.{0,35}(?:"
+            r"차이.{0,8}크지\s*않|영향.{0,8}없|"
+            r"(?:결과|후보\s*수|통과\s*수|효과).{0,12}(?:같|동일))",
+            re.sub(r"(?:표|그림)\s*\d+\s*(?:와|과)\s*같", "", sent),
+        ):
             errors.append(loc+" — 선별 순서 효과는 최초 1개 대 15~16개")
     # The conclusion cannot silently change the frozen decision.
     conclusion = _plain(" ".join(sections[-2].get("paragraphs", [])))
@@ -446,7 +501,9 @@ def check(blocks: list[tuple[str, str]], sections: list[dict[str, Any]],
     def linked(a, b):
         return any(re.search(a, line, re.I) and re.search(b, line, re.I)
                    for line in re.split(r"(?<=[.!?])\s+|\n+", conclusion))
-    if not (linked(objective, changes)
+    objective_effect = linked(objective, changes) or linked(
+        objective, r"바꾸(?:면|었을 때).{0,60}(?:CHEMBL\d+|대안|우선 후보)")
+    if not (objective_effect
             and linked(order, r"(?:유사도|후보\s*(?:수|개수)|similarity|candidate counts?)")
             and linked(order, changes+r"|(?<!\d)(?:15|16)(?!\d)")):
         errors.append("과학 계약 — 결론에 목적 및 선별 순서 민감도 누락")

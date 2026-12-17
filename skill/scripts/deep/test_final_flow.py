@@ -164,10 +164,26 @@ class FinalFlow(unittest.TestCase):
                 self.assertEqual(launch.call_args.args[0][-2:],[str(root/'skill/scripts/run_submission.py'),'--generate'])
         env=dict(os.environ)
         env.pop('UPSTAGE_API_KEY',None)
-        proc=subprocess.run([sys.executable,'-B',str(root/'skill/scripts/reproduce.py'),'--generate'],
-                            cwd=root/'skill',capture_output=True,env=env)
-        self.assertNotEqual(proc.returncode,0)
-        self.assertIn(b'UPSTAGE_API_KEY',proc.stderr)
+        # Exercise the missing-key branch in a disposable project only.
+        import shutil
+        from docx import Document
+        with tempfile.TemporaryDirectory() as folder:
+            fixture = Path(folder)
+            scripts = fixture/'skill/scripts'
+            scripts.mkdir(parents=True)
+            for name in ('reproduce.py','run_submission.py','workspace_space.py'):
+                shutil.copyfile(root/'skill/scripts'/name,scripts/name)
+            proc=subprocess.run([sys.executable,'-B',str(scripts/'reproduce.py'),'--generate'],
+                                cwd=fixture/'skill',capture_output=True,env=env)
+            self.assertNotEqual(proc.returncode,0)
+            self.assertIn(b'UPSTAGE_API_KEY',proc.stderr)
+            record, = (fixture/'experiment/report_audit').glob('*/delivery.json')
+            status = json.loads(record.read_bytes())
+            self.assertEqual(status['status'],'no_complete_docx')
+            self.assertFalse(status['approved'])
+            self.assertNotIn('file',status)
+            receipt = Document(fixture/'report'/status['diagnostic_file'])
+            self.assertIn('연구 원고 미확보',receipt.paragraphs[1].text)
         self.assertEqual(json.loads((root/'experiment/reproduction.json').read_bytes())['workflow'],'skill/SKILL.md')
         guide=(root/'skill/SKILL.md').read_text('utf8')
         self.assertIn('첨부 자료로 보고서 재현',guide)

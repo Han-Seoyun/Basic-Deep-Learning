@@ -180,10 +180,13 @@ class CitationPatchTests(unittest.TestCase):
 
 
 class ReplayAndBudgetTests(unittest.TestCase):
-    def test_dynamic_output_limit_is_bounded(self):
+    def test_max_reasoning_and_patch_share_the_output_limit(self):
         req = local_edits.request(draft(), {'errors': ['절 1 표 1 자료 1 열 2 오류']}, bundle())
-        self.assertEqual(12000, req['max_tokens'])
-        self.assertLessEqual(req['max_tokens'], 32768)
+        self.assertEqual(65536, req['max_tokens'])
+        retry = local_edits.retry_truncated(req, 81920)
+        self.assertEqual(81920, retry['max_tokens'])
+        self.assertEqual(retry['messages'][1], req['messages'][1])
+        self.assertEqual(req['reasoning_effort'], retry['reasoning_effort'])
 
     def test_replay_normalizes_full_document_after_patch(self):
         data = draft()

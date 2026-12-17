@@ -128,7 +128,8 @@ def bundle(manifest_path=None):
         facts['course'] = json.loads(evidence)['experiment/source_review/course_evidence.json']
         if inherited['instructions'].count(policy)!=1:
             raise ValueError('Solar policy missing or duplicated in projected instructions')
-        verified = {'facts': facts, 'citations': sources, 'solar_policy':policy,
+        verified = {'required_figures': edits.required_figures(figures),
+                    'facts': facts, 'citations': sources, 'solar_policy':policy,
                     'solar_policy_sha256':hashlib.sha256(policy.encode()).hexdigest()}
     return {**verified, 'instructions': inherited['instructions'], 'evidence': evidence,
             'hashes': hashes, 'figures': figures, 'missing_roles': sorted(REQUIRED - roles)}
@@ -311,6 +312,14 @@ def solar_document(content):
 
 def build_request(b):
     final_rules = checks.instructions(b['facts'], b['citations']) if 'facts' in b else ''
+    if b.get('required_figures'):
+        final_rules += ('\n필수 그림은 각각 한 번씩 figures 배열에 넣는다. 계산 비용 문단 뒤 resource_profile, '
+                        '적용 범위 문단 뒤 domain_validation을 배치하고 캡션과 해석을 모두 쓴다. '
+                        '사용할 정확한 경로 ' + json.dumps(b['required_figures'], ensure_ascii=False) +
+                        '\nIntDiv를 쓴 그림의 캡션이나 해석에 MOSES 원 논문의 번호를 직접 연결한다. '
+                        'REINVENT4와 함께 설명하면 두 출처를 모두 인용한다. 실제 참고문헌 번호를 확인한다. '
+                        '생성 비교 그림에 같은 수치가 있으면 해석에 방향과 의미를 적는다. '
+                        '평서문과 짧은 문단으로 쓰고 수치 비교는 그림과 표에 모은다.')
     return {'model': MODEL, 'temperature': 0, 'max_tokens': PROFILE['draft_tokens'], 'reasoning_effort': 'max',
             'messages': [{'role': 'system', 'content': b['instructions'] + (
                 '\nPrioritize a complete, renderable first draft within the response budget. Return one JSON object. Include a Korean overview before sections. '
@@ -394,7 +403,8 @@ def repair_request(b, draft, findings, attempt):
 
 
 def normalize(data,b):
-    return structure.normalize(data,b.get('figures',[]),b.get('citations',{}))
+    return structure.normalize(data,b.get('figures',[]),b.get('citations',{}),
+                               repair_figures=bool(b.get('required_figures')))
 
 
 def replay_document(folder,b):
@@ -430,15 +440,33 @@ def _response_findings(result, b):
             'warnings': []}, 'invalid_json'
 
 
-def checkpoint(run, b, result, attempt, target):
-    """Persist only this run's complete Solar response, before any QA request."""
+def checkpoint(run, b, result, attempt, target, *, recover=False):
+    """Keep the best complete manuscript, or its longest recoverable Solar fragment."""
     choice = result['choices'][0]
-    if result['model'] != MODEL or choice['finish_reason'] != 'stop':
+    if result['model'] != MODEL:
         return
-    data = normalize(solar_document(choice['message']['content']),b)
-    if not data.get('title') or not data.get('sections') or not any(
-            s.get('paragraphs') for s in data['sections']):
-        return
+    previous = run/'checkpoint.json'
+    content = choice.get('message', {}).get('content') or ''
+    if recover:
+        if not content:
+            return
+        if target.exists() and (not previous.is_file() or not json.loads(previous.read_bytes()).get('partial')):
+            return
+        data = _module('partial_output').extract(content)
+        if not data:
+            return
+        data = normalize(data, b)
+        if previous.is_file() and target.exists():
+            saved = json.loads(previous.read_bytes())
+            if len(json.dumps(data,ensure_ascii=False)) <= saved.get('recovered_chars',0):
+                return
+    else:
+        if choice['finish_reason'] != 'stop':
+            return
+        data = normalize(solar_document(content), b)
+        if not data.get('title') or not data.get('sections') or not any(
+                s.get('paragraphs') for s in data['sections']):
+            return
     from docx import Document
     from docx.shared import Cm, Pt
     try:
@@ -519,8 +547,8 @@ def checkpoint(run, b, result, attempt, target):
                         doc.add_paragraph(item['interpretation']).paragraph_format.keep_together=True
         write(run/'attempts'/str(attempt)/'layout_warning.json',warning)
     doc.core_properties.author='Upstage Solar Mini 4.5'
-    doc.sections[0].header.paragraphs[0].add_run('검증 대기 · 제출 승인 전').bold=True
-    previous=run/'checkpoint.json'
+    label = '부분 원고 · 응답 중단 또는 형식 오류 · 검증 대기' if recover else '검증 대기 · 제출 승인 전'
+    doc.sections[0].header.paragraphs[0].add_run(label).bold=True
     source_hash=digest(run/'attempts'/str(attempt)/'response.json')
     tmp=target.with_suffix(f'.{attempt}.part')
     with tmp.open('xb') as stream:
@@ -529,6 +557,7 @@ def checkpoint(run, b, result, attempt, target):
         raise ValueError('Refusing to overwrite an unrelated file')
     tmp.replace(target)
     write(previous,dict(attempt=attempt,sha256=digest(target),approved=False,
+                        partial=recover, recovered_chars=len(json.dumps(data,ensure_ascii=False)) if recover else 0,
                         response_sha256=source_hash))
     print('Solar DOCX (검증 대기):',target,flush=True)
 
@@ -553,7 +582,7 @@ def validated_response(b, key, run, pending=None, feedback=None):
         limit = len(history) + 1
         budget = 420
         request = edits.request(data, feedback, b)
-        if request:
+        if request and not json.loads(request['messages'][-1]['content'])['unresolved_errors']:
             patch_source = len(history)
         else:
             request = repair_request(b, json.dumps(data, ensure_ascii=False), feedback, limit)
@@ -599,10 +628,19 @@ def validated_response(b, key, run, pending=None, feedback=None):
                                      message=dict(content=json.dumps(merged, ensure_ascii=False)))])
                 except (ValueError, TypeError, KeyError, IndexError, AttributeError) as exc:
                     effective = None
-                    draft, data, outcome = '', None, 'invalid_patch'
-                    findings = dict(passed=False, errors=['부분 교정 미완료: '+str(exc)], warnings=[])
+                    truncated = result['choices'][0].get('finish_reason') == 'length'
+                    draft, data = '', None
+                    outcome = 'patch_length' if truncated else 'invalid_patch'
+                    message = '추론과 교정 JSON의 합산 출력 한도 도달' if truncated else str(exc)
+                    findings = dict(passed=False, errors=['부분 교정 미완료: '+message], warnings=[])
             if effective is not None:
-                draft, data, findings, outcome = _response_findings(effective, b)
+                try:
+                    draft, data, findings, outcome = _response_findings(effective, b)
+                except Exception:
+                    # A verifier crash must not discard already returned provider text.
+                    if pending is not None and not pending.exists():
+                        checkpoint(run, b, effective, attempt, pending, recover=True)
+                    raise
                 if data is not None:
                     content=effective['choices'][0]['message']['content']
                     write(archive/'presentation.json',dict(
@@ -611,11 +649,13 @@ def validated_response(b, key, run, pending=None, feedback=None):
                 rank = (data is None, len(findings['errors']), len(findings.get('warnings',[])))
                 if pending is not None and (best_rank is None or rank <= best_rank):
                     try:
-                        checkpoint(run,b,effective,attempt,pending)
-                        if pending.is_file():
+                        checkpoint(run,b,effective,attempt,pending,recover=data is None)
+                        if pending.is_file() and data is not None:
                             best_rank = rank
                     except Exception as exc:
                         write(archive/'checkpoint_error.json',dict(error=str(exc)))
+                        if not pending.exists() and data is not None:
+                            checkpoint(run,b,effective,attempt,pending,recover=True)
             if draft and data is not None:
                 repair_source = draft
             elif draft and not repair_source and outcome == 'invalid_json':
@@ -671,6 +711,9 @@ def validated_response(b, key, run, pending=None, feedback=None):
         if attempt == limit or outcome == 'invalid_semantic_verdict':
             break
         if patch_source is not None and data is None:
+            if outcome == 'patch_length':
+                request = edits.retry_truncated(request, PROFILE['repair_tokens'])
+                continue
             if outcome in ('transport_error','invalid_response','invalid_patch'):
                 if outcome == 'invalid_patch':
                     content=(result.get('choices') or [{}])[0].get('message',{}).get('content')
@@ -685,7 +728,8 @@ def validated_response(b, key, run, pending=None, feedback=None):
         patch_source = None
         if data is not None and 'sections' in data and 'science_contract' in b['facts']:
             targeted = edits.request(data, findings, b)
-            if targeted:
+            if targeted and not (attempt + 1 == limit and
+                                 json.loads(targeted['messages'][-1]['content'])['unresolved_errors']):
                 request, patch_source = targeted, attempt
                 continue
         if repair_source:
@@ -697,6 +741,7 @@ def validated_response(b, key, run, pending=None, feedback=None):
             request = initial
             if outcome == 'incomplete':
                 request = json.loads(json.dumps(initial))
+                request['max_tokens'] = PROFILE['repair_tokens']
                 request['messages'][0]['content'] += ' Prioritize a complete concise JSON. Avoid repeated facts and analysis of alternatives outside the schema.'
     raise ValueError(
         f"Solar validation failed after {len(history)} attempts. "
