@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "portable_copy_policy": "Project-relative historical paths are provenance labels only. Replay reads experiment/expanded_screen/inputs.",
+  "sources": [
+    {
+      "historical_path": "predock_20261123/scored.csv",
+      "sha256": "042c609164d83bcc18b2e9e2b64c359064f0f9c74e5643055121c4aca4be7903",
+      "portable_path": "experiment/expanded_screen/inputs/scored_predictions.csv.gz",
+      "transformation": "Select the 22 columns consumed by downstream selection, preserve all 158621 rows, write deterministic gzip with compresslevel 9 and mtime 0."
+    },
+    {
+      "historical_path": "predock_20261123/verified_parents.csv",
+      "sha256": "4f6c570b16ab4b6d6f6059783a8f9aa949b923e92a9c7b93d1f4b75e4d3552dc",
+      "portable_path": "experiment/expanded_screen/inputs/verified_parents.csv",
+      "transformation": "Byte-identical copy."
+    },
+    {
+      "historical_path": "predock_20261123/verified_states.csv",
+      "sha256": "addc4d7b295e18eabd25ff64ebac9f35216e25e80aa64092d1ea10c7cf56ba96",
+      "portable_path": "experiment/expanded_screen/inputs/verified_states.csv",
+      "transformation": "Byte-identical copy."
+    },
+    {
+      "historical_path": "experiment/gnina_screen/state_scores.csv",
+      "sha256": "90814a216598bc961b79984e2e2182a0eb29e7b458f1e1c69c7bdeef4acc7a3a",
+      "portable_path": "experiment/expanded_screen/inputs/state_scores.csv",
+      "transformation": "Byte-identical copy."
+    },
+    {
+      "historical_path": "experiment/audit/phase1_integrity.json",
+      "sha256": "c8f7c9fdbcb503bf0209cf24ffcbd6938ecdcd6aede27acb539ee8c01c9f977a",
+      "portable_path": "experiment/expanded_screen/inputs/phase1_integrity.json",
+      "transformation": "Byte-identical copy."
+    },
+    {
+      "historical_path": "experiment/research_analysis/posebusters_representatives.csv",
+      "sha256": "2545437f55eb98b07039f46655a1cbf01ddabfe7232fb2acb16adc1e24cf64c7",
+      "portable_path": "experiment/expanded_screen/inputs/posebusters_representatives.csv",
+      "transformation": "Byte-identical copy."
+    }
+  ]
+}

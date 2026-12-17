@@ -1,0 +1,17 @@
+{
+  "sources": [
+    {
+      "name": "chembl_37_id_smiles.zip",
+      "bytes": 51048306,
+      "sha256": "fc7552122ff73bde8e7483ade70959aaede2b8c9e7998c4585812f2309d82416",
+      "included_in_submission_folder": false
+    },
+    {
+      "name": "predictions.csv",
+      "bytes": 5723742246,
+      "sha256": "e8241ad9724beb2efc0a42f015a9117be7a022f9d95ca3449627284fdf1cca28",
+      "included_in_submission_folder": false
+    }
+  ],
+  "report_reproduction": "uses bundled summaries and scored rows; full source required only for entire-population recomputation"
+}

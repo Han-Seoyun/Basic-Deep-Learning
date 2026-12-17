@@ -1,0 +1,60 @@
+{
+  "model": "DeepChem/ChemBERTa-77M-MLM",
+  "checkpoint_sha256": "95571af26b61ba8d56b9d61ff108b5c9afe96fd69ea3cbd1901d9421e3d2dd6d",
+  "transformers": "4.46.3",
+  "torch": "2.15.0+cu132",
+  "device": "cuda",
+  "seed": 42,
+  "encoder": "frozen, attention-masked mean pooling",
+  "head": "Ridge trained train split only; alpha selected by validation RMSE",
+  "selected_alpha": 0.1,
+  "validation_search": [
+    {
+      "alpha": 0.01,
+      "validation_rmse": 1.133645909177605
+    },
+    {
+      "alpha": 0.1,
+      "validation_rmse": 0.909336102585918
+    },
+    {
+      "alpha": 1,
+      "validation_rmse": 0.9337366699483646
+    },
+    {
+      "alpha": 10,
+      "validation_rmse": 1.0096292506060163
+    },
+    {
+      "alpha": 100,
+      "validation_rmse": 1.2122005709633723
+    },
+    {
+      "alpha": 1000,
+      "validation_rmse": 1.427081774901671
+    }
+  ],
+  "embedding_seconds": 1.5543208122253418,
+  "head_training_seconds": 0.0806117057800293,
+  "head_inference_seconds": 0.0005059242248535156,
+  "encoder_parameters": 3427440,
+  "metrics": {
+    "validation": {
+      "n": 217,
+      "rmse": 0.9093361078356302,
+      "mae": 0.7564330487900963,
+      "r2": 0.6124465099176315,
+      "pearson": 0.7915389607117758,
+      "spearman": 0.8024440205615009
+    },
+    "test": {
+      "n": 253,
+      "rmse": 1.0126582593926088,
+      "mae": 0.8064910692374174,
+      "r2": 0.2602658669408253,
+      "pearson": 0.5275528894465776,
+      "spearman": 0.4638923899215122
+    }
+  },
+  "total_seconds": 6.506938219070435
+}

@@ -1,0 +1,40 @@
+22:37:50 <INFO> Started REINVENT 4.8.24 (C) AstraZeneca 2017, 2023 on 2026-12-16
+22:37:50 <INFO> Command line: -c -s 103 -l sampling.log config.json
+22:37:50 <INFO> Python version 3.12.16
+22:37:50 <INFO> PyTorch version 2.12.0+cu126 git 7661cd9c6b841b62b7f411aa52ec51f05457263b
+22:37:50 <INFO> PyTorch compiled with CUDA version 12.6
+22:37:50 <INFO> RDKit version 2026.09.3
+22:37:50 <INFO> Platform Windows-11-10.0.26300-SP0
+22:37:50 <INFO> Number of PyTorch CUDA devices 1
+22:37:50 <INFO> Using CPU AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD
+22:37:50 <INFO> Set seed for all random generators to 103
+22:37:50 <INFO> Starting Sampling
+{ 'comments': ['test small batch size', 'TL'],
+  'creation_date': 1741157561.98086,
+  'date_format': 'UNIX epoch',
+  'hash_id': 'cb6c8ae795fefcc07c366041382b353d',
+  'hash_id_format': 'xxhash.xxh3_128_hex 3.4.1',
+  'model_id': UUID('4178afaa-e86f-4baf-a5e1-2c324c401e7f'),
+  'model_id_format': 'uuid.uuid4 3.10.16',
+  'origina_data_source': 'PubChem 2024-06-03',
+  'updates': [1741606576.2719467]}
+22:37:50 <INFO> Number of network parameters: 5,880,195
+22:37:50 <INFO> Network architecture:
+RNN(
+  (_embedding): Embedding(131, 256)
+  (_rnn): LSTM(256, 512, num_layers=3, batch_first=True)
+  (_linear): Linear(in_features=512, out_features=131, bias=True)
+)
+22:37:50 <INFO> Using generator Reinvent
+22:37:50 <INFO> Writing sampled SMILES to CSV file raw.csv
+22:37:50 <INFO> Sampling 512 SMILES from model model.prior
+22:37:55 <INFO> Sampled SMILES c12ccc(C(Nc3c(-c4nnnn4C)c4c(c(=O)oc5ncc(cc45)C)s3)=O)c(CCC#N)n1cccc2 failed to sanitize.
+22:37:55 <INFO> Sampled SMILES c1cc(OC)ccc1-n1c(=O)c2c3CC(N(c3ncn2n1)CCOC)c1ccccc1 failed to sanitize.
+22:37:55 <INFO> Sampled SMILES Oc1ccc(cc1O)C1Sc2c(N=Nc3cc(N4CCOCC4)ccc3C=2)c2ccccc21 failed to sanitize.
+22:37:55 <INFO> Sampled SMILES c1cc(-n2c3c(c4cc(-c5ccccc5)c(-c5ccccc5)cc24)nc(-c2ccccc2)n3)c(-c2ccc3c(oc4ccccc34)c2)cc1-c1ccccc1 failed to sanitize.
+22:37:55 <INFO> Sampled SMILES C1(CC(OCC(C)=O)C2=CC(CCC=2C1)=O)C failed to sanitize.
+22:37:55 <INFO> Sampled SMILES c1cc(cc2c3c(cccc3)sc21)-c1cccc(c1)-c1nc(nc(-c2ccc3c(c4cccc5c4c3c3ccccc3cc5)c2)n1)-c1cccc2oc3c(cccc3)c21 failed to sanitize.
+22:37:55 <INFO> Sampled SMILES C1[C@@]2([C@H]([C@H](Cc3c2c(OC2CCCC2)cccc3C2CC2)CC(N(C2CC2)Cc2cc(ccc2)NC([C@H]2N(C[C@@H](C)C2)C(=O)CNC(c2cccs2)=O)=O)=O)[C@@H](CC1)C)C failed to sanitize.
+22:37:55 <INFO> Sampled SMILES Nc1c(O)c(cc(cc1Cl)NC(C(Cc1c(c(ccc1)Cl)F)O)=O)Cl failed to sanitize.
+22:37:55 <INFO> Sampled SMILES O=C(c1ccc(cc1)Nc1c(nc2nonc3nc-2nc13)O)N failed to sanitize.
+22:37:55 <INFO> Finished REINVENT on 2026-12-16

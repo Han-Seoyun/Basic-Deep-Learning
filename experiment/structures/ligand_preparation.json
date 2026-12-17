@@ -1,0 +1,9 @@
+{
+  "requested": 100,
+  "written": 100,
+  "failures": [],
+  "seed": 20261116,
+  "pH_adjustment": false,
+  "tautomer_enumeration": false,
+  "status": "input-state geometries; protonation and tautomer review required before docking"
+}

@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "purpose": "post-hoc ranking evaluation on the frozen official scaffold holdout",
+  "selection_warning": "The test set was not used to select a model, cutoff, or screening threshold.",
+  "activity_definition": "observed pIC50 >= 6",
+  "test_n": 253,
+  "active_n": 194,
+  "inactive_n": 59,
+  "active_prevalence": 0.766798418972332,
+  "fractions": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "top_k_rule": "ceil(test_n * fraction)",
+  "tie_rule": "predicted pIC50 descending, then chembl_id ascending; boundary ties are reported",
+  "bootstrap": {
+    "method": "ordinary compound bootstrap percentile interval",
+    "replicates": 2000,
+    "seed": 20261217,
+    "interpretation": "sampling uncertainty conditional on this fixed holdout"
+  },
+  "attentivefp_seed_top5_stability": {
+    "k": 13,
+    "seed_columns": [
+      "gnn_seed17",
+      "gnn_seed29",
+      "gnn_seed43"
+    ],
+    "pairwise_jaccard": [
+      0.5294117647058824,
+      0.3684210526315789,
+      0.7333333333333333
+    ],
+    "mean_pairwise_jaccard": 0.5437220502235981,
+    "all_three_consensus_n": 7,
+    "all_three_consensus_ids": [
+      "CHEMBL4639751",
+      "CHEMBL5394812",
+      "CHEMBL5396928",
+      "CHEMBL5416733",
+      "CHEMBL5424051",
+      "CHEMBL5427364",
+      "CHEMBL5836888"
+    ]
+  },
+  "models": {
+    "AttentiveFP": {
+      "EF_1pct": {
+        "k": 3,
+        "hits": 3,
+        "precision": 1.0,
+        "recall": 0.015463917525773196,
+        "EF": 1.3041237113402062,
+        "bootstrap_95pct": [
+          1.222222222222222,
+          1.4055555555555554
+        ],
+        "EF_ceiling": 1.3041237113402062,
+        "boundary_tie_n": 1,
+        "boundary_tie_crosses_cutoff": false
+      },
+      "EF_5pct": {
+        "k": 13,
+        "hits": 13,
+        "precision": 1.0,
+        "recall": 0.06701030927835051,
+        "EF": 1.3041237113402062,
+        "bootstrap_95pct": [
+          1.173560108233475,
+          1.3977900552486189
+        ],
+        "EF_ceiling": 1.3041237113402062,
+        "boundary_tie_n": 1,
+        "boundary_tie_crosses_cutoff": false
+      },
+      "EF_10pct": {
+        "k": 26,
+        "hits": 24,
+        "precision": 0.9230769230769231,
+        "recall": 0.12371134020618557,
+        "EF": 1.2038065027755749,
+        "bootstrap_95pct": [
+          0.98289416913215,
+          1.3293400588482556
+        ],
+        "EF_ceiling": 1.3041237113402062,
+        "boundary_tie_n": 1,
+        "boundary_tie_crosses_cutoff": false
+      }
+    },
+    "ExtraTrees": {
+      "EF_1pct": {
+        "k": 3,
+        "hits": 3,
+        "precision": 1.0,
+        "recall": 0.015463917525773196,
+        "EF": 1.3041237113402062,
+        "bootstrap_95pct": [
+          1.2220753205128203,
+          1.3979841927562913
+        ],
+        "EF_ceiling": 1.3041237113402062,
+        "boundary_tie_n": 1,
+        "boundary_tie_crosses_cutoff": false
+      },
+      "EF_5pct": {
+        "k": 13,
+        "hits": 12,
+        "precision": 0.9230769230769231,
+        "recall": 0.061855670103092786,
+        "EF": 1.2038065027755749,
+        "bootstrap_95pct": [
+          0.9778445110166216,
+          1.3675675675675676
+        ],
+        "EF_ceiling": 1.3041237113402062,
+        "boundary_tie_n": 1,
+        "boundary_tie_crosses_cutoff": false
+      },
+      "EF_10pct": {
+        "k": 26,
+        "hits": 23,
+        "precision": 0.8846153846153846,
+        "recall": 0.11855670103092783,
+        "EF": 1.1536478984932592,
+        "bootstrap_95pct": [
+          0.9980276134122289,
+          1.310880829015544
+        ],
+        "EF_ceiling": 1.3041237113402062,
+        "boundary_tie_n": 2,
+        "boundary_tie_crosses_cutoff": true
+      }
+    },
+    "ChemBERTa": {
+      "EF_1pct": {
+        "k": 3,
+        "hits": 3,
+        "precision": 1.0,
+        "recall": 0.015463917525773196,
+        "EF": 1.3041237113402062,
+        "bootstrap_95pct": [
+          0.4461494012809802,
+          1.3977900552486189
+        ],
+        "EF_ceiling": 1.3041237113402062,
+        "boundary_tie_n": 1,
+        "boundary_tie_crosses_cutoff": false
+      },
+      "EF_5pct": {
+        "k": 13,
+        "hits": 11,
+        "precision": 0.8461538461538461,
+        "recall": 0.05670103092783505,
+        "EF": 1.1034892942109438,
+        "bootstrap_95pct": [
+          0.7942477029859192,
+          1.3316521110468473
+        ],
+        "EF_ceiling": 1.3041237113402062,
+        "boundary_tie_n": 1,
+        "boundary_tie_crosses_cutoff": false
+      },
+      "EF_10pct": {
+        "k": 26,
+        "hits": 24,
+        "precision": 0.9230769230769231,
+        "recall": 0.12371134020618557,
+        "EF": 1.2038065027755749,
+        "bootstrap_95pct": [
+          1.0372901210464662,
+          1.3440288992775182
+        ],
+        "EF_ceiling": 1.3041237113402062,
+        "boundary_tie_n": 1,
+        "boundary_tie_crosses_cutoff": false
+      }
+    },
+    "Chemprop": {
+      "EF_1pct": {
+        "k": 3,
+        "hits": 3,
+        "precision": 1.0,
+        "recall": 0.015463917525773196,
+        "EF": 1.3041237113402062,
+        "bootstrap_95pct": [
+          1.222222222222222,
+          1.3977900552486189
+        ],
+        "EF_ceiling": 1.3041237113402062,
+        "boundary_tie_n": 1,
+        "boundary_tie_crosses_cutoff": false
+      },
+      "EF_5pct": {
+        "k": 13,
+        "hits": 13,
+        "precision": 1.0,
+        "recall": 0.06701030927835051,
+        "EF": 1.3041237113402062,
+        "bootstrap_95pct": [
+          0.9980276134122289,
+          1.3901098901098903
+        ],
+        "EF_ceiling": 1.3041237113402062,
+        "boundary_tie_n": 1,
+        "boundary_tie_crosses_cutoff": false
+      },
+      "EF_10pct": {
+        "k": 26,
+        "hits": 24,
+        "precision": 0.9230769230769231,
+        "recall": 0.12371134020618557,
+        "EF": 1.2038065027755749,
+        "bootstrap_95pct": [
+          1.0372901210464662,
+          1.331578947368421
+        ],
+        "EF_ceiling": 1.3041237113402062,
+        "boundary_tie_n": 1,
+        "boundary_tie_crosses_cutoff": false
+      }
+    }
+  },
+  "report_ready_interpretation": [
+    "The official scaffold holdout contains 194 active compounds among 253 (76.68%), limiting the maximum EF to 1.304.",
+    "At Top 5% (k=13), AttentiveFP and Chemprop retrieved 13 actives, ExtraTrees 12, and ChemBERTa 11.",
+    "Bootstrap intervals overlap across models, so this post-hoc experiment does not establish model superiority.",
+    "AttentiveFP Top-5% rankings had mean pairwise seed Jaccard 0.544 and 7/13 all-seed consensus."
+  ],
+  "source_files": {
+    "experiment/research_analysis/test_similarity_error_diagnostics.csv": "8e5254248418de59d1d16230ab3ba86f74b285607505ea77590cab8bc2273e9c",
+    "experiment/training/DHODH_split.csv": "de2db96b34a38ca49f353093e9ad069eacc63a94fdf418f405a9966014720847"
+  },
+  "software": {
+    "python": "3.12.1",
+    "numpy": "2.4.1",
+    "pandas": "3.0.5",
+    "matplotlib": "3.10.8"
+  },
+  "visualization_method_reference": {
+    "citation": "Kassis T, Agarwal V, He Y, Patel D, Brueckner AM. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026).",
+    "doi": "https://doi.org/10.48550/arXiv.2609.00065",
+    "scope": "procedural visualization guidance only; not evidence for a scientific result"
+  },
+  "verification_policy": {
+    "stored_artifact_hashes": "strict",
+    "replayed_numeric_outputs": "strict",
+    "software_version_or_replayed_pixel_difference": "warning"
+  },
+  "artifacts": {
+    "enrichment_metrics.csv": "b8470b1a57212fe8527583a3ea62f9620c5d47a5b598d0fba4e5e783652b3f6a",
+    "test_rankings.csv": "119f2685f3aa97ccea4c419db72820f9c9cb19b457cbf8eea09f6e288da8ba09",
+    "holdout_enrichment.png": "7396031ee3f5ec4af139b4d687f007fdf09cbd250b26fadb7ac88da31208e3d6"
+  }
+}

@@ -1,0 +1,7 @@
+﻿state_id,parent_id,parent_smiles,state_smiles,input_sanitize_error,output_sanitize_error,input_atoms,output_atoms,input_formal_charge,output_formal_charge
+CHEMBL1461393_s1,CHEMBL1461393,O=[N+]([O-])CC(c1ccccc1)c1c(O)n[nH]c1-c1ccccc1O,O=c1[n-][n-]c(-c2ccccc2O)c1[C@@H](C[N+](=O)[O-])c1ccccc1,,"Explicit valence for atom # 2 N, 3, is greater than permitted",37,25,-2,-2
+CHEMBL1461393_s2,CHEMBL1461393,O=[N+]([O-])CC(c1ccccc1)c1c(O)n[nH]c1-c1ccccc1O,O=c1[n-][n-]c(-c2ccccc2O)c1[C@H](C[N+](=O)[O-])c1ccccc1,,"Explicit valence for atom # 2 N, 3, is greater than permitted",37,25,-2,-2
+CHEMBL4973222_s1,CHEMBL4973222,Cc1[nH][nH]c(=O)c1CC(=O)NC(c1ccc(F)cc1F)[C@H]1C[C@H](O)C1,Cc1[n-][n-]c(=O)c1CC(=O)N[C@@H](c1ccc(F)cc1F)[C@H]1C[C@H](O)C1,,"Explicit valence for atom # 22 N, 3, is greater than permitted",42,27,-2,-2
+CHEMBL4973222_s2,CHEMBL4973222,Cc1[nH][nH]c(=O)c1CC(=O)NC(c1ccc(F)cc1F)[C@H]1C[C@H](O)C1,Cc1[n-][n-]c(=O)c1CC(=O)N[C@H](c1ccc(F)cc1F)[C@H]1C[C@H](O)C1,,"Explicit valence for atom # 22 N, 3, is greater than permitted",42,27,-2,-2
+CHEMBL5490324_s1,CHEMBL5490324,CCCc1[nH]nc(O)c1Cc1ccc(F)cc1F,CCCc1[n-][n-]c(=O)c1Cc1ccc(F)cc1F,,"Explicit valence for atom # 1 N, 3, is greater than permitted",30,18,-2,-2
+CHEMBL5495749_s1,CHEMBL5495749,COc1ccccc1-c1c(O)n[nH]c1C(C)C,COc1ccccc1-c1c(C(C)C)[n-][n-]c1=O,,"Explicit valence for atom # 2 N, 3, is greater than permitted",31,17,-2,-2

@@ -1,0 +1,15 @@
+{
+  "tool": "ProLIF",
+  "version": "2.2.3",
+  "state_ids": [
+    "CHEMBL2139606_s1",
+    "CHEMBL5487054_s1",
+    "CHEMBL1601878_s1",
+    "CHEMBL1181519_s2",
+    "CHEMBL5941781_s1",
+    "B5O_crystal"
+  ],
+  "missing_state_ids": [],
+  "protein": "complex_H_review.pdb ATOM records only",
+  "limitations": "Exploratory: protein parsing, protonation, cofactor and residue typing require independent verification; no binding affinity claim."
+}

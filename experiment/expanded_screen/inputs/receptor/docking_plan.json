@@ -1,0 +1,57 @@
+{
+  "pdb": "6J3B",
+  "chain": "A",
+  "reference_ligand": "B5O A405",
+  "retained_cofactors": [
+    "FMN",
+    "ORO"
+  ],
+  "removed": [
+    "water",
+    "B5O from receptor",
+    "LDA detergent",
+    "DMS",
+    "acetate",
+    "sulfate",
+    "ions"
+  ],
+  "altloc": "blank or A",
+  "hydrogens": "removed; receptor protonation MUST be completed before GNINA",
+  "box_center_A": [
+    33.230000000000004,
+    -11.488499999999998,
+    -23.122
+  ],
+  "box_size_A": [
+    13.558,
+    21.719,
+    14.978000000000002
+  ],
+  "padding_each_side_A": 4,
+  "receptor_status": "heavy-atom extraction only, NOT a validated docking-ready receptor",
+  "gnina_status": "NOT RUN: no GNINA executable or Linux/CUDA execution environment on this Mac",
+  "redocking_required": true,
+  "redocking_metric": "symmetry-corrected heavy atom RMSD to crystallographic B5O; no independent ligand alignment; receptor coordinates shared",
+  "redocking_target_A": 2.0,
+  "redocking_target_note": "heuristic quality gate, not proof of prospective screening validity",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "exhaustiveness": 8,
+  "num_modes": 9,
+  "cnn_scoring": "rescore",
+  "known_limitations": [
+    "no explicit structural-water sensitivity calculation",
+    "FMN/ORO bond order/charge and protein protonation must be checked in docking preparation",
+    "single receptor conformation"
+  ],
+  "files_sha256": {
+    "6J3B.pdb": "8004730a42d0100092cbc3c16ab88fd389ab66e86f3382103d50d2ee8127a179",
+    "receptor_heavy_unprotonated.pdb": "1e54da679f92c2814262b436465250e1e31fca452b45bec1a09da74448e07a82",
+    "reference_B5O.pdb": "ca9102754a93bdeda6fcad5c1cc9a5d2f664f9b89bbeaf569063c48f705c8a51",
+    "pocket_residues_5A.csv": "cc10799e2e0f8e1a2f626e98fd8dcbc9c5bd0abe62dc3e6c667736dab2427339",
+    "reference_B5O.sdf": "e1133c944ace091f4031e80e01af1f07c9ced5211572c9fea7543cb73360cc49"
+  }
+}

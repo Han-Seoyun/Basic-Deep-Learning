@@ -1,0 +1,148 @@
+{
+  "target": "DHODH / AML",
+  "status": "computational screening complete through pre-docking prioritization",
+  "admet_funnel": {
+    "counts": {
+      "input": 2897819,
+      "status_ok": 2897804,
+      "complete_required": 2897804,
+      "physchem": 2005758,
+      "no_pains": 1899075,
+      "solubility": 1431927,
+      "toxicity": 164779
+    },
+    "sensitivity_ames_herg": {
+      "0.3": 70664,
+      "0.5": 164779,
+      "0.7": 284576
+    },
+    "sample_rows": 30000,
+    "seconds": 6.450530767440796,
+    "source_bytes": 5723742246,
+    "full_dataset_unique_structures": "not computed; counts above are input rows"
+  },
+  "target_training": {
+    "curated_structures": 1649,
+    "train": 1179,
+    "validation": 217,
+    "test": 253,
+    "scaffold_disjoint": true
+  },
+  "test_metrics": {
+    "AttentiveFP_ensemble": {
+      "n": 253,
+      "MAE": 0.8410723226194307,
+      "RMSE": 1.0495885289096913,
+      "R2": 0.20532785326605285,
+      "Spearman": 0.44236234376170036,
+      "AUROC_IC50_le1uM": 0.7897955617683032
+    },
+    "ECFP_ExtraTrees": {
+      "n": 253,
+      "MAE": 0.7664703583978818,
+      "RMSE": 0.9734260193667215,
+      "R2": 0.31647289456992655,
+      "Spearman": 0.5463343225623986,
+      "AUROC_IC50_le1uM": 0.7854272234841867
+    }
+  },
+  "chembl_gnn": {
+    "source": "chembl",
+    "input_rows": 30000,
+    "unique_single_fragment": 28289,
+    "predicted_rows": 28289,
+    "scaffolds": 13568,
+    "known_dhodh_any_activity": 2,
+    "failed": 0,
+    "seconds": 43.59923791885376,
+    "ranking": "mean pIC50 minus seed standard deviation; heuristic not calibrated confidence bound",
+    "all_models_trained_on": "training split only; validation selects checkpoint; test untouched",
+    "nearest_training_similarity_definition": "Morgan radius 2 2048 bit Tanimoto; not a validated applicability-domain cutoff"
+  },
+  "generation": {
+    "requested": 2000,
+    "returned_rows": 2000,
+    "rdkit_valid_rows": 1947,
+    "valid_fraction": 0.9735,
+    "unique_valid_structures": 1947,
+    "unique_fraction_of_valid": 1.0,
+    "absent_from_chembl37_valid_canonical": 1943,
+    "novel_fraction_of_unique": 0.9979455572675912,
+    "murcko_scaffolds": 1576,
+    "novelty_scope": "Exact canonical isomeric SMILES against all 2,897,804 successful ChEMBL37 predictions; failed inputs excluded; no tautomer equivalence, no PubChem or patent novelty claim",
+    "target_conditioned": false
+  },
+  "generated_admet_ok": 1947,
+  "generated_gnn": {
+    "source": "generated",
+    "input_rows": 318,
+    "unique_single_fragment": 318,
+    "predicted_rows": 318,
+    "scaffolds": 194,
+    "known_dhodh_any_activity": 0,
+    "failed": 0,
+    "seconds": 1.554563045501709,
+    "ranking": "mean pIC50 minus seed standard deviation; heuristic not calibrated confidence bound",
+    "all_models_trained_on": "training split only; validation selects checkpoint; test untouched",
+    "nearest_training_similarity_definition": "Morgan radius 2 2048 bit Tanimoto; not a validated applicability-domain cutoff"
+  },
+  "priority": {
+    "status": "pre_docking_only_not_final_drug_candidates",
+    "per_source": [
+      {
+        "source": "ChEMBL37",
+        "track": "nearer_training_chemistry",
+        "scored": 153,
+        "unknown_target_pool": 152,
+        "selected_for_docking": 60,
+        "quota": 60
+      },
+      {
+        "source": "ChEMBL37",
+        "track": "exploration",
+        "scored": 28136,
+        "unknown_target_pool": 28135,
+        "selected_for_docking": 20,
+        "quota": 20
+      },
+      {
+        "source": "REINVENT",
+        "track": "generated_exploration",
+        "scored": 318,
+        "unknown_target_pool": 318,
+        "selected_for_docking": 20,
+        "quota": 20
+      }
+    ],
+    "rules": [
+      "ADMET filters in filter_config.json",
+      "Uniform priority sample of 30,000 ADMET-passing ChEMBL rows",
+      "Remove duplicate structures and multifragment structures",
+      "Exclude any molecule in downloaded DHODH activity records, regardless of label or split",
+      "Rank by AttentiveFP mean minus seed SD, one compound per Murcko scaffold",
+      "After an initial rank-only audit yielded 99/100 low-similarity candidates, select 60 ChEMBL with nearest-train Tanimoto >=0.4, 20 lower-similarity ChEMBL, and 20 generated exploration structures; 0.4 is a heuristic, not a validated applicability domain",
+      "Generated structures must be absent from full successful ChEMBL37 canonical list"
+    ],
+    "selected_unique_scaffolds": 100,
+    "domain_flag_counts": {
+      "nearer_training_chemistry": 60,
+      "extrapolative": 40
+    },
+    "limits": [
+      "No GNINA predictions yet",
+      "Seed SD is disagreement, not calibrated predictive uncertainty",
+      "Biochemical IC50 does not imply AML cellular differentiation",
+      "Single assay-pooled target model cannot establish kinase/other-target selectivity",
+      "Top neighborhood candidates include phosphorus-acid motifs: physiological ionization and intracellular access are unmodeled; ADMET pass is not proof of usable cellular exposure"
+    ]
+  },
+  "remaining": [
+    "receptor protonation/cofactor validation",
+    "reference-ligand redocking",
+    "GNINA candidate docking",
+    "final candidate selection integrating docking",
+    "Solar-only final report"
+  ],
+  "implementation_skill_source": "Kassis et al. 2026 https://doi.org/10.48550/arXiv.2609.00065",
+  "report_written": false
+}

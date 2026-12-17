@@ -1,0 +1,10 @@
+{
+  "rdkit_version": "2026.09.2",
+  "rows": 1649,
+  "invalid_rows": [],
+  "unique_canonical_isomeric_smiles": 1649,
+  "cross_split_exact_smiles_count": 0,
+  "cross_split_murcko_scaffold_count": 0,
+  "cross_split_scaffolds": {},
+  "caution": "Does not establish absence of assay, analog, stereoisomer or pretraining leakage."
+}

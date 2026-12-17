@@ -1,0 +1,10 @@
+{
+  "fingerprint": "Morgan radius 2, 2048 bits",
+  "random_state": 17,
+  "explained_variance_ratio": [
+    0.05999023262178788,
+    0.03012337102742008
+  ],
+  "visualization_only": true,
+  "rows": 7596
+}

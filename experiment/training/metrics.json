@@ -1,0 +1,111 @@
+{
+  "17": {
+    "best_epoch": 59,
+    "validation": {
+      "n": 217,
+      "MAE": 0.669350733536012,
+      "RMSE": 0.8615722803987061,
+      "R2": 0.6520905580943848,
+      "Spearman": 0.8054010332678891,
+      "AUROC_IC50_le1uM": 0.8818922977901739
+    },
+    "test": {
+      "n": 253,
+      "MAE": 0.819951458442466,
+      "RMSE": 1.0494709777493956,
+      "R2": 0.20550584568733699,
+      "Spearman": 0.4829373123756186,
+      "AUROC_IC50_le1uM": 0.8123361873143456
+    }
+  },
+  "29": {
+    "best_epoch": 49,
+    "validation": {
+      "n": 217,
+      "MAE": 0.7128906800845074,
+      "RMSE": 0.9234437620881574,
+      "R2": 0.6003280370939715,
+      "Spearman": 0.7637960505983619,
+      "AUROC_IC50_le1uM": 0.8660158764213688
+    },
+    "test": {
+      "n": 253,
+      "MAE": 0.8647684160272192,
+      "RMSE": 1.0987576356551356,
+      "R2": 0.1291293537394489,
+      "Spearman": 0.41353721675609356,
+      "AUROC_IC50_le1uM": 0.7708369736152367
+    }
+  },
+  "43": {
+    "best_epoch": 16,
+    "validation": {
+      "n": 217,
+      "MAE": 0.7959816329347876,
+      "RMSE": 0.9920670090010907,
+      "R2": 0.5387198199902185,
+      "Spearman": 0.7079970209259815,
+      "AUROC_IC50_le1uM": 0.8090538511049131
+    },
+    "test": {
+      "n": 253,
+      "MAE": 0.8975477281702717,
+      "RMSE": 1.095798690455685,
+      "R2": 0.13381353286190423,
+      "Spearman": 0.34104552557716666,
+      "AUROC_IC50_le1uM": 0.7191158483312949
+    }
+  },
+  "ensemble": {
+    "validation": {
+      "n": 217,
+      "MAE": 0.7122458324218531,
+      "RMSE": 0.902160757795485,
+      "R2": 0.6185385599143198,
+      "Spearman": 0.7828852850496361,
+      "AUROC_IC50_le1uM": 0.872130444110706
+    },
+    "test": {
+      "n": 253,
+      "MAE": 0.8410723226194307,
+      "RMSE": 1.0495885289096913,
+      "R2": 0.20532785326605285,
+      "Spearman": 0.44236234376170036,
+      "AUROC_IC50_le1uM": 0.7897955617683032
+    }
+  },
+  "ECFP_ExtraTrees": {
+    "validation": {
+      "n": 217,
+      "MAE": 0.7311214143491181,
+      "RMSE": 0.9007721034487123,
+      "R2": 0.6197119880357418,
+      "Spearman": 0.8023176453152396,
+      "AUROC_IC50_le1uM": 0.9088178502467282
+    },
+    "test": {
+      "n": 253,
+      "MAE": 0.7664703583978818,
+      "RMSE": 0.9734260193667215,
+      "R2": 0.31647289456992655,
+      "Spearman": 0.5463343225623986,
+      "AUROC_IC50_le1uM": 0.7854272234841867
+    }
+  },
+  "mean_baseline_test": {
+    "n": 253,
+    "MAE": 0.9595180093775807,
+    "RMSE": 1.1774067982328253,
+    "R2": -6.71938206453504e-06,
+    "Spearman": null,
+    "AUROC_IC50_le1uM": 0.5
+  },
+  "seconds": 79.10695791244507,
+  "limits": [
+    "Single scaffold split; seed ensemble is not independent test replication",
+    "Cross-assay biochemical IC50 heterogeneity remains",
+    "No clinical activity or selectivity validation",
+    "Screening molecules similar to training data may be within-domain; low similarity is extrapolation",
+    "ADMET training-set overlap is unknown; no claim of independent ADMET validation"
+  ]
+}

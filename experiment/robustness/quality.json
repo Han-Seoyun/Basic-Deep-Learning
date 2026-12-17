@@ -1,0 +1,23 @@
+{
+  "versions": {
+    "chembl_structure_pipeline": "1.2.4",
+    "datasail": "1.4.0",
+    "rdkit": "2026.3.6",
+    "cvxpy": "1.6.5",
+    "numpy": "2.4.1",
+    "pandas": "3.0.5"
+  },
+  "records": 1649,
+  "standardized_changed": 0,
+  "parent_changed": 18,
+  "parent_overlap": 0,
+  "exclusion_flags": 0,
+  "method": "DataSAIL run_ecfp, 1024-bit radius 2 Tanimoto, standardized parent. Different from original 2048-bit domain check. No resplitting of models.",
+  "test_mean_max": 0.7231611126359528,
+  "test_count_ge_080": 70,
+  "mean_random_100": 0.7902021652422749,
+  "random_p025_p975": [
+    0.7771001880341593,
+    0.8029771144456163
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "tasks": [
+    {
+      "ended_at": null,
+      "elapsed_seconds": 6.506938219070435,
+      "failure_reason": null,
+      "validation": "Frozen ChemBERTa + Ridge evaluated on original scaffold test (n=253); RMSE=1.012658; candidate inference n=2507.",
+      "code": "experiment/research_analysis/train_chemberta.py",
+      "artifacts": [
+        "experiment/research_analysis/chemberta_metrics.json",
+        "experiment/research_analysis/chemberta_predictions.csv",
+        "experiment/research_analysis/chemberta_ridge.joblib",
+        "experiment/research_analysis/candidate_three_models.csv",
+        "experiment/research_analysis/reinvent_chemberta_predictions.csv",
+        "experiment/research_analysis/reinvent_chemberta_inference.json"
+      ],
+      "prerequisites": [],
+      "task_id": "task_01",
+      "started_at": null,
+      "status": "COMPLETED",
+      "command": "python experiment/research_analysis/train_chemberta.py",
+      "alternative": null,
+      "objective": "transformer",
+      "expected_outputs": [],
+      "retry": null
+    },
+    {
+      "ended_at": "2026-12-13T16:10:56.315435+09:00",
+      "elapsed_seconds": null,
+      "failure_reason": null,
+      "validation": "Chemprop 2.3.1 D-MPNN completed on GPU, original train/validation/test indices verified, n=253 test RMSE 1.0801138, R2 0.1584327. One seed, no claim of improved generalization.",
+      "code": "Chemprop 2.3.1 CLI",
+      "artifacts": [
+        "experiment/research_analysis/chemprop_run/model_0/best.pt",
+        "experiment/research_analysis/chemprop_test_predictions.csv",
+        "experiment/research_analysis/chemprop_metrics.json",
+        "experiment/research_analysis/chemprop_run.log",
+        "experiment/research_analysis/chemprop_run/splits.json"
+      ],
+      "prerequisites": [],
+      "task_id": "task_02",
+      "started_at": "2026-12-13T16:08:34.915454+09:00",
+      "status": "COMPLETED",
+      "command": "chemprop train -i experiment/research_analysis/chemprop_input.csv --smiles-columns canonical_smiles --target-columns pIC50 --splits-column split -t regression -o experiment/research_analysis/chemprop_run --epochs 40 --patience 10 --batch-size 64 --accelerator gpu --devices 1 --num-workers 0 --pytorch-seed 42 --data-seed 42",
+      "alternative": null,
+      "objective": "additional_representation",
+      "expected_outputs": [
+        "experiment/research_analysis/chemprop_run"
+      ],
+      "retry": null
+    },
+    {
+      "ended_at": null,
+      "elapsed_seconds": null,
+      "failure_reason": null,
+      "validation": "Existing 1227 known active controls: 875 train, 158 validation, 194 test, none external; internal enrichment only.",
+      "code": "experiment/research_analysis/heldout_enrichment.py",
+      "artifacts": [
+        "experiment/research_analysis/heldout_enrichment.json",
+        "experiment/research_analysis/known_controls_training_overlap.csv"
+      ],
+      "prerequisites": [],
+      "task_id": "task_03",
+      "started_at": null,
+      "status": "PENDING",
+      "command": null,
+      "alternative": null,
+      "objective": "known_actives",
+      "expected_outputs": [],
+      "retry": null
+    },
+    {
+      "ended_at": null,
+      "elapsed_seconds": null,
+      "failure_reason": null,
+      "validation": "Representative best CNNscore pose per 2507 parents, process 28408, resumable. Cofactor/receptor interpretation remains to be verified.",
+      "code": "experiment/research_analysis/posebusters_resume.py",
+      "artifacts": [
+        "experiment/research_analysis/posebusters_representatives.csv",
+        "experiment/research_analysis/posebusters_run.log"
+      ],
+      "prerequisites": [],
+      "task_id": "task_04",
+      "started_at": "2026-12-13T16:03:32+09:00",
+      "status": "RUNNING",
+      "command": "E:/???/admet_ai_inference/.venv_win/python.exe experiment/research_analysis/posebusters_resume.py",
+      "alternative": null,
+      "objective": "posebusters",
+      "expected_outputs": [],
+      "retry": null
+    },
+    {
+      "ended_at": null,
+      "elapsed_seconds": null,
+      "failure_reason": null,
+      "validation": "ProLIF 2.2.3 exploratory B5O and top-five interactions completed; ATOM-only protein; protonation/cofactor typing and known actives require validation. This is not PLIP and pilot is not task completion.",
+      "code": "experiment/research_analysis/prolif_pilot.py",
+      "artifacts": [
+        "experiment/research_analysis/prolif_top5_fingerprint.csv",
+        "experiment/research_analysis/prolif_top5_interactions.csv",
+        "experiment/research_analysis/prolif_top5_metadata.json",
+        "experiment/research_analysis/prolif_pilot.log"
+      ],
+      "prerequisites": [],
+      "task_id": "task_05",
+      "started_at": null,
+      "status": "PENDING",
+      "command": "python experiment/research_analysis/prolif_pilot.py",
+      "alternative": "ProLIF 2.2.3",
+      "objective": "interactions",
+      "expected_outputs": [],
+      "retry": null
+    },
+    {
+      "ended_at": null,
+      "elapsed_seconds": null,
+      "failure_reason": null,
+      "validation": "Preliminary 2507-parent objective comparison; PoseBusters integration remains.",
+      "code": "experiment/research_analysis/analysis.py",
+      "artifacts": [
+        "experiment/research_analysis/pareto_scenarios.csv",
+        "experiment/research_analysis/pareto_scenarios.json"
+      ],
+      "prerequisites": [],
+      "task_id": "task_06",
+      "started_at": null,
+      "status": "PENDING",
+      "command": null,
+      "alternative": null,
+      "objective": "pareto",
+      "expected_outputs": [],
+      "retry": null
+    },
+    {
+      "ended_at": null,
+      "elapsed_seconds": null,
+      "failure_reason": null,
+      "validation": "Frozen ChemBERTa inference on all 1947 existing valid unique REINVENT prior samples only; no improved generation or comparable docking yet.",
+      "code": null,
+      "artifacts": [
+        "experiment/research_analysis/reinvent_chemberta_predictions.csv",
+        "experiment/research_analysis/reinvent_chemberta_inference.json"
+      ],
+      "prerequisites": [],
+      "task_id": "task_07",
+      "started_at": null,
+      "status": "PENDING",
+      "command": null,
+      "alternative": null,
+      "objective": "reinvent",
+      "expected_outputs": [],
+      "retry": null
+    },
+    {
+      "ended_at": null,
+      "elapsed_seconds": null,
+      "failure_reason": null,
+      "validation": null,
+      "code": null,
+      "artifacts": [],
+      "prerequisites": [],
+      "task_id": "task_08",
+      "started_at": null,
+      "status": "PENDING",
+      "command": null,
+      "alternative": null,
+      "objective": "additional_space",
+      "expected_outputs": [],
+      "retry": null
+    },
+    {
+      "ended_at": null,
+      "elapsed_seconds": null,
+      "failure_reason": null,
+      "validation": "Baseline comparisons computed, but improved/new and independent reference groups not evaluated.",
+      "code": "experiment/research_analysis/chemical_space.py",
+      "artifacts": [
+        "experiment/research_analysis/chemical_space_metrics.json",
+        "experiment/research_analysis/chemical_space_sample.csv",
+        "experiment/research_analysis/chemical_space_pca.png"
+      ],
+      "prerequisites": [],
+      "task_id": "task_09",
+      "started_at": null,
+      "status": "PENDING",
+      "command": "python experiment/research_analysis/chemical_space.py",
+      "alternative": null,
+      "objective": "chemical_space",
+      "expected_outputs": [],
+      "retry": null
+    },
+    {
+      "ended_at": null,
+      "elapsed_seconds": null,
+      "failure_reason": null,
+      "validation": "No exact isomeric-SMILES or Murcko scaffold overlap across original splits; similarity and seed SD are not calibrated uncertainty.",
+      "code": "experiment/research_analysis/analysis.py",
+      "artifacts": [
+        "experiment/research_analysis/candidate_uncertainty.csv",
+        "experiment/research_analysis/split_integrity.json"
+      ],
+      "prerequisites": [],
+      "task_id": "task_10",
+      "started_at": null,
+      "status": "PENDING",
+      "command": null,
+      "alternative": null,
+      "objective": "uncertainty",
+      "expected_outputs": [],
+      "retry": null
+    },
+    {
+      "ended_at": null,
+      "elapsed_seconds": null,
+      "failure_reason": null,
+      "validation": null,
+      "code": null,
+      "artifacts": [],
+      "prerequisites": [],
+      "task_id": "task_11",
+      "started_at": null,
+      "status": "PENDING",
+      "command": null,
+      "alternative": null,
+      "objective": "consensus",
+      "expected_outputs": [],
+      "retry": null
+    },
+    {
+      "ended_at": null,
+      "elapsed_seconds": null,
+      "failure_reason": null,
+      "validation": null,
+      "code": null,
+      "artifacts": [],
+      "prerequisites": [],
+      "task_id": "task_12",
+      "started_at": null,
+      "status": "PENDING",
+      "command": null,
+      "alternative": null,
+      "objective": "final_selection",
+      "expected_outputs": [],
+      "retry": null
+    }
+  ]
+}

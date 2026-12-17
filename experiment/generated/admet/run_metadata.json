@@ -1,0 +1,137 @@
+{
+  "timestamp_utc": "2026-11-16T05:48:53.234650+00:00",
+  "command": [
+    "기말고사/skill/scripts/predict_admet.py",
+    "--input",
+    "기말고사/experiment/generated/admet_input.csv",
+    "--output-dir",
+    "기말고사/experiment/generated/admet"
+  ],
+  "input": "/Volumes/T9/딥러닝/기말고사/experiment/generated/admet_input.csv",
+  "input_sha256": "3636092dbd57478fc23c248d610a1f7ec8a80cb9440c7802d919db3060fb1cc9",
+  "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "platform": "macOS-14.2.1-arm64-arm-64bit",
+  "training_performed": false,
+  "official_source": "https://github.com/swansonk14/admet_ai/tree/v_2.0.1",
+  "weights": [
+    {
+      "path": "/Volumes/T9/딥러닝/admet_ai_inference/.venv/lib/python3.11/site-packages/admet_ai/resources/models/admet_classification/model_0.pt",
+      "sha256": "9a5fb298a6564e8ef739890c90b02e831521073f49eefd2310fb56cdb61a2378"
+    },
+    {
+      "path": "/Volumes/T9/딥러닝/admet_ai_inference/.venv/lib/python3.11/site-packages/admet_ai/resources/models/admet_classification/model_1.pt",
+      "sha256": "2bf047553eef397060af376e78dd4e990114df8428e05f734c4e4aca284280ca"
+    },
+    {
+      "path": "/Volumes/T9/딥러닝/admet_ai_inference/.venv/lib/python3.11/site-packages/admet_ai/resources/models/admet_classification/model_2.pt",
+      "sha256": "0e9d7eb3ff0b53bd2f20e43a75e0872c682b0ee27059dd50735c416d97a3fd24"
+    },
+    {
+      "path": "/Volumes/T9/딥러닝/admet_ai_inference/.venv/lib/python3.11/site-packages/admet_ai/resources/models/admet_classification/model_3.pt",
+      "sha256": "4b35cb5686f23c6e3e5a4c587a5c4dd79b7f1f46be26684260c0b78366145d58"
+    },
+    {
+      "path": "/Volumes/T9/딥러닝/admet_ai_inference/.venv/lib/python3.11/site-packages/admet_ai/resources/models/admet_classification/model_4.pt",
+      "sha256": "9fdac559e3058b5f7b03780f9c696223d27adb94c78f9eb9aba6154e2dbff492"
+    },
+    {
+      "path": "/Volumes/T9/딥러닝/admet_ai_inference/.venv/lib/python3.11/site-packages/admet_ai/resources/models/admet_regression/model_0.pt",
+      "sha256": "c709dc4526dc7f6cf39cea64190f63adbb2b95e280d34582c492fc53da64a1a4"
+    },
+    {
+      "path": "/Volumes/T9/딥러닝/admet_ai_inference/.venv/lib/python3.11/site-packages/admet_ai/resources/models/admet_regression/model_1.pt",
+      "sha256": "57e8011a180cddf8acf66f94f5b123023c3fed503e3870a2f3f6f5300a7f3c82"
+    },
+    {
+      "path": "/Volumes/T9/딥러닝/admet_ai_inference/.venv/lib/python3.11/site-packages/admet_ai/resources/models/admet_regression/model_2.pt",
+      "sha256": "05e8509fea4ddc4686c521d75ee2fe770113cb93f09a849a6378b0a0e3ce113e"
+    },
+    {
+      "path": "/Volumes/T9/딥러닝/admet_ai_inference/.venv/lib/python3.11/site-packages/admet_ai/resources/models/admet_regression/model_3.pt",
+      "sha256": "04b265ff444190247b159932ab2225afc844bae9552299bf1ddf99b336c28d71"
+    },
+    {
+      "path": "/Volumes/T9/딥러닝/admet_ai_inference/.venv/lib/python3.11/site-packages/admet_ai/resources/models/admet_regression/model_4.pt",
+      "sha256": "b58c76493744edfb022e50e531a8ad82453bdf543c2195d878ecfd248795c7c8"
+    }
+  ],
+  "weights_unchanged": true,
+  "featurizer": "Unmodified ADMETModel API; Chemprop MoleculeDatapoint / MoleculeDataset defaults",
+  "preprocessing": "RDKit canonical isomeric SMILES; no salt removal or protonation adjustment",
+  "device": "cpu",
+  "rows": 1947,
+  "ok": 1947,
+  "failed": 0,
+  "errors_and_retries": [],
+  "packages": {
+    "pytorch-lightning": "2.6.6",
+    "scikit-learn": "1.9.1",
+    "setuptools": "84.2.1",
+    "cloudpickle": "3.1.2",
+    "kiwisolver": "1.5.1",
+    "filelock": "4.2.9",
+    "pandas": "3.1.1",
+    "torchmetrics": "1.9.0",
+    "lightning-utilities": "0.15.3",
+    "packaging": "26.3",
+    "narwhals": "2.28.0",
+    "joblib": "1.6.0",
+    "Pygments": "2.21.0",
+    "mordredcommunity": "2.0.7",
+    "rich": "15.0.0",
+    "padelpy": "0.1.17",
+    "yarl": "1.25.1",
+    "networkx": "3.6.1",
+    "xarray": "2026.9.0",
+    "contourpy": "1.3.3",
+    "seaborn": "0.13.2",
+    "docstring_parser": "0.18.0",
+    "numpy": "2.4.6",
+    "propcache": "0.5.4",
+    "cuik_molmaker_pin": "2026.3.6",
+    "chemprop": "2.3.1",
+    "aiohappyeyeballs": "2.7.1",
+    "mhfp": "1.9.6",
+    "pillow": "13.0.0",
+    "sympy": "1.14.0",
+    "tqdm": "4.70.1",
+    "mdurl": "0.1.2",
+    "mpmath": "1.3.0",
+    "PyYAML": "6.0.3",
+    "fsspec": "2026.9.0",
+    "matplotlib": "3.11.2",
+    "aimsim_core": "2.2.3",
+    "astartes": "1.3.3",
+    "frozenlist": "1.8.0",
+    "rdkit": "2026.3.6",
+    "aiosignal": "1.4.0",
+    "admet_ai": "2.0.1",
+    "scipy": "1.17.1",
+    "ConfigArgParse": "1.9.0",
+    "cycler": "0.12.1",
+    "Jinja2": "3.1.6",
+    "markdown-it-py": "4.2.0",
+    "fonttools": "4.68.0",
+    "tzdata": "2026.6",
+    "lightning": "2.6.6",
+    "tabulate": "0.10.0",
+    "aiohttp": "3.14.5",
+    "attrs": "26.1.0",
+    "multidict": "7.2.1",
+    "pandas-flavor": "0.8.1",
+    "typing_extensions": "4.16.0",
+    "descriptastorus": "2.8.0",
+    "MarkupSafe": "3.0.4",
+    "python-dateutil": "4.0.0",
+    "psutil": "7.2.2",
+    "threadpoolctl": "3.8.0",
+    "torch": "2.15.0",
+    "multiprocess": "0.70.19",
+    "typed-argument-parser": "1.12.0",
+    "pyparsing": "3.3.3",
+    "six": "1.17.0",
+    "myerson": "1.0.1",
+    "dill": "0.4.1",
+    "idna": "3.20"
+  }
+}

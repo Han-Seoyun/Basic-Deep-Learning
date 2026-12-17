@@ -1,0 +1,21 @@
+{
+  "method": "REINVENT4 Mol2Mol, input-conditioned sampling",
+  "parent": "CHEMBL4931814",
+  "parent_smiles": "C[C@H](Oc1ccccc1F)c1nnc2n1CCCC2",
+  "model_inputs": [
+    "C[C@H](Oc1ccccc1F)c1nnc2n1CCCC2"
+  ],
+  "seed": 20261215,
+  "requested": 512,
+  "returned": 512,
+  "valid": 497,
+  "invalid": 15,
+  "exact_parent_rows": 13,
+  "duplicate_nonparent_rows": 222,
+  "unique_nonparent": 262,
+  "distinct_nonempty_scaffolds": 104,
+  "same_scaffold": 104,
+  "median_parent_tanimoto": 0.660714,
+  "initial_prior_overlap": 0,
+  "scope": "Post-selection exploration only. No activity, docking, ADMET, novelty or efficacy claim. Morgan radius 2, 2048 bits, no chirality. Unique by canonical isomeric SMILES."
+}

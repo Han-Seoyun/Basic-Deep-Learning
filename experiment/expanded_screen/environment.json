@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "python_tested": "3.12.1",
+  "packages_tested": {
+    "numpy": "2.4.1",
+    "pandas": "3.0.5"
+  },
+  "platform_independent": true,
+  "network_required": false,
+  "accelerator_required": false,
+  "command": "python skill/replay_screen.py"
+}
+

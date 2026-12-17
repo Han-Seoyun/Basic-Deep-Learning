@@ -1,0 +1,10 @@
+{
+  "analogues_scored": 262,
+  "parent_controls": 1,
+  "failures": 0,
+  "gnn_pIC50_ge_6": 239,
+  "extratrees_pIC50_ge_6": 159,
+  "both_pIC50_ge_6_gap_le_1_5": 144,
+  "unique_input_scaffolds": 104,
+  "note": "Predictions are model outputs, not experimental activity measurements."
+}

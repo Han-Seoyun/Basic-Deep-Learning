@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "b5o_redocking.csv",
+      "size_bytes": 307,
+      "sha256": "490ddf2e5a0cff4a1ba6f2d14d1aff8c3fbcecd5a57e6399f0ce0bf2bf97a82a"
+    },
+    {
+      "path": "candidate_interaction_fingerprint.csv",
+      "size_bytes": 751,
+      "sha256": "076299b58b5c59b5d5e1e13983ea6b1f1f8cabd40f64e86dab2200116ad3046d"
+    },
+    {
+      "path": "candidate_interactions.csv",
+      "size_bytes": 3576,
+      "sha256": "2cbc53895bad83768d378bcabede15f20acd28d68463eb0a28001f533654456d"
+    },
+    {
+      "path": "candidate_poses.sdf",
+      "size_bytes": 7216,
+      "sha256": "fdbc2d96935603e7bd8e3832a5c9f855257bf50c5a654762221f068c4471ef9e"
+    },
+    {
+      "path": "complex_H_review.pdb",
+      "size_bytes": 465196,
+      "sha256": "c2838b2669d1743b3ed3d537e9fdde681322e32081227876bde144bfe19fc544"
+    },
+    {
+      "path": "control_input.sdf",
+      "size_bytes": 181349,
+      "sha256": "2a272ad58320b86abc7efdb2baf73b0bf4d6fb782187575eebad264c950a920e"
+    },
+    {
+      "path": "control_panel.csv",
+      "size_bytes": 6917,
+      "sha256": "4ae7b66a51ef5aff8da88c8c67b624a5a8cb63165fbfe5c8779b08bb977bd373"
+    },
+    {
+      "path": "control_poses.sdf",
+      "size_bytes": 361300,
+      "sha256": "4e0ba3fe7b34fdc4a563555cd5a5881d70fa850e23208ae48fff13317cfd59b0"
+    },
+    {
+      "path": "control_scores.csv",
+      "size_bytes": 8926,
+      "sha256": "4b2fbd3e872026d519b273f95c4ab01ace2f338e6227ab814c75c9a591485b86"
+    },
+    {
+      "path": "docker_gnina.ps1",
+      "size_bytes": 669,
+      "sha256": "960b3ae314c3af5fca024d637d62eacc35b24b6d0d1d52bc05cff4e9fd835a04"
+    },
+    {
+      "path": "docking_controls.png",
+      "size_bytes": 249669,
+      "sha256": "67a3891d0adb6e14595cb5e3bccfd79ea87b06fdff13a4ff38a924265cb43fb8"
+    },
+    {
+      "path": "figure.py",
+      "size_bytes": 3829,
+      "sha256": "24b043a242ec5becfa3c6b8e00052cb821360208020f7ecd23311af9b914c358"
+    },
+    {
+      "path": "gnina.log",
+      "size_bytes": 65552,
+      "sha256": "4cad0859b55d2bf8c03d977cb16e20683e832c7b66dd9f58ba050eb89923d696"
+    },
+    {
+      "path": "metadata.json",
+      "size_bytes": 768,
+      "sha256": "4fb8ce284237cb156c28dec46035df0c55d70f7ba4de43f782a59628228d76d0"
+    },
+    {
+      "path": "posebusters_controls_candidates.csv",
+      "size_bytes": 29060,
+      "sha256": "123737a11dda3f117160a1edae1d71474355d8de8e980cfcd7f54d383c4f1c16"
+    },
+    {
+      "path": "prolif_analysis.py",
+      "size_bytes": 1807,
+      "sha256": "fc7faf001f0e458b0aa0951f4e72cdd0e30f60f778273462a9dfcd4a6d5afd9c"
+    },
+    {
+      "path": "prolif_metadata.json",
+      "size_bytes": 246,
+      "sha256": "c59638db5d511d910ffa21732d1acf122a3272c5b2101d402c4df8e7a87b61c3"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2118,
+      "sha256": "93561da4fa628a13e1995586517e95c760bc3d92c07f42ebeebb6354c1098a79"
+    },
+    {
+      "path": "redocking_source/B5O_seed_17.log",
+      "size_bytes": 1404,
+      "sha256": "d5e8027fccea074737b39332a7826d66c1a85bca525d34d8db7e96231aa88259"
+    },
+    {
+      "path": "redocking_source/B5O_seed_17.sdf",
+      "size_bytes": 25388,
+      "sha256": "46dc23741b69a0cb8d6c4a77c2878f9cd48ceaad062c6d401b09a32e6b639320"
+    },
+    {
+      "path": "redocking_source/B5O_seed_29.log",
+      "size_bytes": 1404,
+      "sha256": "9d92d8aa1137ee9f3f35aecf535fa996dbbf0aa4a4c5107eaad6482ff87b5552"
+    },
+    {
+      "path": "redocking_source/B5O_seed_29.sdf",
+      "size_bytes": 25387,
+      "sha256": "3dd16e2b2e9b3c18a870d0aca02e5edee204a19d08f34b8b0c8f055a220ffa8e"
+    },
+    {
+      "path": "redocking_source/B5O_seed_43.log",
+      "size_bytes": 1404,
+      "sha256": "0342d25193b0cce2e7d32b19174fc5b8567a23d9179b5ad417904a476c80556a"
+    },
+    {
+      "path": "redocking_source/B5O_seed_43.sdf",
+      "size_bytes": 25387,
+      "sha256": "57887fba899c975c53bd8e85594f1ddc9dfd51c357d9428f7505a1b98e4fa614"
+    },
+    {
+      "path": "reference_B5O.sdf",
+      "size_bytes": 2606,
+      "sha256": "e1133c944ace091f4031e80e01af1f07c9ced5211572c9fea7543cb73360cc49"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 129,
+      "sha256": "16f04746a32d78d6ff68320ed92fca311cf8d1e85c6aac2ca9ed2a2a23b1d2ec"
+    },
+    {
+      "path": "run.py",
+      "size_bytes": 12760,
+      "sha256": "36bc404121c55335ce1f019eed9605e0d8d53a98b64e58c61dba1525c6031fff"
+    },
+    {
+      "path": "summary.json",
+      "size_bytes": 2325,
+      "sha256": "fc06516a00f8320e7c45c6ef9fc6fe58133955fc3e24dd2ac17bc47e425e88bf"
+    }
+  ]
+}

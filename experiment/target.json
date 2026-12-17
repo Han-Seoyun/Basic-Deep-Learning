@@ -1,0 +1,62 @@
+{
+  "disease": "급성 골수성 백혈병(AML)",
+  "target": "인간 DHODH",
+  "gene": "DHODH",
+  "uniprot": "Q02127",
+  "chembl_id": "CHEMBL1966",
+  "action": "억제",
+  "hypothesis": "피리미딘 신생합성 억제를 통한 AML 분화 유도 가능성을 탐색. 생화학적 효소 억제 예측만으로 세포 분화/임상 효과를 입증하지 않음.",
+  "selection_status": "selected after five-target comparison",
+  "selection_basis": [
+    "동일 정제 기준으로 비교한 1,649개 고유 구조, 462개 Murcko 골격",
+    "인간 무변이 1.6 Å 공결정 구조 6J3B 및 비공유결합성 억제제 포켓",
+    "KDM1A의 기전 혼합과 ENPP1의 아연 배위 복잡성보다 단기 도킹 분석이 용이하다고 판단",
+    "MEN1은 엄격한 단일단백질 confidence=9 기준에서 193개로 축소; PPI complex 데이터를 배제한 보수적 비교라는 한계",
+    "WEE1은 유용한 대안이나 kinase 선택성 대조와 추가 off-target 평가 필요"
+  ],
+  "pdb": {
+    "id": "6J3B",
+    "chain": "A",
+    "resolution_angstrom": 1.6,
+    "species": "Homo sapiens",
+    "mutation": "No per RCSB",
+    "ligand": "B5O / inhibitor 1289",
+    "cofactors": [
+      "FMN",
+      "ORO"
+    ],
+    "preparation_status": "raw crystal downloaded; docking preparation and protonation validation pending",
+    "docking_completed": false
+  },
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27641501/",
+      "claim": "DHODH inhibition and differentiation in preclinical AML models"
+    },
+    {
+      "url": "https://www.rcsb.org/structure/6J3B",
+      "claim": "human structure metadata"
+    },
+    {
+      "url": "https://doi.org/10.1002/2211-5463.12658",
+      "claim": "human DHODH inhibitor structural evidence"
+    },
+    {
+      "url": "https://www.rcsb.org/structure/6TUY",
+      "claim": "noncovalent LSD1 inhibitor structural alternative"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7466750/",
+      "claim": "ENPP1 structures and zinc occupancy"
+    },
+    {
+      "url": "https://www.rcsb.org/structure/8E90",
+      "claim": "human menin inhibitor complex"
+    },
+    {
+      "url": "https://www.rcsb.org/structure/5V5Y",
+      "claim": "human WEE1 inhibitor complex"
+    }
+  ],
+  "scope": "기말 과제의 데이터·해석·자원 균형에 따른 선택이며 모든 질환/타겟 중 최선이라는 주장 아님"
+}

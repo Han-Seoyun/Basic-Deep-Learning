@@ -1,0 +1,99 @@
+22:33:14 <INFO> Started REINVENT 4.8.24 (C) AstraZeneca 2017, 2023 on 2026-12-16
+22:33:14 <INFO> Command line: -c -s 41 -l sampling.log config.json
+22:33:14 <INFO> Python version 3.12.16
+22:33:14 <INFO> PyTorch version 2.12.0+cu126 git 7661cd9c6b841b62b7f411aa52ec51f05457263b
+22:33:14 <INFO> PyTorch compiled with CUDA version 12.6
+22:33:14 <INFO> RDKit version 2026.09.3
+22:33:14 <INFO> Platform Windows-11-10.0.26300-SP0
+22:33:14 <INFO> Number of PyTorch CUDA devices 1
+22:33:14 <INFO> Using CPU AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD
+22:33:14 <INFO> Set seed for all random generators to 41
+22:33:14 <INFO> Starting Sampling
+22:33:15 <INFO> Number of network parameters: 17,713,863
+22:33:15 <INFO> Network architecture:
+EncoderDecoder(
+  (encoder): Encoder(
+    (layers): ModuleList(
+      (0-5): 6 x EncoderLayer(
+        (self_attn): MultiHeadedAttention(
+          (linears): ModuleList(
+            (0-3): 4 x Linear(in_features=256, out_features=256, bias=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (feed_forward): PositionwiseFeedForward(
+          (w_1): Linear(in_features=256, out_features=2048, bias=True)
+          (w_2): Linear(in_features=2048, out_features=256, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (sublayer): ModuleList(
+          (0-1): 2 x SublayerConnection(
+            (norm): LayerNorm()
+            (dropout): Dropout(p=0.1, inplace=False)
+          )
+        )
+      )
+    )
+    (norm): LayerNorm()
+  )
+  (decoder): Decoder(
+    (layers): ModuleList(
+      (0-5): 6 x DecoderLayer(
+        (self_attn): MultiHeadedAttention(
+          (linears): ModuleList(
+            (0-3): 4 x Linear(in_features=256, out_features=256, bias=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (src_attn): MultiHeadedAttention(
+          (linears): ModuleList(
+            (0-3): 4 x Linear(in_features=256, out_features=256, bias=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (feed_forward): PositionwiseFeedForward(
+          (w_1): Linear(in_features=256, out_features=2048, bias=True)
+          (w_2): Linear(in_features=2048, out_features=256, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (sublayer): ModuleList(
+          (0-2): 3 x SublayerConnection(
+            (norm): LayerNorm()
+            (dropout): Dropout(p=0.1, inplace=False)
+          )
+        )
+      )
+    )
+    (norm): LayerNorm()
+  )
+  (src_embed): Sequential(
+    (0): Embeddings(
+      (lut): Embedding(455, 256)
+    )
+    (1): PositionalEncoding(
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+  )
+  (tgt_embed): Sequential(
+    (0): Embeddings(
+      (lut): Embedding(455, 256)
+    )
+    (1): PositionalEncoding(
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+  )
+  (generator): Generator(
+    (proj): Linear(in_features=256, out_features=455, bias=True)
+  )
+)
+22:33:15 <INFO> Using generator Mol2Mol
+22:33:15 <INFO> Writing sampled SMILES to CSV file raw.csv
+22:33:15 <INFO> Sampling 512 SMILES from model model.prior
+22:35:25 <INFO> Sampled SMILES C[C@@H](Oc1ccccc1F)c1cc2n3c(nnc13)CCCC2 failed to sanitize.
+22:35:25 <INFO> Sampled SMILES Cc1nc2ccccc2n2c1CCCC2 failed to sanitize.
+22:35:25 <INFO> Sampled SMILES CC(c1nnc2n1CCCC2)O(=O)COc1ccccc1Cl failed to sanitize.
+22:35:25 <INFO> Sampled SMILES CCCC[C@@H](C)N=c1nnc([C@H](C)Oc2ccccc2F)n2c1CCCC2 failed to sanitize.
+22:35:25 <INFO> Sampled SMILES C[C@H](Oc1ccccc(F)c1N)c1nnc2n1CCCC2 failed to sanitize.
+22:35:25 <INFO> Sampled SMILES C[C@@H](oc1ccccc1F)c1nnc2n1CCCC2 failed to sanitize.
+22:35:25 <INFO> Sampled SMILES O=[SiH2][C@H](Oc1ccccc1F)c1nnc2n1CCCC2 failed to sanitize.
+22:35:26 <INFO> Finished REINVENT on 2026-12-16

@@ -1,0 +1,6 @@
+ligand,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1,UNL1
+protein,TYR38.A,TYR38.A,LEU42.A,MET43.A,LEU46.A,LEU46.A,PRO52.A,HIS56.A,HIS56.A,ALA59.A,PHE62.A,THR63.A,LEU68.A,ARG136.A,ARG136.A,ARG136.A,VAL143.A,TYR356.A,TYR356.A,LEU359.A,LEU359.A,THR360.A
+interaction,HBAcceptor,VdWContact,VdWContact,VdWContact,Hydrophobic,VdWContact,VdWContact,Hydrophobic,VdWContact,VdWContact,Hydrophobic,VdWContact,Hydrophobic,HBAcceptor,Anionic,VdWContact,VdWContact,Hydrophobic,VdWContact,Hydrophobic,VdWContact,VdWContact
+CHEMBL4931814_s1,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,3,0,0
+CHEMBL5952135_s1,0,0,1,0,0,1,0,2,0,5,1,1,0,0,2,1,1,0,0,1,2,1
+B5O_crystal,1,2,0,4,1,7,3,2,2,2,2,1,1,2,0,8,0,1,2,0,1,1

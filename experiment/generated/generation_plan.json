@@ -1,0 +1,9 @@
+{
+  "model": "REINVENT4 local PubChem prior",
+  "prior_sha256": "fe8cd1678452ad292a8f93e97cb19a85959b729e17113e157180d5e69ae89ef3",
+  "seed": 20261116,
+  "requested": 2000,
+  "method": "unconditional de novo prior sampling; not fine-tuned or target-conditioned",
+  "novelty_definition": "canonical isomeric SMILES absent from the provided ChEMBL37 input; not novel to PubChem/training/patents",
+  "all_generated_rows_retained": true
+}

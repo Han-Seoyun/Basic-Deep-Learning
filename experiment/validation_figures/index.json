@@ -1,0 +1,81 @@
+{
+  "font": "Malgun Gothic",
+  "dpi": 300,
+  "figures": [
+    {
+      "path": "experiment/validation_figures/group_validation.png",
+      "description": "Scaffold와 assay 연결 성분을 분리한 두 검증의 fold별 RMSE와 OOF 통합 성능. 각 fold의 표본 수를 병기한다.",
+      "question_id": "model_selection",
+      "inputs": [
+        "experiment/validation_cv/oof_predictions.csv"
+      ],
+      "sha256": "a58d2212c12870842e6db9c6b82997e15d93fab4e4c8759fc4883b9d09e008e8",
+      "function": "folds"
+    },
+    {
+      "path": "experiment/validation_figures/domain_validation.png",
+      "description": "Scaffold OOF RMSE와 두 후보의 전역 경험적 90% 오차 범위. 색칠한 유사도 구간은 0.40 이상 0.50 미만이다.",
+      "question_id": "model_selection",
+      "inputs": [
+        "experiment/validation_cv/oof_predictions.csv",
+        "experiment/validation_cv/candidate_uncertainty.csv",
+        "experiment/research_analysis/test_similarity_error_diagnostics.csv"
+      ],
+      "sha256": "a8af8c74d5631df60e103d30c3d01975985cd462518334efa83bbd88382c8d8e",
+      "function": "domain"
+    },
+    {
+      "path": "experiment/validation_figures/resource_profile.png",
+      "description": "253개 시험 구조, 같은 입력 순서로 기록한 모델별 추론 중앙값과 최대 메모리. CPU와 CUDA 관측치를 각각 해석한다.",
+      "question_id": "model_selection",
+      "inputs": [
+        "experiment/benchmark/benchmark.csv"
+      ],
+      "sha256": "ae05c56f3d04ff6bbdca54124b62920fd4795dcab0df423df90b3c49d96d9069",
+      "function": "resources"
+    },
+    {
+      "path": "experiment/validation_figures/objective_order.png",
+      "description": "활성 목적을 AttentiveFP로 고정한 Pareto 이후의 유사도 민감도와 반대 순서의 통과 수.",
+      "question_id": "model_selection",
+      "inputs": [
+        "experiment/robustness/threshold.csv",
+        "experiment/robustness/order.csv",
+        "experiment/research_analysis/pareto_scenarios.csv",
+        "experiment/analogue_evaluation/analogue_results.csv"
+      ],
+      "sha256": "845abc58abb3312aa133821a1e32e5da9e26df4f672fb18af2e989384ac2aca9",
+      "function": "sensitivity"
+    },
+    {
+      "path": "experiment/validation_figures/candidate_pair.png",
+      "description": "기본 후보와 사후 대안의 원자 연결, 입체표기, 두 모델의 예측값 및 물성 차이.",
+      "question_id": "candidate_structure",
+      "inputs": [
+        "experiment/robustness/candidates.csv"
+      ],
+      "sha256": "363291e16af8114bfef2e8ed68d55dbea7b505a9e93d693ca284e8840c1be317",
+      "function": "alternatives"
+    },
+    {
+      "path": "experiment/validation_figures/matched_sampling.png",
+      "description": "REINVENT4 prior와 Mol2Mol을 같은 512회씩 세 seed로 비교한 별도 실험. 262개 원래 유사체와 따로 집계했다.",
+      "question_id": "expanded_search",
+      "inputs": [
+        "experiment/robustness/diversity.csv"
+      ],
+      "sha256": "1bbfcc496d6a9e9631179a7de5370d9094a67ce3ec40719326ab50aab9e58742",
+      "function": "matched"
+    },
+    {
+      "path": "experiment/validation_figures/docking_controls.png",
+      "description": "실측 활성 양극단을 동일 수로 표집한 GNINA 대조 패널. 점은 화합물이며 선은 중앙값이다.",
+      "question_id": "model_selection",
+      "inputs": [
+        "experiment/docking_controls/control_scores.csv"
+      ],
+      "sha256": "99e796d215eeffb89de0374ecb96bfef9c1f99838d8876134f57ec6d4f69cfb5",
+      "function": "controls"
+    }
+  ]
+}

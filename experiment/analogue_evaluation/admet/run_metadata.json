@@ -1,0 +1,148 @@
+{
+  "timestamp_utc": "2026-12-16T01:37:09.966619+00:00",
+  "command": [
+    "skill/solar-deep-learning-report/scripts/predict_admet.py",
+    "--input",
+    "experiment/generated/seeded/analogues.csv",
+    "--output-dir",
+    "experiment/analogue_evaluation/admet"
+  ],
+  "input": "E:\\딥러닝\\기말고사\\experiment\\generated\\seeded\\analogues.csv",
+  "input_sha256": "7ff5353b27bee5d3fd24a47e3a42ec33088fb7c727449afc0e7e4db0853f0c98",
+  "python": "3.11.18 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 18:13:29) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "training_performed": false,
+  "official_source": "https://github.com/swansonk14/admet_ai/tree/v_2.0.1",
+  "weights": [
+    {
+      "path": "E:\\딥러닝\\admet_ai_inference\\.venv_win\\Lib\\site-packages\\admet_ai\\resources\\models\\admet_classification\\model_0.pt",
+      "sha256": "9a5fb298a6564e8ef739890c90b02e831521073f49eefd2310fb56cdb61a2378"
+    },
+    {
+      "path": "E:\\딥러닝\\admet_ai_inference\\.venv_win\\Lib\\site-packages\\admet_ai\\resources\\models\\admet_classification\\model_1.pt",
+      "sha256": "2bf047553eef397060af376e78dd4e990114df8428e05f734c4e4aca284280ca"
+    },
+    {
+      "path": "E:\\딥러닝\\admet_ai_inference\\.venv_win\\Lib\\site-packages\\admet_ai\\resources\\models\\admet_classification\\model_2.pt",
+      "sha256": "0e9d7eb3ff0b53bd2f20e43a75e0872c682b0ee27059dd50735c416d97a3fd24"
+    },
+    {
+      "path": "E:\\딥러닝\\admet_ai_inference\\.venv_win\\Lib\\site-packages\\admet_ai\\resources\\models\\admet_classification\\model_3.pt",
+      "sha256": "4b35cb5686f23c6e3e5a4c587a5c4dd79b7f1f46be26684260c0b78366145d58"
+    },
+    {
+      "path": "E:\\딥러닝\\admet_ai_inference\\.venv_win\\Lib\\site-packages\\admet_ai\\resources\\models\\admet_classification\\model_4.pt",
+      "sha256": "9fdac559e3058b5f7b03780f9c696223d27adb94c78f9eb9aba6154e2dbff492"
+    },
+    {
+      "path": "E:\\딥러닝\\admet_ai_inference\\.venv_win\\Lib\\site-packages\\admet_ai\\resources\\models\\admet_regression\\model_0.pt",
+      "sha256": "c709dc4526dc7f6cf39cea64190f63adbb2b95e280d34582c492fc53da64a1a4"
+    },
+    {
+      "path": "E:\\딥러닝\\admet_ai_inference\\.venv_win\\Lib\\site-packages\\admet_ai\\resources\\models\\admet_regression\\model_1.pt",
+      "sha256": "57e8011a180cddf8acf66f94f5b123023c3fed503e3870a2f3f6f5300a7f3c82"
+    },
+    {
+      "path": "E:\\딥러닝\\admet_ai_inference\\.venv_win\\Lib\\site-packages\\admet_ai\\resources\\models\\admet_regression\\model_2.pt",
+      "sha256": "05e8509fea4ddc4686c521d75ee2fe770113cb93f09a849a6378b0a0e3ce113e"
+    },
+    {
+      "path": "E:\\딥러닝\\admet_ai_inference\\.venv_win\\Lib\\site-packages\\admet_ai\\resources\\models\\admet_regression\\model_3.pt",
+      "sha256": "04b265ff444190247b159932ab2225afc844bae9552299bf1ddf99b336c28d71"
+    },
+    {
+      "path": "E:\\딥러닝\\admet_ai_inference\\.venv_win\\Lib\\site-packages\\admet_ai\\resources\\models\\admet_regression\\model_4.pt",
+      "sha256": "b58c76493744edfb022e50e531a8ad82453bdf543c2195d878ecfd248795c7c8"
+    }
+  ],
+  "weights_unchanged": true,
+  "featurizer": "Unmodified ADMETModel API; Chemprop MoleculeDatapoint / MoleculeDataset defaults",
+  "preprocessing": "RDKit canonical isomeric SMILES; no salt removal or protonation adjustment",
+  "device": "cuda",
+  "rows": 262,
+  "ok": 262,
+  "failed": 0,
+  "errors_and_retries": [],
+  "packages": {
+    "packaging": "26.3",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0",
+    "pip": "26.2.2",
+    "mpmath": "1.3.0",
+    "mhfp": "1.9.6",
+    "tzdata": "2026.6",
+    "typing_extensions": "4.16.0",
+    "threadpoolctl": "3.8.0",
+    "tabulate": "0.10.0",
+    "sympy": "1.14.0",
+    "six": "1.17.0",
+    "PyYAML": "6.0.3",
+    "pyparsing": "3.3.3",
+    "Pygments": "2.21.0",
+    "psutil": "7.2.2",
+    "propcache": "0.5.4",
+    "pillow": "13.0.0",
+    "padelpy": "0.1.17",
+    "numpy": "2.4.6",
+    "networkx": "3.6.1",
+    "narwhals": "2.28.0",
+    "multidict": "7.2.1",
+    "mdurl": "0.1.2",
+    "MarkupSafe": "3.0.4",
+    "kiwisolver": "1.5.1",
+    "idna": "3.20",
+    "fsspec": "2026.9.0",
+    "frozenlist": "1.8.0",
+    "fonttools": "4.68.0",
+    "filelock": "4.2.10",
+    "docstring_parser": "0.18.0",
+    "dill": "0.4.1",
+    "cycler": "0.12.1",
+    "ConfigArgParse": "1.9.0",
+    "colorama": "0.4.6",
+    "cloudpickle": "3.1.2",
+    "attrs": "26.1.0",
+    "aiohappyeyeballs": "2.7.1",
+    "yarl": "1.25.1",
+    "typed-argument-parser": "1.12.0",
+    "tqdm": "4.70.1",
+    "scipy": "1.17.1",
+    "rdkit": "2026.9.2",
+    "python-dateutil": "4.0.0",
+    "multiprocess": "0.70.19",
+    "markdown-it-py": "4.3.0",
+    "lightning-utilities": "0.15.3",
+    "joblib": "1.6.0",
+    "Jinja2": "3.1.6",
+    "contourpy": "1.3.3",
+    "aiosignal": "1.4.0",
+    "scikit-learn": "1.9.1",
+    "rich": "15.0.0",
+    "pandas": "3.1.1",
+    "myerson": "1.0.1",
+    "mordredcommunity": "2.0.7",
+    "matplotlib": "3.11.2",
+    "aiohttp": "3.14.5",
+    "xarray": "2026.9.0",
+    "torchmetrics": "1.9.0",
+    "seaborn": "0.13.2",
+    "cuik_molmaker_pin": "2026.9.2",
+    "astartes": "1.3.3",
+    "aimsim_core": "2.2.3",
+    "pytorch-lightning": "2.6.6",
+    "pandas-flavor": "0.8.1",
+    "lightning": "2.6.6",
+    "descriptastorus": "2.8.0",
+    "chemprop": "2.3.1",
+    "admet_ai": "2.0.1",
+    "torch": "2.15.0+cu132",
+    "msgpack": "1.2.4",
+    "mrcfile": "1.5.4",
+    "mda-xdrlib": "0.2.0",
+    "gemmi": "0.7.5",
+    "mmtf-python": "1.1.3",
+    "GridDataFormats": "1.2.0",
+    "MDAnalysis": "2.11.0",
+    "prolif": "2.2.3"
+  }
+}

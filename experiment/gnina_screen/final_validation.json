@@ -1,0 +1,127 @@
+{
+  "input_state_records": 3879,
+  "output_pose_records": 34911,
+  "unique_input_state_ids": 3879,
+  "unique_output_state_ids": 3879,
+  "parents_expected": 2509,
+  "parents_with_output": 2509,
+  "missing_state_ids": [],
+  "extra_state_ids": [],
+  "pose_count_mismatches": {},
+  "all_states_present": true,
+  "states_with_9_poses": 3879,
+  "states_with_other_pose_count": {},
+  "parents_ranked": 2509,
+  "top10": [
+    {
+      "id": "CHEMBL2139606",
+      "source": "ChEMBL",
+      "best_state_id": "CHEMBL2139606_s1",
+      "best_CNNscore": "0.9679881930",
+      "best_CNNaffinity": "7.6495575905",
+      "best_minimizedAffinity": "-10.29992",
+      "best_CNN_VS": "7.4046812057",
+      "gnn_pIC50_mean": "6.460750579833984",
+      "ecfp_extratrees_pIC50": "6.574166618076486"
+    },
+    {
+      "id": "CHEMBL1601878",
+      "source": "ChEMBL",
+      "best_state_id": "CHEMBL1601878_s1",
+      "best_CNNscore": "0.9677095413",
+      "best_CNNaffinity": "7.5501403809",
+      "best_minimizedAffinity": "-9.09868",
+      "best_CNN_VS": "7.3063430786",
+      "gnn_pIC50_mean": "6.292872905731201",
+      "ecfp_extratrees_pIC50": "7.318684800554872"
+    },
+    {
+      "id": "CHEMBL5487054",
+      "source": "ChEMBL",
+      "best_state_id": "CHEMBL5487054_s1",
+      "best_CNNscore": "0.9561614990",
+      "best_CNNaffinity": "6.6879363060",
+      "best_minimizedAffinity": "-10.29527",
+      "best_CNN_VS": "6.3947472572",
+      "gnn_pIC50_mean": "6.014537811279297",
+      "ecfp_extratrees_pIC50": "6.539274690135492"
+    },
+    {
+      "id": "CHEMBL1181519",
+      "source": "ChEMBL",
+      "best_state_id": "CHEMBL1181519_s2",
+      "best_CNNscore": "0.9541063905",
+      "best_CNNaffinity": "5.9287567139",
+      "best_minimizedAffinity": "-9.63367",
+      "best_CNN_VS": "5.6566648483",
+      "gnn_pIC50_mean": "6.325145721435547",
+      "ecfp_extratrees_pIC50": "6.516457775866684"
+    },
+    {
+      "id": "CHEMBL5941781",
+      "source": "ChEMBL",
+      "best_state_id": "CHEMBL5941781_s1",
+      "best_CNNscore": "0.9538853765",
+      "best_CNNaffinity": "6.5115408897",
+      "best_minimizedAffinity": "-10.69402",
+      "best_CNN_VS": "6.2112636566",
+      "gnn_pIC50_mean": "6.171921253204346",
+      "ecfp_extratrees_pIC50": "6.622985243986263"
+    },
+    {
+      "id": "CHEMBL1183847",
+      "source": "ChEMBL",
+      "best_state_id": "CHEMBL1183847_s2",
+      "best_CNNscore": "0.9516606331",
+      "best_CNNaffinity": "7.2188324928",
+      "best_minimizedAffinity": "-8.30022",
+      "best_CNN_VS": "6.8698787689",
+      "gnn_pIC50_mean": "6.293324947357178",
+      "ecfp_extratrees_pIC50": "6.102093538040312"
+    },
+    {
+      "id": "CHEMBL5222530",
+      "source": "ChEMBL",
+      "best_state_id": "CHEMBL5222530_s1",
+      "best_CNNscore": "0.9512907863",
+      "best_CNNaffinity": "6.0416908264",
+      "best_minimizedAffinity": "-9.58254",
+      "best_CNN_VS": "5.7474050522",
+      "gnn_pIC50_mean": "6.150941848754883",
+      "ecfp_extratrees_pIC50": "7.107528540917544"
+    },
+    {
+      "id": "CHEMBL3989661",
+      "source": "ChEMBL",
+      "best_state_id": "CHEMBL3989661_s1",
+      "best_CNNscore": "0.9511492848",
+      "best_CNNaffinity": "5.1768641472",
+      "best_minimizedAffinity": "-7.00998",
+      "best_CNN_VS": "4.9239706993",
+      "gnn_pIC50_mean": "6.3539299964904785",
+      "ecfp_extratrees_pIC50": "6.257660097362369"
+    },
+    {
+      "id": "CHEMBL4997729",
+      "source": "ChEMBL",
+      "best_state_id": "CHEMBL4997729_s2",
+      "best_CNNscore": "0.9464508891",
+      "best_CNNaffinity": "7.2078227997",
+      "best_minimizedAffinity": "-11.60164",
+      "best_CNN_VS": "6.8218502998",
+      "gnn_pIC50_mean": "6.137966156005859",
+      "ecfp_extratrees_pIC50": "6.360208046615472"
+    },
+    {
+      "id": "CHEMBL3354326",
+      "source": "ChEMBL",
+      "best_state_id": "CHEMBL3354326_s1",
+      "best_CNNscore": "0.9461512566",
+      "best_CNNaffinity": "6.6836428642",
+      "best_minimizedAffinity": "-9.31731",
+      "best_CNN_VS": "6.3237371445",
+      "gnn_pIC50_mean": "6.090334415435791",
+      "ecfp_extratrees_pIC50": "6.524500544318491"
+    }
+  ]
+}

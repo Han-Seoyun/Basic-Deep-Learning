@@ -1,0 +1,41 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "./skill"
+  ],
+  "providers": {
+    "upstage": {
+      "name": "Upstage",
+      "env": [
+        "UPSTAGE_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.upstage.ai/v1"
+      },
+      "models": {
+        "solar-mini-4-5-261203": {
+          "name": "Solar Mini 4.5 MAX",
+          "modelID": "solar-mini-4-5-261203",
+          "body": {
+            "reasoning_effort": "max"
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 512000,
+            "output": 128000
+          }
+        }
+      }
+    }
+  },
+  "model": "upstage/solar-mini-4-5-261203"
+}

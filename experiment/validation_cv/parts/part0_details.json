@@ -1,0 +1,131 @@
+{
+  "part_index": 0,
+  "part_count": 3,
+  "details": [
+    {
+      "validation_mode": "scaffold_5fold",
+      "outer_fold": 1,
+      "outer_training_n": 1060,
+      "outer_test_n": 336,
+      "inner_training_n": 941,
+      "inner_validation_n": 119,
+      "outer_test_groups": 79,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 46,
+          "inner_validation_RMSE": 0.8461874454581919,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold1_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 32,
+          "inner_validation_RMSE": 0.8672253064705322,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold1_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 40,
+          "inner_validation_RMSE": 0.8449141575827499,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold1_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 120.94366324700002,
+      "extratrees_fit_predict_seconds": 13.354910439999912
+    },
+    {
+      "validation_mode": "scaffold_5fold",
+      "outer_fold": 4,
+      "outer_training_n": 1080,
+      "outer_test_n": 316,
+      "inner_training_n": 968,
+      "inner_validation_n": 112,
+      "outer_test_groups": 78,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 21,
+          "inner_validation_RMSE": 0.903846201700266,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold4_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 28,
+          "inner_validation_RMSE": 0.9234282875545881,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold4_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 37,
+          "inner_validation_RMSE": 0.8852382742315829,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold4_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 92.83717100800004,
+      "extratrees_fit_predict_seconds": 17.109142996000173
+    },
+    {
+      "validation_mode": "assay_component_5fold",
+      "outer_fold": 2,
+      "outer_training_n": 992,
+      "outer_test_n": 404,
+      "inner_training_n": 892,
+      "inner_validation_n": 100,
+      "outer_test_groups": 14,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 5,
+          "inner_validation_RMSE": 1.5482130424697056,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold2_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 10,
+          "inner_validation_RMSE": 1.5659932983247633,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold2_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 14,
+          "inner_validation_RMSE": 1.5968691957166508,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold2_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 44.77323704300011,
+      "extratrees_fit_predict_seconds": 11.36738448799997
+    },
+    {
+      "validation_mode": "assay_component_5fold",
+      "outer_fold": 5,
+      "outer_training_n": 847,
+      "outer_test_n": 549,
+      "inner_training_n": 735,
+      "inner_validation_n": 112,
+      "outer_test_groups": 13,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 21,
+          "inner_validation_RMSE": 1.3582353643945146,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold5_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 19,
+          "inner_validation_RMSE": 1.3127667895768618,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold5_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 20,
+          "inner_validation_RMSE": 1.3454023687208982,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold5_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 44.921009357,
+      "extratrees_fit_predict_seconds": 7.92395278999993
+    }
+  ],
+  "elapsed_seconds": 306.86407804489136
+}

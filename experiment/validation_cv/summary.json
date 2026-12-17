@@ -1,0 +1,137 @@
+{
+  "development_n": 1396,
+  "official_test_n": 253,
+  "development_scaffolds": 392,
+  "development_assay_components": 67,
+  "aggregate_metrics": [
+    {
+      "validation_mode": "scaffold_5fold",
+      "model": "AttentiveFP ensemble",
+      "n": 1396,
+      "MAE": 0.75647804878269,
+      "RMSE": 0.9730597056404285,
+      "R2": 0.44121742789953233,
+      "Spearman": 0.6589746505910922,
+      "AUROC_pIC50_ge_6": 0.8224967264833498,
+      "precision_pIC50_ge_6": 0.8224699828473413,
+      "recall_pIC50_ge_6": 0.9283639883833494
+    },
+    {
+      "validation_mode": "scaffold_5fold",
+      "model": "ECFP ExtraTrees",
+      "n": 1396,
+      "MAE": 0.7298368868590012,
+      "RMSE": 0.9401280325914221,
+      "R2": 0.47839964296907966,
+      "Spearman": 0.6964044826159612,
+      "AUROC_pIC50_ge_6": 0.8424471770419144,
+      "precision_pIC50_ge_6": 0.852504638218924,
+      "recall_pIC50_ge_6": 0.8896418199419167
+    },
+    {
+      "validation_mode": "assay_component_5fold",
+      "model": "AttentiveFP ensemble",
+      "n": 1396,
+      "MAE": 1.0158006596417595,
+      "RMSE": 1.2366071850951201,
+      "R2": 0.09754115478402092,
+      "Spearman": 0.38364206091988806,
+      "AUROC_pIC50_ge_6": 0.6387424362430962,
+      "precision_pIC50_ge_6": 0.7482014388489209,
+      "recall_pIC50_ge_6": 0.9060987415295256
+    },
+    {
+      "validation_mode": "assay_component_5fold",
+      "model": "ECFP ExtraTrees",
+      "n": 1396,
+      "MAE": 0.8469345644107095,
+      "RMSE": 1.082764858387365,
+      "R2": 0.30811776603359675,
+      "Spearman": 0.6144373627003381,
+      "AUROC_pIC50_ge_6": 0.8028209579736465,
+      "precision_pIC50_ge_6": 0.8217194570135746,
+      "recall_pIC50_ge_6": 0.8789932236205228
+    }
+  ],
+  "conformal_90": {
+    "AttentiveFP ensemble": {
+      "global_q90": 1.6095054799942776,
+      "bins": {
+        "<0.30": {
+          "n": 42,
+          "q90": 1.6103298788141416
+        },
+        "0.30\u2013<0.40": {
+          "n": 93,
+          "q90": 2.003777456649872
+        },
+        "0.40\u2013<0.50": {
+          "n": 81,
+          "q90": 1.833482390002316
+        },
+        "0.50\u2013<0.60": {
+          "n": 152,
+          "q90": 1.9343504314791249
+        },
+        "0.60\u2013<0.70": {
+          "n": 328,
+          "q90": 1.6095054799942776
+        },
+        "0.70\u2013<0.80": {
+          "n": 538,
+          "q90": 1.3988336617032795
+        },
+        "\u22650.80": {
+          "n": 162,
+          "q90": 1.4683015937127983
+        }
+      },
+      "official_test_global_q90_coverage": 0.8853754940711462
+    },
+    "ECFP ExtraTrees": {
+      "global_q90": 1.5739583530216263,
+      "bins": {
+        "<0.30": {
+          "n": 42,
+          "q90": 2.0901725162955724
+        },
+        "0.30\u2013<0.40": {
+          "n": 93,
+          "q90": 2.1330810432935694
+        },
+        "0.40\u2013<0.50": {
+          "n": 81,
+          "q90": 2.004745430368592
+        },
+        "0.50\u2013<0.60": {
+          "n": 152,
+          "q90": 1.8410785874975968
+        },
+        "0.60\u2013<0.70": {
+          "n": 328,
+          "q90": 1.460479434599936
+        },
+        "0.70\u2013<0.80": {
+          "n": 538,
+          "q90": 1.3710881014526048
+        },
+        "\u22650.80": {
+          "n": 162,
+          "q90": 1.343972114374406
+        }
+      },
+      "official_test_global_q90_coverage": 0.9169960474308301
+    }
+  },
+  "support_thresholds_from_scaffold_oof": {
+    "similarity_p05": 0.3219354838709677,
+    "similarity_p25": 0.5887254901960784
+  },
+  "interpretation": [
+    "Outer-fold predictions are untouched by fitting and checkpoint selection.",
+    "Inner validation is group-disjoint and selects AttentiveFP checkpoints; both models fit the same inner-training rows.",
+    "Assay components join assays connected through multi-assay molecules, preventing an assay bridge across folds.",
+    "The 90% intervals are finite-sample absolute-residual intervals calibrated on scaffold OOF predictions; they quantify empirical model error, not experimental or clinical uncertainty.",
+    "Similarity categories are empirical support strata based on OOF quantiles, not validated applicability-domain boundaries."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "training_unique_structures": true,
+    "split_row_ids_match_predictions": true,
+    "scaffolds_disjoint": true,
+    "chembl_counts_match": true,
+    "chembl_finite_predictions": true,
+    "generated_counts_match": true,
+    "generated_finite_predictions": true,
+    "priority_100_unique_structures_scaffolds": true,
+    "priority_excludes_all_known_dhodh": true,
+    "priority_sources": true,
+    "priority_neighborhood_60": true,
+    "priority_generated_novel_to_input": true,
+    "same_admet_weight_hashes": true,
+    "generated_prediction_counts": true,
+    "funnel_nonincreasing": true,
+    "population_count_matches_saved_metadata": true,
+    "ligands_parse": true,
+    "six_figures_present": true
+  },
+  "all_passed": true,
+  "limits": [
+    "Does not validate clinical efficacy",
+    "GNINA docking and protonation checks not performed",
+    "No external prospective assay validation",
+    "ADMET percentile columns are not used as probabilities"
+  ]
+}

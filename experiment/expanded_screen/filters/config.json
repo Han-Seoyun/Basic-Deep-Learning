@@ -1,0 +1,1 @@
+{"seed":20261123,"mw":[150,550],"logP":[-1,5],"hba_max":10,"hbd_max":5,"tpsa_max":140,"logS_min":-5,"ames_max_exclusive":0.5,"herg_max_exclusive":0.5,"dili_max_exclusive":0.7,"model_min_pIC50":6,"max_model_gap":1.5,"scale":[1000,5000,10000],"prepare_n":5000,"ph":[7.4,7.4],"max_states":2}

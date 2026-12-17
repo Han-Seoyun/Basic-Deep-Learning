@@ -1,0 +1,16 @@
+{
+  "checkpoint_complete": true,
+  "checkpoint_rows_done": 2897819,
+  "expected_rows": 2897819,
+  "input_hash_unchanged": true,
+  "weights_unchanged": true,
+  "weights_count": 10,
+  "device": "cuda",
+  "training_performed": false,
+  "input_output_rows": 2897819,
+  "ok": 2897804,
+  "failed": 15,
+  "missing_duplicate_or_mismatched_rows": 0,
+  "failure_file_rows": 15,
+  "verified_complete": true
+}

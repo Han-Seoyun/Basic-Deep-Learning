@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "command": "python skill/replay_screen.py",
+  "python": "3.12.1",
+  "packages": {
+    "numpy": "2.4.1",
+    "pandas": "3.0.5"
+  },
+  "inputs": {
+    "config.json": "4c057b7f89fd0a7e5909267f63fc8c5af41ec64ccc3ccc4cea6c84b780568a75",
+    "scored_predictions.csv.gz": "181250c1056e69beb3a0179c9cc651dfe5ff14ab214adc0a7d124884c3ed6d56",
+    "verified_parents.csv": "4f6c570b16ab4b6d6f6059783a8f9aa949b923e92a9c7b93d1f4b75e4d3552dc",
+    "verified_states.csv": "addc4d7b295e18eabd25ff64ebac9f35216e25e80aa64092d1ea10c7cf56ba96",
+    "state_scores.csv": "90814a216598bc961b79984e2e2182a0eb29e7b458f1e1c69c7bdeef4acc7a3a",
+    "phase1_integrity.json": "c8f7c9fdbcb503bf0209cf24ffcbd6938ecdcd6aede27acb539ee8c01c9f977a",
+    "posebusters_representatives.csv": "2545437f55eb98b07039f46655a1cbf01ddabfe7232fb2acb16adc1e24cf64c7",
+    "parents_without_verified_state.csv": "26f2f8f27b03c15372ac3426b02132d80b8ccac9d9aa7f7acf7afceb9a0bf705"
+  },
+  "expected": {
+    "parent_scores_valid.csv": "3fb1ff357924e9960a369529e719f5d28023e5c2538303167fb1785daf9da5ab",
+    "pareto_scenarios.csv": "7f9d5d782afbb7c2ab3787e71cc63287dac97ed24f382bfcbb45a06f91fa24ff"
+  },
+  "outputs": {
+    "parent_scores_valid.csv": "7842d5a9c7816a48736f52860d482d5e64e40bdf549cb827c1987547063e2849",
+    "pareto_scenarios.csv": "f7ba10ecaa5cb53d335b8509a85683aebe8b25d553d5a2e9a78b81bc463df67c",
+    "replay_summary.json": "58bca9126f23217b156bdec46168f947038192073f8271925b370b86e523d685",
+    "selected_for_structure_preparation.csv": "87f3ed8d43826c3ab5bcea435ce7f739e89e7dc9d397a7eb71188871af1c4b61"
+  },
+  "checks": {
+    "selection_order_matches_structure_handoff": true,
+    "GNINA_parent_aggregation_matches": true,
+    "Pareto_flags_match": true,
+    "final_priority": "CHEMBL4931814"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "held-out scaffold test from same ChEMBL source; not independent external validation",
+  "label": "pIC50 >= 6; below threshold is lower measured activity, not presumed inactive",
+  "n": 253,
+  "positive_count": 194,
+  "results": {
+    "gnn_mean": {
+      "auroc": 0.7897955617683032,
+      "auprc": 0.9047471951157247,
+      "spearman": 0.44236234376170036,
+      "ef_1pct": {
+        "value": 1.3041237113402062,
+        "selected_count": 3,
+        "actives_in_selected": 3
+      },
+      "ef_5pct": {
+        "value": 1.3041237113402062,
+        "selected_count": 13,
+        "actives_in_selected": 13
+      }
+    },
+    "ecfp_extratrees": {
+      "auroc": 0.7854272234841867,
+      "auprc": 0.903595988428971,
+      "spearman": 0.5463343225623986,
+      "ef_1pct": {
+        "value": 1.3041237113402062,
+        "selected_count": 3,
+        "actives_in_selected": 3
+      },
+      "ef_5pct": {
+        "value": 1.2038065027755749,
+        "selected_count": 13,
+        "actives_in_selected": 12
+      }
+    },
+    "chemberta_pred_pIC50": {
+      "auroc": 0.7665996854796436,
+      "auprc": 0.8891651098271224,
+      "spearman": 0.4638923899215122,
+      "ef_1pct": {
+        "value": 1.3041237113402062,
+        "selected_count": 3,
+        "actives_in_selected": 3
+      },
+      "ef_5pct": {
+        "value": 1.1034892942109438,
+        "selected_count": 13,
+        "actives_in_selected": 11
+      }
+    }
+  }
+}

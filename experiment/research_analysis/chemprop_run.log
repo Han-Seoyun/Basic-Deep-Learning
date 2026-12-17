@@ -1,0 +1,25 @@
+Wrote config file to experiment\research_analysis\chemprop_run\config.toml
+┌───┬─────────────────┬────────────────────┬────────┬───────┬───────┐
+│   │ Name            │ Type               │ Params │ Mode  │ FLOPs │
+├───┼─────────────────┼────────────────────┼────────┼───────┼───────┤
+│ 0 │ message_passing │ BondMessagePassing │  227 K │ train │     0 │
+│ 1 │ agg             │ NormAggregation    │      0 │ train │     0 │
+│ 2 │ bn              │ Identity           │      0 │ train │     0 │
+│ 3 │ predictor       │ RegressionFFN      │ 90.6 K │ train │     0 │
+│ 4 │ X_d_transform   │ Identity           │      0 │ train │     0 │
+│ 5 │ metrics         │ ModuleList         │      0 │ train │     0 │
+└───┴─────────────────┴────────────────────┴────────┴───────┴───────┘
+Trainable params: 318 K                                                        
+Non-trainable params: 0                                                        
+Total params: 318 K                                                            
+Total estimated model params size (MB): 1.273                                  
+Modules in train mode: 25                                                      
+Modules in eval mode: 0                                                        
+Total FLOPs: 0                                                                 
+Epoch 30/39 ---------------- 19/19 0:00:00 •        48.00it/s v_num: 0.000     
+                                   0:00:00                    train_loss_step: 
+                                                              0.534 val_loss:  
+                                                              0.646            
+                                                              train_loss_epoch:
+                                                              0.381            
+Predicting ---------------------------------- 4/4 0:00:00 • 0:00:00 21.28it/s 

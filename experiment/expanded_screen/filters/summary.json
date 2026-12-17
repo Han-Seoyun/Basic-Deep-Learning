@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "rows": 2899766,
+  "first_outcome_counts": {
+    "ChEMBL": {
+      "failed_input": 15,
+      "pass": 168503,
+      "physchem": 892046,
+      "solubility": 505525,
+      "toxicity": 1331730
+    },
+    "REINVENT": {
+      "pass": 322,
+      "physchem": 470,
+      "solubility": 244,
+      "toxicity": 911
+    }
+  },
+  "downstream_linkage": {
+    "ChEMBL": {
+      "filter_pass": 168503,
+      "saved_activity_predictions": 158299,
+      "structure_excluded_before_activity_inference": 10204
+    },
+    "REINVENT": {
+      "filter_pass": 322,
+      "saved_activity_predictions": 322,
+      "structure_excluded_before_activity_inference": 0
+    }
+  },
+  "structure_exclusions": {
+    "multiple_fragments_keep_original": 9874,
+    "unsupported_element": 298,
+    "duplicate": 18,
+    "known_DHODH": 14
+  },
+  "criteria": {
+    "mw": [
+      150,
+      550
+    ],
+    "logP": [
+      -1,
+      5
+    ],
+    "hba_max": 10,
+    "hbd_max": 5,
+    "tpsa_max": 140,
+    "logS_min": -5,
+    "ames_max_exclusive": 0.5,
+    "herg_max_exclusive": 0.5,
+    "dili_max_exclusive": 0.7
+  },
+  "input_hashes": {
+    "filter_flags.csv.gz": "1f6ea33fe30c39494356b173d2f6b72154f72a20a924e11dddfca713f316016d",
+    "structure_excluded.csv": "ad77a56376e2bd8ac74bc1d60c4f1e3ae2b33c883f272f72b724f71fe12dbeca",
+    "source_provenance.json": "4bb06496aed0cd581631dc6b1446abc84736f71aa71d954349274b155fa834a9",
+    "scored_predictions.csv.gz": "181250c1056e69beb3a0179c9cc651dfe5ff14ab214adc0a7d124884c3ed6d56"
+  },
+  "reproducibility_boundary": "Replays every stored ADMET/property threshold decision for all rows. ADMET model inference and the later RDKit structure standardization are represented by source hashes and survivor-ID linkage rather than rerun."
+}

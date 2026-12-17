@@ -1,0 +1,101 @@
+[
+  {
+    "target": "DHODH",
+    "chembl_id": "CHEMBL1966",
+    "retrieved_activity_rows": 6675,
+    "exact_binding_ic50_nm_rows": 2393,
+    "accepted_measurements": 1847,
+    "conflicting_structures_removed": 18,
+    "curated_unique_structures": 1649,
+    "murcko_scaffolds": 462,
+    "pIC50_min": 4.0,
+    "pIC50_max": 9.920818753952375,
+    "pIC50_ge6": 1227,
+    "rejections": {
+      "target_confidence_or_variant": 59,
+      "endpoint": 4282,
+      "validity_or_duplicate_flag": 427,
+      "missing_or_multifragment": 60
+    },
+    "pdb": "6J3B",
+    "resolution": 1.6
+  },
+  {
+    "target": "MEN1",
+    "chembl_id": "CHEMBL1615381",
+    "retrieved_activity_rows": 706,
+    "exact_binding_ic50_nm_rows": 706,
+    "accepted_measurements": 196,
+    "conflicting_structures_removed": 0,
+    "curated_unique_structures": 193,
+    "murcko_scaffolds": 88,
+    "pIC50_min": 4.069050968832477,
+    "pIC50_max": 9.0,
+    "pIC50_ge6": 151,
+    "rejections": {
+      "validity_or_duplicate_flag": 9,
+      "target_confidence_or_variant": 501
+    },
+    "pdb": "8E90",
+    "resolution": 1.85
+  },
+  {
+    "target": "KDM1A",
+    "chembl_id": "CHEMBL6136",
+    "retrieved_activity_rows": 5536,
+    "exact_binding_ic50_nm_rows": 5536,
+    "accepted_measurements": 3629,
+    "conflicting_structures_removed": 32,
+    "curated_unique_structures": 3267,
+    "murcko_scaffolds": 1436,
+    "pIC50_min": 3.359518563029578,
+    "pIC50_max": 10.301029995663981,
+    "pIC50_ge6": 2374,
+    "rejections": {
+      "target_confidence_or_variant": 170,
+      "validity_or_duplicate_flag": 1538,
+      "missing_or_multifragment": 199
+    },
+    "pdb": "6TUY",
+    "resolution": 2.6
+  },
+  {
+    "target": "ENPP1",
+    "chembl_id": "CHEMBL5925",
+    "retrieved_activity_rows": 493,
+    "exact_binding_ic50_nm_rows": 493,
+    "accepted_measurements": 407,
+    "conflicting_structures_removed": 18,
+    "curated_unique_structures": 325,
+    "murcko_scaffolds": 134,
+    "pIC50_min": 4.330962199114844,
+    "pIC50_max": 9.698970004336019,
+    "pIC50_ge6": 194,
+    "rejections": {
+      "validity_or_duplicate_flag": 61,
+      "missing_or_multifragment": 25
+    },
+    "pdb": "6WEW",
+    "resolution": 2.73
+  },
+  {
+    "target": "WEE1",
+    "chembl_id": "CHEMBL5491",
+    "retrieved_activity_rows": 1487,
+    "exact_binding_ic50_nm_rows": 1487,
+    "accepted_measurements": 1130,
+    "conflicting_structures_removed": 56,
+    "curated_unique_structures": 936,
+    "murcko_scaffolds": 344,
+    "pIC50_min": 4.102372908709558,
+    "pIC50_max": 10.0,
+    "pIC50_ge6": 861,
+    "rejections": {
+      "target_confidence_or_variant": 49,
+      "validity_or_duplicate_flag": 307,
+      "missing_or_multifragment": 1
+    },
+    "pdb": "5V5Y",
+    "resolution": 1.9
+  }
+]

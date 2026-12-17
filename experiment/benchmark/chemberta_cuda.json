@@ -1,0 +1,88 @@
+{
+  "model": "Frozen ChemBERTa + Ridge",
+  "device": "cuda",
+  "n": 253,
+  "checkpoint": "experiment/research_analysis/chemberta_model/pytorch_model.bin",
+  "checkpoint_sha256": "95571af26b61ba8d56b9d61ff108b5c9afe96fd69ea3cbd1901d9421e3d2dd6d",
+  "capacity_value": 3427440,
+  "capacity_unit": "model_parameters",
+  "load_seconds": 0.4352501999819651,
+  "featurization_seconds": 0.026919900003122166,
+  "warmup_seconds": 0.2604717999929562,
+  "inference_repetitions": [
+    {
+      "repeat": 1,
+      "wall_seconds": 0.03524699999252334,
+      "process_cpu_seconds": 0.03125,
+      "peak_rss_bytes": 1226203136,
+      "rss_before_bytes": 1225662464,
+      "peak_rss_delta_bytes": 540672,
+      "peak_cuda_allocated_bytes": 46637568,
+      "cuda_allocated_before_bytes": 13719552,
+      "peak_cuda_delta_bytes": 32918016
+    },
+    {
+      "repeat": 2,
+      "wall_seconds": 0.037329600017983466,
+      "process_cpu_seconds": 0.03125,
+      "peak_rss_bytes": 1226211328,
+      "rss_before_bytes": 1226207232,
+      "peak_rss_delta_bytes": 4096,
+      "peak_cuda_allocated_bytes": 46637568,
+      "cuda_allocated_before_bytes": 13719552,
+      "peak_cuda_delta_bytes": 32918016
+    },
+    {
+      "repeat": 3,
+      "wall_seconds": 0.037922599993180484,
+      "process_cpu_seconds": 0.046875,
+      "peak_rss_bytes": 1226215424,
+      "rss_before_bytes": 1226211328,
+      "peak_rss_delta_bytes": 4096,
+      "peak_cuda_allocated_bytes": 46637568,
+      "cuda_allocated_before_bytes": 13719552,
+      "peak_cuda_delta_bytes": 32918016
+    }
+  ],
+  "inference_median_seconds": 0.037329600017983466,
+  "throughput_median_molecules_per_second": 6777.463457366747,
+  "peak_rss_mib": 1169.41015625,
+  "peak_rss_delta_mib": 0.515625,
+  "peak_cuda_allocated_mib": 44.47705078125,
+  "peak_cuda_delta_mib": 31.39306640625,
+  "rmse": 1.0126582708800935,
+  "prediction_sha256": "7f1800aafb0b1c802772a7bdae08c85cab515be21db673614ee702dcdad5b096",
+  "head_checkpoint": "experiment/research_analysis/chemberta_ridge.joblib",
+  "head_checkpoint_sha256": "dfd91e52de2fbb43de691fcc1fba31d408c655504a5423cfdc31aed016a911fa",
+  "started_utc": "2026-12-16T13:52:21.192781+00:00",
+  "finished_utc": "2026-12-16T13:52:22.745519+00:00",
+  "system_gpu_before": {
+    "utilization_percent": 7,
+    "memory_used_mib": 878
+  },
+  "system_gpu_after": {
+    "utilization_percent": 63,
+    "memory_used_mib": 1043
+  },
+  "test_ids_sha256": "8c4af42ecdce63f95831bdef1d201a7153c981dab3c6b1ebd92c6f92f6fff0bf",
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda_runtime": "13.2",
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "rdkit": "2026.09.2",
+    "packages": {
+      "dgl": "1.1.2",
+      "dgllife": "0.3.2",
+      "transformers": "4.46.3",
+      "chemprop": "2.3.1",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2"
+    },
+    "torch_threads": 2,
+    "batch_size": 64,
+    "warmup_full_sets": 1,
+    "full_repetitions": 3
+  }
+}

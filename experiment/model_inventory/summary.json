@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "scope": "Models that produced project predictions or direct comparison results",
+  "models": [
+    {
+      "model": "AttentiveFP ensemble",
+      "class": "deep-learning activity regressor",
+      "training_target": "curated human DHODH exact biochemical IC50 transformed to pIC50",
+      "input": "canonical isomeric SMILES converted to molecular graphs",
+      "output": "mean pIC50 prediction from seeds 17, 29, and 43",
+      "decision_role": "primary activity gate and final-candidate activity estimate",
+      "software": {
+        "architecture": "DGL-LifeSci AttentiveFPPredictor",
+        "dgl": "1.1.2",
+        "dgllife": "0.3.2",
+        "method_source": "https://pubmed.ncbi.nlm.nih.gov/31408336/"
+      },
+      "checkpoint": {
+        "status": "included",
+        "files": [
+          {
+            "path": "experiment/models/attentivefp_seed17.pt",
+            "bytes": 505508,
+            "sha256": "7cff5274dddf998adc877df72bf2a47c1417fc63e343a5d8dbb96865481abbb5"
+          },
+          {
+            "path": "experiment/models/attentivefp_seed29.pt",
+            "bytes": 505508,
+            "sha256": "023ee5e574f95e51352d4171df8a6086aa5313edf5ce58b1e84c596c953b0a8e"
+          },
+          {
+            "path": "experiment/models/attentivefp_seed43.pt",
+            "bytes": 505508,
+            "sha256": "d85ae74c1ccd2b3b4b121874867f4e4b6c6ec26d5a6145eed0f56b5fd47afa6b"
+          }
+        ]
+      },
+      "resources": [
+        {
+          "device": "cpu",
+          "n": 253,
+          "median_inference_seconds": 0.32224810001207516,
+          "molecules_per_second": 785.1093613601436,
+          "peak_rss_mib": 729.03125,
+          "peak_cuda_allocated_mib": 0.0,
+          "measurement_scope": "same frozen 253-compound scaffold-held-out test set; one warm-up and three full repetitions"
+        }
+      ],
+      "limits": [
+        "Three seeds share one scaffold split and are not independent external validation."
+      ]
+    },
+    {
+      "model": "ECFP ExtraTrees",
+      "class": "fingerprint machine-learning activity baseline",
+      "training_target": "same curated human DHODH pIC50 split as AttentiveFP",
+      "input": "Morgan ECFP fingerprint",
+      "output": "predicted pIC50",
+      "decision_role": "independent representation gate and disagreement check",
+      "software": {
+        "scikit-learn": "1.9.1",
+        "method_source": "https://doi.org/10.1007/s10994-006-6226-1"
+      },
+      "checkpoint": {
+        "status": "included",
+        "files": [
+          {
+            "path": "experiment/models/ecfp_extratrees.joblib",
+            "bytes": 21721169,
+            "sha256": "7fbd5a6c68af2da1196c6ad3ffd6a1a0d9f4246043db4193516a6b0c84c6d1e6"
+          }
+        ]
+      },
+      "resources": [
+        {
+          "device": "cpu",
+          "n": 253,
+          "median_inference_seconds": 0.0895763999724295,
+          "molecules_per_second": 2824.4046431634924,
+          "peak_rss_mib": 694.296875,
+          "peak_cuda_allocated_mib": 0.0,
+          "measurement_scope": "same frozen 253-compound scaffold-held-out test set; one warm-up and three full repetitions"
+        }
+      ],
+      "limits": [
+        "The saved scikit-learn estimator has no CUDA inference path."
+      ]
+    },
+    {
+      "model": "Frozen ChemBERTa + Ridge",
+      "class": "SMILES-transformer comparison regressor",
+      "training_target": "frozen pretrained encoder; Ridge head fitted to project DHODH pIC50 training split",
+      "input": "tokenized SMILES",
+      "output": "Ridge pIC50 prediction from attention-masked mean-pooled embeddings",
+      "decision_role": "held-out model comparison and candidate sensitivity analysis; not a screening gate",
+      "software": {
+        "checkpoint_name": "DeepChem/ChemBERTa-77M-MLM",
+        "transformers": "4.46.3",
+        "torch": "2.15.0+cu132",
+        "method_source": "https://arxiv.org/abs/2010.09885"
+      },
+      "checkpoint": {
+        "status": "included",
+        "files": [
+          {
+            "path": "experiment/research_analysis/chemberta_model/pytorch_model.bin",
+            "bytes": 13734116,
+            "sha256": "95571af26b61ba8d56b9d61ff108b5c9afe96fd69ea3cbd1901d9421e3d2dd6d"
+          },
+          {
+            "path": "experiment/research_analysis/chemberta_ridge.joblib",
+            "bytes": 2085,
+            "sha256": "dfd91e52de2fbb43de691fcc1fba31d408c655504a5423cfdc31aed016a911fa"
+          }
+        ]
+      },
+      "resources": [
+        {
+          "device": "cpu",
+          "n": 253,
+          "median_inference_seconds": 0.734906099998625,
+          "molecules_per_second": 344.2616682600313,
+          "peak_rss_mib": 749.54296875,
+          "peak_cuda_allocated_mib": 0.0,
+          "measurement_scope": "same frozen 253-compound scaffold-held-out test set; one warm-up and three full repetitions"
+        },
+        {
+          "device": "cuda",
+          "n": 253,
+          "median_inference_seconds": 0.037329600017983466,
+          "molecules_per_second": 6777.463457366747,
+          "peak_rss_mib": 1169.41015625,
+          "peak_cuda_allocated_mib": 44.47705078125,
+          "measurement_scope": "same frozen 253-compound scaffold-held-out test set; one warm-up and three full repetitions"
+        }
+      ],
+      "limits": [
+        "The encoder is frozen; only the Ridge head was fitted to this project."
+      ]
+    },
+    {
+      "model": "Chemprop D-MPNN",
+      "class": "directed-message-passing comparison regressor",
+      "training_target": "project DHODH pIC50 training split; validation-only early stopping",
+      "input": "canonical SMILES converted to directed molecular graphs",
+      "output": "predicted pIC50",
+      "decision_role": "held-out model comparison; not a screening gate",
+      "software": {
+        "chemprop": "2.3.1",
+        "implementation_source": "https://github.com/chemprop/chemprop"
+      },
+      "checkpoint": {
+        "status": "included",
+        "files": [
+          {
+            "path": "experiment/research_analysis/chemprop_run/model_0/best.pt",
+            "bytes": 1281475,
+            "sha256": "7c49167a5198b5fcfa774ca1c6c536a8a47c4962f40962d6f0ebce41b6323a44"
+          }
+        ]
+      },
+      "resources": [
+        {
+          "device": "cpu",
+          "n": 253,
+          "median_inference_seconds": 0.1614265999814961,
+          "molecules_per_second": 1567.2757775298537,
+          "peak_rss_mib": 959.22265625,
+          "peak_cuda_allocated_mib": 0.0,
+          "measurement_scope": "same frozen 253-compound scaffold-held-out test set; one warm-up and three full repetitions"
+        },
+        {
+          "device": "cuda",
+          "n": 253,
+          "median_inference_seconds": 0.02448520000325516,
+          "molecules_per_second": 10332.772448922826,
+          "peak_rss_mib": 1296.31640625,
+          "peak_cuda_allocated_mib": 47.50390625,
+          "measurement_scope": "same frozen 253-compound scaffold-held-out test set; one warm-up and three full repetitions"
+        }
+      ],
+      "limits": [
+        "D-MPNN; one seed; early stopping on validation only; exact original split verified"
+      ]
+    },
+    {
+      "model": "ADMET-AI",
+      "class": "pretrained ADMET and physicochemical predictor",
+      "training_target": "official ADMET-AI endpoint models; no project retraining",
+      "input": "RDKit canonical isomeric SMILES",
+      "output": "endpoint-specific regression values or class probabilities",
+      "decision_role": "full-library solubility, physicochemical, and ADMET filtering",
+      "software": {
+        "admet_ai": "2.0.1",
+        "chemprop": "2.3.1",
+        "torch": "2.15.0+cu132",
+        "official_source": "https://github.com/swansonk14/admet_ai/tree/v_2.0.1"
+      },
+      "checkpoint": {
+        "status": "recorded_external_not_submitted",
+        "official_source": "https://github.com/swansonk14/admet_ai/tree/v_2.0.1",
+        "recorded_weight_hashes": [
+          "9a5fb298a6564e8ef739890c90b02e831521073f49eefd2310fb56cdb61a2378",
+          "2bf047553eef397060af376e78dd4e990114df8428e05f734c4e4aca284280ca",
+          "0e9d7eb3ff0b53bd2f20e43a75e0872c682b0ee27059dd50735c416d97a3fd24",
+          "4b35cb5686f23c6e3e5a4c587a5c4dd79b7f1f46be26684260c0b78366145d58",
+          "9fdac559e3058b5f7b03780f9c696223d27adb94c78f9eb9aba6154e2dbff492",
+          "c709dc4526dc7f6cf39cea64190f63adbb2b95e280d34582c492fc53da64a1a4",
+          "57e8011a180cddf8acf66f94f5b123023c3fed503e3870a2f3f6f5300a7f3c82",
+          "05e8509fea4ddc4686c521d75ee2fe770113cb93f09a849a6378b0a0e3ce113e",
+          "04b265ff444190247b159932ab2225afc844bae9552299bf1ddf99b336c28d71",
+          "b58c76493744edfb022e50e531a8ad82453bdf543c2195d878ecfd248795c7c8"
+        ]
+      },
+      "resources": [
+        {
+          "device": "cuda",
+          "n": 2897819,
+          "compute_seconds": 59569.48352269943,
+          "rows_per_second": 48.64603197198718,
+          "measurement_scope": "complete ChEMBL input run; not comparable to the 253-compound benchmark"
+        }
+      ],
+      "limits": [
+        "Weights are not in the submitted experiment folder; exact hashes are recorded and predictions are submitted.",
+        "Endpoint direction must be read from endpoint metadata."
+      ]
+    },
+    {
+      "model": "GNINA",
+      "class": "3D CNN docking and pose scorer",
+      "training_target": "pretrained GNINA container models; no project retraining",
+      "input": "prepared receptor, docking box, and protonated 3D ligand states",
+      "output": "pose, CNNscore, CNNaffinity, and minimizedAffinity",
+      "decision_role": "structure-based score and pose evaluation",
+      "software": {
+        "container_digest": "gnina/gnina@sha256:9da3dc61eef272cecb60798933a9a977d028c47024845fdf1f05a941ce5e25a2",
+        "method_source": "https://doi.org/10.1186/s13321-021-00522-2"
+      },
+      "checkpoint": {
+        "status": "container_digest_recorded",
+        "container": "gnina/gnina@sha256:9da3dc61eef272cecb60798933a9a977d028c47024845fdf1f05a941ce5e25a2"
+      },
+      "resources": [],
+      "limits": [
+        "No model-weight file is submitted separately; the immutable container digest is the execution identity.",
+        "Docking scores are model outputs rather than experimental binding affinities."
+      ]
+    },
+    {
+      "model": "REINVENT4",
+      "class": "SMILES generative model",
+      "training_target": "pretrained PubChem prior for initial sampling and pretrained Mol2Mol prior for candidate-conditioned sampling; no project fine-tuning",
+      "input": "initial prior sampling or CHEMBL4931814-conditioned Mol2Mol input",
+      "output": "generated SMILES subsequently validated and rescored by separate tools",
+      "decision_role": "chemical-space expansion",
+      "software": {
+        "initial_version": "4.8.24",
+        "mol2mol_version": "4.8.24",
+        "method_source": "https://doi.org/10.1186/s13321-024-00812-5"
+      },
+      "checkpoint": {
+        "status": "initial_included_mol2mol_recorded_external",
+        "initial": {
+          "path": "experiment/models/reinvent_pubchem.prior",
+          "bytes": 23528840,
+          "sha256": "fe8cd1678452ad292a8f93e97cb19a85959b729e17113e157180d5e69ae89ef3"
+        },
+        "initial_expected_sha256": "fe8cd1678452ad292a8f93e97cb19a85959b729e17113e157180d5e69ae89ef3",
+        "mol2mol_sha256": "3bdf03adb4e77f21a1d344adcb8b2e18f06004cf9b9f276e412c5a7c4468ea31",
+        "mol2mol_url": "https://zenodo.org/records/20701824/files/pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior"
+      },
+      "resources": [],
+      "limits": [
+        "Generation probability and QED are not DHODH activity measurements.",
+        "The Mol2Mol prior hash and URL are recorded but its weight file is not submitted."
+      ]
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": "experiment/models/gnn_config.json",
+      "bytes": 787,
+      "sha256": "576078f0cb1bd7d6db71d17d07172668668354cfae2fae563f159c71da0da29c"
+    },
+    {
+      "path": "experiment/benchmark/summary.json",
+      "bytes": 20319,
+      "sha256": "e88c1db8fdceda58ccec0ee51a0ab13f79679f688739b34976eee51b25a80b34"
+    },
+    {
+      "path": "experiment/admet/run_metadata.json",
+      "bytes": 5335,
+      "sha256": "1fd69bad170647418ded063a3c51ebe6ffd0de387f8f8381f0f15c66bd722567"
+    },
+    {
+      "path": "experiment/docking_controls/metadata.json",
+      "bytes": 768,
+      "sha256": "4fb8ce284237cb156c28dec46035df0c55d70f7ba4de43f782a59628228d76d0"
+    },
+    {
+      "path": "experiment/generated/generation_plan.json",
+      "bytes": 434,
+      "sha256": "019bfebd179493db921247b55de8ab10f98d17cb690830faf00dc1375c3905da"
+    },
+    {
+      "path": "experiment/generated/seeded/environment.json",
+      "bytes": 371,
+      "sha256": "70511645f8476dc9370ff8fd3c7844b3d5189e65fb2b3a3df28e8f2851180414"
+    },
+    {
+      "path": "experiment/research_analysis/chemberta_metrics.json",
+      "bytes": 1584,
+      "sha256": "b9e11786ddb64fd7af6007aec2300f834132fb354421c2d107917c5982b4dad3"
+    },
+    {
+      "path": "experiment/research_analysis/chemprop_metrics.json",
+      "bytes": 370,
+      "sha256": "2642aa5cc0547dee2e4ebc7b433a88e76b92a7f9b83f0aabc110676333e4c305"
+    }
+  ],
+  "interpretation": {
+    "selection": "AttentiveFP and ExtraTrees are the activity gates; ChemBERTa and Chemprop are held-out comparison models.",
+    "resource_scope": "Only the four frozen activity models share the matched 253-compound benchmark. Other timings have different inputs and must not be compared as model speed rankings.",
+    "reproduction": "Included checkpoints can be hash-verified directly. External ADMET-AI and Mol2Mol weights require official retrieval followed by recorded-hash verification; GNINA is pinned by container digest."
+  }
+}

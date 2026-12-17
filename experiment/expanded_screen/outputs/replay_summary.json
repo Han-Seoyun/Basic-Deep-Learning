@@ -1,0 +1,67 @@
+{
+  "front_counts": {
+    "activity": 1,
+    "activity_docking": 5,
+    "activity_admet": 39,
+    "activity_docking_admet": 433,
+    "full_objective_front_with_domain_and_agreement": 1
+  },
+  "final_priority_ids": [
+    "CHEMBL4931814"
+  ],
+  "selected_for_structure_preparation": 2596,
+  "structure_verified_parents": 2509,
+  "ranking": {
+    "input_states": 3879,
+    "invalid_states": 6,
+    "valid_states": 3873,
+    "input_parents": 2509,
+    "retained_parents": 2507,
+    "excluded_parents": [
+      "CHEMBL1461393",
+      "CHEMBL4973222"
+    ]
+  },
+  "activity_decisions": {
+    "ChEMBL:either_model_below_6": 155671,
+    "ChEMBL:eligible": 2592,
+    "ChEMBL:model_gap_above_1.5": 36,
+    "REINVENT:either_model_below_6": 318,
+    "REINVENT:eligible": 4
+  },
+  "pose_qc": {
+    "rows": 2507,
+    "checks": [
+      "mol_pred_loaded",
+      "mol_cond_loaded",
+      "sanitization",
+      "inchi_convertible",
+      "all_atoms_connected",
+      "no_radicals",
+      "bond_lengths",
+      "bond_angles",
+      "internal_steric_clash",
+      "aromatic_ring_flatness",
+      "non-aromatic_ring_non-flatness",
+      "double_bond_flatness",
+      "internal_energy",
+      "protein-ligand_maximum_distance",
+      "minimum_distance_to_protein",
+      "minimum_distance_to_organic_cofactors",
+      "minimum_distance_to_inorganic_cofactors",
+      "minimum_distance_to_waters",
+      "volume_overlap_with_protein",
+      "volume_overlap_with_organic_cofactors",
+      "volume_overlap_with_inorganic_cofactors",
+      "volume_overlap_with_waters"
+    ],
+    "all_22_pass": 2208
+  },
+  "limitations": [
+    "Saved property and activity predictions are replay inputs; neural inference is not repeated.",
+    "The full ChEMBL ADMET table is represented by its hash and per-row threshold flags.",
+    "Verified parent/state CSVs record structure-preparation survivors; SDF geometry generation is not repeated.",
+    "GNINA scores and PoseBusters checks are computational diagnostics, not binding or efficacy evidence.",
+    "Tanimoto >= 0.4 and model disagreement <= 1.5 are post-screen exploratory heuristics."
+  ]
+}

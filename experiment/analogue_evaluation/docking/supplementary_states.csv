@@ -1,0 +1,3 @@
+id,state_id,state_smiles,charge
+M2M_0172,M2M_0172_original,C[C@H](Oc1ccccc1[P+](C)=O)c1nnc2n1CCCC2,1
+M2M_0178,M2M_0178_original,CN1C(=O)N[C@@H](c2nnc3n2CCCC3)C1=O,0

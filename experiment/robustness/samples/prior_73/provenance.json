@@ -1,0 +1,11 @@
+{
+  "seed": 73,
+  "model_sha256": "fe8cd1678452ad292a8f93e97cb19a85959b729e17113e157180d5e69ae89ef3",
+  "raw_sha256": "14d76948b58f64c82943f6555392e7e0dddc605217271e683502dbc2acf7a02c",
+  "versions": {
+    "reinvent": "4.8.24",
+    "torch": "2.12.0+cu126",
+    "rdkit": "2026.9.3"
+  },
+  "threads": 2
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source": "ChEMBL",
+      "bytes": 5723742246,
+      "sha256": "e8241ad9724beb2efc0a42f015a9117be7a022f9d95ca3449627284fdf1cca28"
+    },
+    {
+      "source": "REINVENT",
+      "bytes": 3867912,
+      "sha256": "625057ae57667d6ee241471f8358fb6e393f00269670bc161f69df48a9cdd7fb"
+    }
+  ],
+  "config": {
+    "path": "config.json",
+    "sha256": "4c057b7f89fd0a7e5909267f63fc8c5af41ec64ccc3ccc4cea6c84b780568a75",
+    "filter_thresholds": {
+      "mw": [
+        150,
+        550
+      ],
+      "logP": [
+        -1,
+        5
+      ],
+      "hba_max": 10,
+      "hbd_max": 5,
+      "tpsa_max": 140,
+      "logS_min": -5,
+      "ames_max_exclusive": 0.5,
+      "herg_max_exclusive": 0.5,
+      "dili_max_exclusive": 0.7
+    }
+  },
+  "bit_definitions": {
+    "status_failed": 0,
+    "missing": 1,
+    "mw": 2,
+    "logP": 3,
+    "HBA": 4,
+    "HBD": 5,
+    "TPSA": 6,
+    "logS": 7,
+    "AMES": 8,
+    "hERG": 9,
+    "DILI": 10
+  },
+  "extractor": {
+    "path": "experiment/expanded_screen/filters/extract_filter_flags.py",
+    "sha256": "999e9a0e56d504f75554dec41593de2d190847b0944141d2c6bf18568f563c3e"
+  },
+  "output": {
+    "path": "filter_flags.csv.gz",
+    "bytes": 18508100,
+    "sha256": "1f6ea33fe30c39494356b173d2f6b72154f72a20a924e11dddfca713f316016d",
+    "rows": 2899766
+  },
+  "command_template": "python experiment/expanded_screen/filters/extract_filter_flags.py --chembl <predictions.csv> --reinvent <predictions.csv> --config experiment/expanded_screen/filters/config.json --output-dir experiment/expanded_screen/filters"
+}

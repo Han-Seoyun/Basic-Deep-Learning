@@ -1,0 +1,13 @@
+{
+  "source": "generated",
+  "input_rows": 318,
+  "unique_single_fragment": 318,
+  "predicted_rows": 318,
+  "scaffolds": 194,
+  "known_dhodh_any_activity": 0,
+  "failed": 0,
+  "seconds": 1.554563045501709,
+  "ranking": "mean pIC50 minus seed standard deviation; heuristic not calibrated confidence bound",
+  "all_models_trained_on": "training split only; validation selects checkpoint; test untouched",
+  "nearest_training_similarity_definition": "Morgan radius 2 2048 bit Tanimoto; not a validated applicability-domain cutoff"
+}

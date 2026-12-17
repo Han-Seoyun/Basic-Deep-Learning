@@ -1,0 +1,15 @@
+{
+  "run_type": "sampling",
+  "device": "cpu",
+  "parameters": {
+    "model_file": "mol2mol.prior",
+    "smiles_file": "parent.smi",
+    "output_file": "raw.csv",
+    "sample_strategy": "multinomial",
+    "temperature": 1.0,
+    "num_smiles": 512,
+    "unique_molecules": false,
+    "randomize_smiles": false,
+    "isomeric_smiles": true
+  }
+}

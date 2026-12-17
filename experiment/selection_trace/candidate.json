@@ -1,0 +1,21 @@
+{
+  "id": "CHEMBL4931814",
+  "source": "ChEMBL",
+  "row_id": 1027637,
+  "canonical_isomeric_smiles": "C[C@H](Oc1ccccc1F)c1nnc2n1CCCC2",
+  "PDB": "6J3B",
+  "state_id": "CHEMBL4931814_s1",
+  "state_charge": 0,
+  "poses": 9,
+  "AttentiveFP_pIC50": 6.541109085083008,
+  "ExtraTrees_pIC50": 6.494665405161445,
+  "model_gap": 0.04644367992156262,
+  "nearest_train_Tanimoto": 0.4054054054054054,
+  "CNNscore": 0.9209828377,
+  "CNNaffinity": 5.7471642494,
+  "logS": -1.453304886817932,
+  "AMES": 0.2163609564304351,
+  "hERG": 0.279531717300415,
+  "DILI": 0.5112841725349426,
+  "final_priority": true
+}

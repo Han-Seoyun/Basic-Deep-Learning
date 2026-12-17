@@ -1,0 +1,11 @@
+{
+  "tool": "ProLIF",
+  "version": "2.2.3",
+  "protein": "ATOM records only",
+  "ids": [
+    "CHEMBL4931814_s1",
+    "CHEMBL5952135_s1",
+    "B5O_crystal"
+  ],
+  "interpretation": "exploratory contacts; cofactors excluded from parser"
+}

@@ -1,0 +1,12 @@
+{
+  "run_type": "sampling",
+  "device": "cpu",
+  "parameters": {
+    "model_file": "model.prior",
+    "output_file": "raw.csv",
+    "num_smiles": 512,
+    "unique_molecules": false,
+    "randomize_smiles": false,
+    "isomeric_smiles": true
+  }
+}

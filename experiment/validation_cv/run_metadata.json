@@ -1,0 +1,423 @@
+{
+  "created_utc": "2026-12-16T14:01:18Z",
+  "command": "three independent CV_PART workers followed by python experiment/validation_cv/merge_validation.py",
+  "source": "experiment/training/DHODH_split.csv",
+  "source_sha256": "de2db96b34a38ca49f353093e9ad069eacc63a94fdf418f405a9966014720847",
+  "expected_source_sha256": "de2db96b34a38ca49f353093e9ad069eacc63a94fdf418f405a9966014720847",
+  "source_unchanged_after_run": true,
+  "development_scope": "original train + validation only; original test excluded from all CV fitting and checkpoint selection",
+  "official_test_role": "coverage audit using frozen original predictions only",
+  "python": "3.11.18 (main, Nov 24 2026, 05:00:19) [GCC 14.2.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "packages": {
+    "torch": "2.2.2+cpu",
+    "dgl": "1.1.3",
+    "dgllife": "0.3.2",
+    "rdkit": "2025.09.6",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1"
+  },
+  "hardware": {
+    "processor": "",
+    "logical_cpu": 12,
+    "memory_bytes": 16729780224,
+    "torch_threads_per_worker": 2,
+    "device": "cpu",
+    "parallel_workers": 3
+  },
+  "model_contract": {
+    "architecture": "DGL-LifeSci AttentiveFPPredictor",
+    "num_layers": 2,
+    "num_timesteps": 2,
+    "graph_feat_size": 64,
+    "dropout": 0.15,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "batch_size": 64,
+    "max_epochs": 60,
+    "patience": 10,
+    "baseline": "Morgan radius 2, 2048-bit ECFP + ExtraTrees 300 trees, min_samples_leaf 2, max_features 0.5"
+  },
+  "fold_details": [
+    {
+      "validation_mode": "assay_component_5fold",
+      "outer_fold": 1,
+      "outer_training_n": 1259,
+      "outer_test_n": 137,
+      "inner_training_n": 1162,
+      "inner_validation_n": 97,
+      "outer_test_groups": 14,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 1,
+          "inner_validation_RMSE": 1.162804389067193,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold1_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 3,
+          "inner_validation_RMSE": 1.111732247802668,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold1_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 1,
+          "inner_validation_RMSE": 1.1829779016451516,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold1_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 52.67076020500008,
+      "extratrees_fit_predict_seconds": 23.629547354999886
+    },
+    {
+      "validation_mode": "assay_component_5fold",
+      "outer_fold": 2,
+      "outer_training_n": 992,
+      "outer_test_n": 404,
+      "inner_training_n": 892,
+      "inner_validation_n": 100,
+      "outer_test_groups": 14,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 5,
+          "inner_validation_RMSE": 1.5482130424697056,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold2_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 10,
+          "inner_validation_RMSE": 1.5659932983247633,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold2_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 14,
+          "inner_validation_RMSE": 1.5968691957166508,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold2_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 44.77323704300011,
+      "extratrees_fit_predict_seconds": 11.36738448799997
+    },
+    {
+      "validation_mode": "assay_component_5fold",
+      "outer_fold": 3,
+      "outer_training_n": 1275,
+      "outer_test_n": 121,
+      "inner_training_n": 1183,
+      "inner_validation_n": 92,
+      "outer_test_groups": 13,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 9,
+          "inner_validation_RMSE": 1.4916548080715013,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold3_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 5,
+          "inner_validation_RMSE": 1.4403191312308163,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold3_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 16,
+          "inner_validation_RMSE": 1.3803359330908316,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold3_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 54.33573792199991,
+      "extratrees_fit_predict_seconds": 15.33404164400008
+    },
+    {
+      "validation_mode": "assay_component_5fold",
+      "outer_fold": 4,
+      "outer_training_n": 1211,
+      "outer_test_n": 185,
+      "inner_training_n": 1171,
+      "inner_validation_n": 40,
+      "outer_test_groups": 13,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 38,
+          "inner_validation_RMSE": 1.080371097150682,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold4_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 5,
+          "inner_validation_RMSE": 1.3836515534086005,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold4_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 46,
+          "inner_validation_RMSE": 0.9843007126212903,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold4_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 104.32053167699996,
+      "extratrees_fit_predict_seconds": 19.775695911999946
+    },
+    {
+      "validation_mode": "assay_component_5fold",
+      "outer_fold": 5,
+      "outer_training_n": 847,
+      "outer_test_n": 549,
+      "inner_training_n": 735,
+      "inner_validation_n": 112,
+      "outer_test_groups": 13,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 21,
+          "inner_validation_RMSE": 1.3582353643945146,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold5_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 19,
+          "inner_validation_RMSE": 1.3127667895768618,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold5_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 20,
+          "inner_validation_RMSE": 1.3454023687208982,
+          "checkpoint": "validation_cv/checkpoints/assay_component_5fold_fold5_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 44.921009357,
+      "extratrees_fit_predict_seconds": 7.92395278999993
+    },
+    {
+      "validation_mode": "scaffold_5fold",
+      "outer_fold": 1,
+      "outer_training_n": 1060,
+      "outer_test_n": 336,
+      "inner_training_n": 941,
+      "inner_validation_n": 119,
+      "outer_test_groups": 79,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 46,
+          "inner_validation_RMSE": 0.8461874454581919,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold1_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 32,
+          "inner_validation_RMSE": 0.8672253064705322,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold1_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 40,
+          "inner_validation_RMSE": 0.8449141575827499,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold1_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 120.94366324700002,
+      "extratrees_fit_predict_seconds": 13.354910439999912
+    },
+    {
+      "validation_mode": "scaffold_5fold",
+      "outer_fold": 2,
+      "outer_training_n": 1167,
+      "outer_test_n": 229,
+      "inner_training_n": 1037,
+      "inner_validation_n": 130,
+      "outer_test_groups": 79,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 60,
+          "inner_validation_RMSE": 0.8418097995608903,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold2_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 43,
+          "inner_validation_RMSE": 0.8502800311851463,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold2_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 58,
+          "inner_validation_RMSE": 0.8657760985314774,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold2_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 145.785212666,
+      "extratrees_fit_predict_seconds": 18.164205853000112
+    },
+    {
+      "validation_mode": "scaffold_5fold",
+      "outer_fold": 3,
+      "outer_training_n": 1168,
+      "outer_test_n": 228,
+      "inner_training_n": 989,
+      "inner_validation_n": 179,
+      "outer_test_groups": 78,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 40,
+          "inner_validation_RMSE": 0.8111650925831055,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold3_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 60,
+          "inner_validation_RMSE": 0.8184216721248361,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold3_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 39,
+          "inner_validation_RMSE": 0.8478014467762074,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold3_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 134.75264404799987,
+      "extratrees_fit_predict_seconds": 15.023180859999911
+    },
+    {
+      "validation_mode": "scaffold_5fold",
+      "outer_fold": 4,
+      "outer_training_n": 1080,
+      "outer_test_n": 316,
+      "inner_training_n": 968,
+      "inner_validation_n": 112,
+      "outer_test_groups": 78,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 21,
+          "inner_validation_RMSE": 0.903846201700266,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold4_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 28,
+          "inner_validation_RMSE": 0.9234282875545881,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold4_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 37,
+          "inner_validation_RMSE": 0.8852382742315829,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold4_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 92.83717100800004,
+      "extratrees_fit_predict_seconds": 17.109142996000173
+    },
+    {
+      "validation_mode": "scaffold_5fold",
+      "outer_fold": 5,
+      "outer_training_n": 1109,
+      "outer_test_n": 287,
+      "inner_training_n": 919,
+      "inner_validation_n": 190,
+      "outer_test_groups": 78,
+      "attentivefp_seed_selection": [
+        {
+          "seed": 17,
+          "best_epoch": 34,
+          "inner_validation_RMSE": 0.939146366084169,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold5_seed17.pt"
+        },
+        {
+          "seed": 29,
+          "best_epoch": 30,
+          "inner_validation_RMSE": 0.9583623339065596,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold5_seed29.pt"
+        },
+        {
+          "seed": 43,
+          "best_epoch": 43,
+          "inner_validation_RMSE": 0.9136018657545681,
+          "checkpoint": "validation_cv/checkpoints/scaffold_5fold_fold5_seed43.pt"
+        }
+      ],
+      "elapsed_seconds_all_models": 99.93136262000007,
+      "extratrees_fit_predict_seconds": 13.23054431100013
+    }
+  ],
+  "partition_elapsed_seconds": [
+    306.86407804489136,
+    303.24353432655334,
+    295.0058012008667
+  ],
+  "checkpoint_sha256": {
+    "validation_cv/checkpoints/assay_component_5fold_fold1_seed17.pt": "8049d09a7c4d467fa0ad957e7ba876598c4c4c1a2cdfc03fdae8e0a8e04be993",
+    "validation_cv/checkpoints/assay_component_5fold_fold1_seed29.pt": "ac7dfcd23c1491bd8a457f0f0e04aa6392252ebc5ee930ae51448858998a4671",
+    "validation_cv/checkpoints/assay_component_5fold_fold1_seed43.pt": "c6ec270448df2190cfb5085e384f0ca065f28e83fd6c79968db52e191b5a0279",
+    "validation_cv/checkpoints/assay_component_5fold_fold2_seed17.pt": "fd9ac30c7061382b2ccdc4e10f318210fc13c92da0080f06ca66a76219c63f3c",
+    "validation_cv/checkpoints/assay_component_5fold_fold2_seed29.pt": "4e74f89829d4d3902387bc2c4933f882d9b4e1b78ae3de8b019ccd41ff6b4664",
+    "validation_cv/checkpoints/assay_component_5fold_fold2_seed43.pt": "7ff8a8aae6c21ffb14f173a979c70fda2ebe58195e21024ed9d7d46921cd4b2c",
+    "validation_cv/checkpoints/assay_component_5fold_fold3_seed17.pt": "2dae4dba02b39f5c85d2e318ed4cac7c11ba332d92ee7d279fd99d895e270d9d",
+    "validation_cv/checkpoints/assay_component_5fold_fold3_seed29.pt": "dcc2e7b4eca72ae41ce69ad6620177aef852f5db52009fcc1fd565a65f4f9862",
+    "validation_cv/checkpoints/assay_component_5fold_fold3_seed43.pt": "42c7644d815e667ac5a33271695f3ae726001b5d81415fee7e81d6884f4b0b61",
+    "validation_cv/checkpoints/assay_component_5fold_fold4_seed17.pt": "0e372344c61d2d395522945232f40791a432015ba113a48ce7b0d34569897eed",
+    "validation_cv/checkpoints/assay_component_5fold_fold4_seed29.pt": "3b5bb46c5550a6b78eb390464fa9783b6939b77ca7b8a9b3f68adef34696c9f3",
+    "validation_cv/checkpoints/assay_component_5fold_fold4_seed43.pt": "d205ac1b7c8785f23339657346d3a05316821ced087846fa71e0b5362018ab3b",
+    "validation_cv/checkpoints/assay_component_5fold_fold5_seed17.pt": "eb43da2dd71f8ea7a087fd3d50d20c57b076075e936812b4f352cfdf267b8644",
+    "validation_cv/checkpoints/assay_component_5fold_fold5_seed29.pt": "5033c60cde59bba09c9130d347c8ef7bcf37ade6437a4e37b0cdc01a4d8c05e7",
+    "validation_cv/checkpoints/assay_component_5fold_fold5_seed43.pt": "244109f215b0608447f062690b7a956befe63ef041623def6147052b25d84199",
+    "validation_cv/checkpoints/scaffold_5fold_fold1_seed17.pt": "f5254ed973ee26500035ddc500a720a49e81bd3d625e6a3aaa3ea6ef1c51fbdb",
+    "validation_cv/checkpoints/scaffold_5fold_fold1_seed29.pt": "97c99101480b891d563c90a22881573a934301bc211ee5e6edf9436aa52254fb",
+    "validation_cv/checkpoints/scaffold_5fold_fold1_seed43.pt": "3b4dfc443f1d4d8359466e6a6a0a2a683b86aff9f3a0ae416542f43bec72a4a4",
+    "validation_cv/checkpoints/scaffold_5fold_fold2_seed17.pt": "aac046ee11ee79621f4e445d3ffe0060c706f93cc4a1245470d8d6127da27989",
+    "validation_cv/checkpoints/scaffold_5fold_fold2_seed29.pt": "32974e2cc008c86082c3feabbd2127296b5085666fe2bc82f9feeea99882e9d6",
+    "validation_cv/checkpoints/scaffold_5fold_fold2_seed43.pt": "16743846ea6e1a400e02981514df6e5648938a70081af1629994863a7e56fc88",
+    "validation_cv/checkpoints/scaffold_5fold_fold3_seed17.pt": "dbe95ea0afee1e5ca4b77cf1e8a064b8edc7c4638a708a62d049991e3394e538",
+    "validation_cv/checkpoints/scaffold_5fold_fold3_seed29.pt": "acc5aa802106251458b5276ee13c1a25352b9e2e14456251ee8f1731617b8c1f",
+    "validation_cv/checkpoints/scaffold_5fold_fold3_seed43.pt": "096a6bef997a9339958565bd6e1f6df8ba610295c6439dc9b8705ffefced9afc",
+    "validation_cv/checkpoints/scaffold_5fold_fold4_seed17.pt": "bddcfa30d7882afa84f79324e5be4b93b9ec0095434980e2fd653b5bade7d87b",
+    "validation_cv/checkpoints/scaffold_5fold_fold4_seed29.pt": "d636adca866cb3c3f027640b3432354168a264ee6c85d69edcabe6490836aed7",
+    "validation_cv/checkpoints/scaffold_5fold_fold4_seed43.pt": "a483bfe79040a90c6c86e59fab7709bb072419d0d9b882302628a036e0e6e329",
+    "validation_cv/checkpoints/scaffold_5fold_fold5_seed17.pt": "ff7eb4513f2360e64a1bf2b419e35326ee68ef5e64ea84a069b4c72b7cee74a0",
+    "validation_cv/checkpoints/scaffold_5fold_fold5_seed29.pt": "00b4a13172943a31c72fa665d4c751ac0405283ccf18c66bb1e23704f4b878ce",
+    "validation_cv/checkpoints/scaffold_5fold_fold5_seed43.pt": "4fadb254ec7178df8c20208ef20d3fda3fffe1a4de38022760af7dd91a5dd910"
+  },
+  "environment_recipe_sha256": {
+    "validation_cv/Dockerfile": "68aba9edfbd94dc6407e79c366f70c45d99ee3d6d5f4f090a5a5e73c4fbcb60b",
+    "validation_cv/requirements.lock.txt": "dcd0d52c1a323be19ab7177099b7012bea3af7afbb6e66ca4b1dee35bd109a4d"
+  },
+  "partition_sha256": {
+    "validation_cv/parts/part0_assignments.csv": "a2273e0154c7f2c38c2b06502f8797ef298252f98244b58ddb4e43fec17a6e6d",
+    "validation_cv/parts/part0_details.json": "e30734814ab576ad7ecf16f66b6934b13344eb5410ff05d2c3e991308892d30b",
+    "validation_cv/parts/part0_history.csv": "08c99a3d8b7d07a8783730d5c384841c4efe92f8a34e9e811a3b6960e681d322",
+    "validation_cv/parts/part0_metrics.csv": "659607daf78a8fdd636adf44718e05ee914e7995d71b00a28849c8a1e1f72a9c",
+    "validation_cv/parts/part0_predictions.csv": "1f5bcd7a256e1bc9b6fc0dfd272cfc534897f32e3768e3378aed26f7f0e6ad1b",
+    "validation_cv/parts/part1_assignments.csv": "9f3b81761f6dd260523e4d7e8a3faaad476379e18a9f3816297592b93e90fae8",
+    "validation_cv/parts/part1_details.json": "5b13ad7d94da12568777bf7a1b5a0dcfe50acf6353750770f8c6e9ccc026a5aa",
+    "validation_cv/parts/part1_history.csv": "6e10cecb308f1131ea10d9b64db5733764f0925793d6f0f80d0d55bba18bdd5a",
+    "validation_cv/parts/part1_metrics.csv": "507b686291b20d3f18000024c6504865ede169baa19687d11740bc02b8bffe49",
+    "validation_cv/parts/part1_predictions.csv": "90fb0f587fd1a84782e50a29892de31a002d37d71bcc529f3020711fe296d523",
+    "validation_cv/parts/part2_assignments.csv": "20eda9bed8597c15155b7f2d39068ff3253e90f35f88870fe0960348b8e2c171",
+    "validation_cv/parts/part2_details.json": "b66d415f460b62813aec3bf97742aa26d51eb56049dad0c3ec0ac2d80c50e0e9",
+    "validation_cv/parts/part2_history.csv": "b335bba3699f8467a2c5726a8170d0e0ad7dc777654c969dcee95f45f0b33ce1",
+    "validation_cv/parts/part2_metrics.csv": "95d317bd2d0b4812a6a3eb7304e9634a932724190b5869bbc5a7cd5e8dcb9326",
+    "validation_cv/parts/part2_predictions.csv": "b61f4bada53380c75ccaa0a4d4e8f320b5fc891cff954f68c9550a381f90564e"
+  },
+  "merged_csv_sha256": {
+    "validation_cv/fold_assignments.csv": "3a5a7b14f527dc06cd7fb11e6f7b0be32d40a6e8ec9d9b1c618a747cc3fbf81b",
+    "validation_cv/oof_predictions.csv": "810221e2ea372cf714dfe6cf4946da8274c2b8555daeb3e10d484cbb1edbbcd2",
+    "validation_cv/fold_metrics.csv": "d01ffd61b9ad7c97644cff83f754942ff195a711e25d8344a058bec4c42d53f2",
+    "validation_cv/learning_curves.csv": "bb0badee26322a89ced93257ef7e604376e66e8a08b2c4d914074277b79d3bad",
+    "validation_cv/applicability_by_similarity.csv": "fa10e66a893015b9fda515b92902ecc2c8211c7641779ce338d542af657e65da",
+    "validation_cv/candidate_uncertainty.csv": "d9eb5624eac182b8bdf5c09d3d26d14ad40972bc60be7d868523ba9cb546ca46"
+  }
+}

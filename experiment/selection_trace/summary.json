@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "candidate": "CHEMBL4931814",
+  "stage_count": 15,
+  "all_stages_conserve_counts": true,
+  "key_counts": {
+    "ChEMBL_input_rows": 2897819,
+    "initial_REINVENT_valid": 1947,
+    "combined_filter_rows": 2899766,
+    "combined_filter_pass": 168825,
+    "activity_scored": 158621,
+    "activity_gate": 2596,
+    "structure_verified_parents": 2509,
+    "GNINA_input_states": 3879,
+    "GNINA_valid_states": 3873,
+    "Pareto_input_parents": 2507,
+    "six_objective_Pareto": 433,
+    "final_priority": 1,
+    "Mol2Mol_unique_analogues": 262,
+    "analogue_joint_pass": 81,
+    "analogue_exploratory_hits": 7,
+    "analogue_six_objective_Pareto": 65,
+    "Mol2Mol_Murcko_scaffolds": 104,
+    "Pareto_Murcko_scaffolds": 29,
+    "exploratory_hit_Murcko_scaffolds": 3
+  },
+  "denominator_rules": [
+    "Rows, molecular states, parent molecules, and Murcko scaffolds are separate units.",
+    "2,509 is the structure-verified parent input; 2,507 is the parent population after invalid-state removal.",
+    "The 262 post-selection analogues exclude the reference parent; activity.csv contains 262 analogues plus one parent control.",
+    "Failures are computational failures. Rule-based removals are recorded as exclusions."
+  ],
+  "reproducibility_boundary": [
+    "This audit recalculates counts and ID linkage from saved predictions and ledgers.",
+    "It does not rerun ADMET, activity models, 3D generation, GNINA, or REINVENT4.",
+    "The initial ChEMBL input and model outputs are bound by hashes in their original provenance files."
+  ],
+  "id_linkage_checks": {
+    "activity_eligible_IDs_equal_selected_IDs": true,
+    "3D_exclusion_ledger_equals_selected_minus_verified": true,
+    "prepared_state_IDs_equal_GNINA_state_IDs": true,
+    "Pareto_parent_IDs_equal_GNINA_retained_parent_IDs": true,
+    "analogue_flags_equal_recalculated_numeric_rules": true,
+    "analogue_Pareto_IDs_equal_recalculated_IDs": true,
+    "exploratory_subset_IDs_equal_similarity_filtered_Pareto_IDs": true,
+    "scaffold_members_cover_all_analogue_IDs_once": true
+  },
+  "exclusion_ledgers": {
+    "structure_standardization": {
+      "duplicate": 18,
+      "known_DHODH": 14,
+      "multiple_fragments_keep_original": 9874,
+      "unsupported_element": 298
+    },
+    "3D_preparation": {
+      "excluded_parent_count": 87,
+      "reason_field_complete": true
+    },
+    "activity_gate": {
+      "ChEMBL:either_model_below_6": 155671,
+      "ChEMBL:eligible": 2592,
+      "ChEMBL:model_gap_above_1.5": 36,
+      "REINVENT:either_model_below_6": 318,
+      "REINVENT:eligible": 4
+    }
+  },
+  "sources": {
+    "target_comparison.csv": "392c6b2d341c4a845da00e9152ead49947b28810ea65ae2790ea98bddedb11ca",
+    "admet/validation_report.json": "e03dd2757219d90336e6f644e3ca3e1afc9e3a2802fdcb03f9620929f26e2712",
+    "generated/diversity_summary.json": "c0e5a781cb86611d4f900c58e7cdf78f9633d0537b9ac0635662e51bc444e091",
+    "expanded_screen/filters/filter_flags.csv.gz": "1f6ea33fe30c39494356b173d2f6b72154f72a20a924e11dddfca713f316016d",
+    "expanded_screen/filters/summary.json": "3d274cbb3c2c981adb10d8574dceaef33e99522147fe9216e941f053632e3908",
+    "expanded_screen/filters/structure_excluded.csv": "ad77a56376e2bd8ac74bc1d60c4f1e3ae2b33c883f272f72b724f71fe12dbeca",
+    "expanded_screen/inputs/scored_predictions.csv.gz": "181250c1056e69beb3a0179c9cc651dfe5ff14ab214adc0a7d124884c3ed6d56",
+    "expanded_screen/outputs/selected_for_structure_preparation.csv": "87f3ed8d43826c3ab5bcea435ce7f739e89e7dc9d397a7eb71188871af1c4b61",
+    "expanded_screen/inputs/verified_parents.csv": "4f6c570b16ab4b6d6f6059783a8f9aa949b923e92a9c7b93d1f4b75e4d3552dc",
+    "expanded_screen/inputs/parents_without_verified_state.csv": "26f2f8f27b03c15372ac3426b02132d80b8ccac9d9aa7f7acf7afceb9a0bf705",
+    "expanded_screen/inputs/verified_states.csv": "addc4d7b295e18eabd25ff64ebac9f35216e25e80aa64092d1ea10c7cf56ba96",
+    "expanded_screen/inputs/state_scores.csv": "90814a216598bc961b79984e2e2182a0eb29e7b458f1e1c69c7bdeef4acc7a3a",
+    "expanded_screen/inputs/phase1_integrity.json": "c8f7c9fdbcb503bf0209cf24ffcbd6938ecdcd6aede27acb539ee8c01c9f977a",
+    "expanded_screen/outputs/parent_scores_valid.csv": "7842d5a9c7816a48736f52860d482d5e64e40bdf549cb827c1987547063e2849",
+    "expanded_screen/outputs/pareto_scenarios.csv": "f7ba10ecaa5cb53d335b8509a85683aebe8b25d553d5a2e9a78b81bc463df67c",
+    "expanded_screen/outputs/replay_summary.json": "58bca9126f23217b156bdec46168f947038192073f8271925b370b86e523d685",
+    "generated/seeded/summary.json": "6d973a672c8526350ab9621a1a4f83181dd2936b435ba29f61adba4a474852b6",
+    "analogue_evaluation/analogue_results.csv": "3f8d993a1a3b1f5846ea03fe02d8196a204e66957a4596952189d04c2c9c0c71",
+    "analogue_evaluation/summary.json": "30b7e70fa7af9f2a49c993ae832c55ba1637a02f58d40f34a9faacaf32f33ad0",
+    "analogue_evaluation/scaffold_summary.csv": "4142fd1383f02dc841c0c80d16bc9652dc0c9cb7d46651540bcaea54fec5e237",
+    "analogue_evaluation/exploratory_subset.csv": "ba28e88b980ef65da912123bbf7011be9aba212decb817fe32c8dbfda3fa7b4d"
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "scenarios": [
+    {
+      "scope": "initial",
+      "activity": "AttentiveFP",
+      "population": 2507,
+      "pareto": 433,
+      "overlap": 433,
+      "after": 1,
+      "after_ids": "CHEMBL4931814",
+      "domain_first": 20,
+      "reverse": 15
+    },
+    {
+      "scope": "initial",
+      "activity": "ExtraTrees",
+      "population": 2507,
+      "pareto": 480,
+      "overlap": 334,
+      "after": 1,
+      "after_ids": "CHEMBL5952135",
+      "domain_first": 20,
+      "reverse": 16
+    },
+    {
+      "scope": "initial",
+      "activity": "mean",
+      "population": 2507,
+      "pareto": 443,
+      "overlap": 370,
+      "after": 1,
+      "after_ids": "CHEMBL5952135",
+      "domain_first": 20,
+      "reverse": 16
+    },
+    {
+      "scope": "initial",
+      "activity": "minimum",
+      "population": 2507,
+      "pareto": 454,
+      "overlap": 377,
+      "after": 1,
+      "after_ids": "CHEMBL4931814",
+      "domain_first": 20,
+      "reverse": 15
+    },
+    {
+      "scope": "followup",
+      "activity": "AttentiveFP",
+      "population": 81,
+      "pareto": 65,
+      "overlap": 65,
+      "after": 7,
+      "after_ids": "M2M_0001|M2M_0009|M2M_0023|M2M_0026|M2M_0030|M2M_0155|M2M_0233",
+      "domain_first": 8,
+      "reverse": 8
+    },
+    {
+      "scope": "followup",
+      "activity": "ExtraTrees",
+      "population": 81,
+      "pareto": 63,
+      "overlap": 56,
+      "after": 6,
+      "after_ids": "M2M_0001|M2M_0009|M2M_0026|M2M_0030|M2M_0155|M2M_0233",
+      "domain_first": 8,
+      "reverse": 7
+    },
+    {
+      "scope": "followup",
+      "activity": "mean",
+      "population": 81,
+      "pareto": 63,
+      "overlap": 61,
+      "after": 7,
+      "after_ids": "M2M_0001|M2M_0009|M2M_0023|M2M_0026|M2M_0030|M2M_0155|M2M_0233",
+      "domain_first": 8,
+      "reverse": 8
+    },
+    {
+      "scope": "followup",
+      "activity": "minimum",
+      "population": 81,
+      "pareto": 67,
+      "overlap": 64,
+      "after": 8,
+      "after_ids": "M2M_0001|M2M_0003|M2M_0009|M2M_0023|M2M_0026|M2M_0030|M2M_0155|M2M_0233",
+      "domain_first": 8,
+      "reverse": 8
+    }
+  ],
+  "candidates": [
+    {
+      "id": "CHEMBL4931814",
+      "canonical_smiles": "C[C@H](Oc1ccccc1F)c1nnc2n1CCCC2",
+      "gnn_pIC50_mean": 6.541109085083008,
+      "ecfp_extratrees_pIC50": 6.494665405161445,
+      "model_gap": 0.0464436799215626,
+      "nearest_train_tanimoto": 0.4054054054054054,
+      "best_CNNscore": 0.9209828377,
+      "best_CNNaffinity": 5.7471642494,
+      "Solubility_AqSolDB": -1.453304886817932,
+      "AMES": 0.2163609564304351,
+      "hERG": 0.279531717300415,
+      "DILI": 0.5112841725349426
+    },
+    {
+      "id": "CHEMBL5952135",
+      "canonical_smiles": "COc1ncccc1-c1cc(F)c(N(C)CCCC(=O)O)c(F)c1",
+      "gnn_pIC50_mean": 6.491884708404541,
+      "ecfp_extratrees_pIC50": 7.404457221937179,
+      "model_gap": 0.9125725135326376,
+      "nearest_train_tanimoto": 0.40625,
+      "best_CNNscore": 0.8836240768,
+      "best_CNNaffinity": 6.4880795479,
+      "Solubility_AqSolDB": -3.800624132156372,
+      "AMES": 0.1203096881508827,
+      "hERG": 0.2475213557481765,
+      "DILI": 0.6669248938560486
+    }
+  ],
+  "ablation": {
+    "gates": [
+      {
+        "gate": "AttentiveFP",
+        "selected": 244,
+        "TP": 193,
+        "precision": 0.7909836065573771,
+        "recall": 0.9948453608247423,
+        "screen": 9693
+      },
+      {
+        "gate": "ExtraTrees",
+        "selected": 210,
+        "TP": 180,
+        "precision": 0.8571428571428571,
+        "recall": 0.9278350515463918,
+        "screen": 15901
+      },
+      {
+        "gate": "both",
+        "selected": 208,
+        "TP": 179,
+        "precision": 0.8605769230769231,
+        "recall": 0.9226804123711341,
+        "screen": 2632
+      },
+      {
+        "gate": "both_gap",
+        "selected": 208,
+        "TP": 179,
+        "precision": 0.8605769230769231,
+        "recall": 0.9226804123711341,
+        "screen": 2596
+      }
+    ],
+    "positive": 194,
+    "test_n": 253,
+    "groups": 70,
+    "largest": 76,
+    "extra_minus_gnn": -0.07616250954296988,
+    "paired_scaffold_bootstrap_95": [
+      -0.21587751421924722,
+      0.0031625711871803943
+    ],
+    "test_below_or_equal_candidate": {
+      "CHEMBL4931814": 5,
+      "CHEMBL5952135": 5
+    }
+  },
+  "samplings_mean_3_seeds": {
+    "mol2mol": {
+      "requested": 512.0,
+      "valid": 494.333333,
+      "valid_rate": 0.965495,
+      "unique": 263.333333,
+      "unique_rate": 0.532635,
+      "parent_copies": 15.0,
+      "unique_nonparent": 262.333333,
+      "connectivity": 237.666667,
+      "ring_scaffolds": 102.333333,
+      "acyclic": 0.0,
+      "IntDiv": 0.326868,
+      "parent_similarity": 0.805423
+    },
+    "prior": {
+      "requested": 512.0,
+      "valid": 496.333333,
+      "valid_rate": 0.969401,
+      "unique": 496.333333,
+      "unique_rate": 1.0,
+      "parent_copies": 0.0,
+      "unique_nonparent": 496.333333,
+      "connectivity": 496.333333,
+      "ring_scaffolds": 429.333333,
+      "acyclic": 19.0,
+      "IntDiv": 0.885421,
+      "parent_similarity": 0.126845
+    }
+  },
+  "standardization": {
+    "versions": {
+      "chembl_structure_pipeline": "1.2.4",
+      "datasail": "1.4.0",
+      "rdkit": "2026.3.6",
+      "cvxpy": "1.6.5",
+      "numpy": "2.4.1",
+      "pandas": "3.0.5"
+    },
+    "records": 1649,
+    "standardized_changed": 0,
+    "parent_changed": 18,
+    "parent_overlap": 0,
+    "exclusion_flags": 0,
+    "method": "DataSAIL run_ecfp, 1024-bit radius 2 Tanimoto, standardized parent. Different from original 2048-bit domain check. No resplitting of models.",
+    "test_mean_max": 0.7231611126359528,
+    "test_count_ge_080": 70,
+    "mean_random_100": 0.7902021652422749,
+    "random_p025_p975": [
+      0.7771001880341593,
+      0.8029771144456163
+    ]
+  },
+  "analogue": {
+    "singleton_scaffolds": 90,
+    "largest": 104,
+    "unspecified": 129,
+    "hits_distinct_connectivities": 5,
+    "hits_other_connectivities": 4,
+    "hits_missing_stereo": [
+      "M2M_0001",
+      "M2M_0009"
+    ],
+    "hits_parent_connectivity": [
+      "M2M_0009"
+    ],
+    "failure_counts_nonexclusive": {
+      "hERG": 72,
+      "DILI": 52,
+      "AMES": 17,
+      "logP": 3,
+      "logS": 2
+    }
+  }
+}

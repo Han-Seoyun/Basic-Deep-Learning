@@ -1,0 +1,14 @@
+{
+  "width_mm": 210,
+  "height_mm": 297,
+  "margin_horizontal_mm": 19.5,
+  "margin_vertical_mm": 18.7,
+  "body_pt": 11,
+  "title_pt": 22,
+  "heading_pt": 16,
+  "caption_pt": 10,
+  "line_pt": 15,
+  "before_pt": 3,
+  "after_pt": 6,
+  "emphasis_rgb": "C62828"
+}

@@ -1,0 +1,45 @@
+Source verification passed 102
+{"status": "pass", "rows": 2899766, "counts": {"ChEMBL": {"failed_input": 15, "pass": 168503, "physchem": 892046, "solubility": 505525, "toxicity": 1331730}, "REINVENT": {"pass": 322, "physchem": 470, "solubility": 244, "toxicity": 911}}, "downstream_linkage": {"ChEMBL": {"filter_pass": 168503, "saved_activity_predictions": 158299, "structure_excluded_before_activity_inference": 10204}, "REINVENT": {"filter_pass": 322, "saved_activity_predictions": 322, "structure_excluded_before_activity_inference": 0}}}
+{"status": "pass", "scored_predictions": 158621, "selected": 2596, "verified_parents": 2509, "retained_after_invalid_state_filter": 2507, "front_counts": {"activity": 1, "activity_docking": 5, "activity_admet": 39, "activity_docking_admet": 433, "full_objective_front_with_domain_and_agreement": 1}, "final_priority_ids": ["CHEMBL4931814"], "pose_qc_all_22_pass": 2208}
+{
+  "method": "REINVENT4 Mol2Mol, input-conditioned sampling",
+  "parent": "CHEMBL4931814",
+  "parent_smiles": "C[C@H](Oc1ccccc1F)c1nnc2n1CCCC2",
+  "model_inputs": [
+    "C[C@H](Oc1ccccc1F)c1nnc2n1CCCC2"
+  ],
+  "seed": 20261215,
+  "requested": 512,
+  "returned": 512,
+  "valid": 497,
+  "invalid": 15,
+  "exact_parent_rows": 13,
+  "duplicate_nonparent_rows": 222,
+  "unique_nonparent": 262,
+  "distinct_nonempty_scaffolds": 104,
+  "same_scaffold": 104,
+  "median_parent_tanimoto": 0.660714,
+  "initial_prior_overlap": 0,
+  "scope": "Post-selection exploration only. No activity, docking, ADMET, novelty or efficacy claim. Morgan radius 2, 2048 bits, no chirality. Unique by canonical isomeric SMILES."
+}
+
+{'GNN': 1.0495885289096913, 'ExtraTrees': 0.9734260193667215, 'ChemBERTa + Ridge': 1.0126582669621256, 'Chemprop': 1.0801137935705485} [1, 5, 39, 433] CHEMBL4931814 2208
+PASS: 4 RMSEs, 4 Pareto sets, selection, pose QC, 4 PNGs and index.json
+Source verification passed 102
+Verified 262 analogue rows, 104 scaffold groups, 401 states, 3609 poses, 261 representatives and 22 checks each.
+{"missing_roles": [], "input_files": 95, "ready_for_generation": true, "preflight": "report\\orchestration\\20261216T020046Z\\preflight.json"}
+20261216T020046Z
+{"run_id": "20261216T020046Z", "status": "blocked", "gate_final_report": false, "missing_roles": ["candidates", "docking"], "stale_conflicts": 2, "hash_mismatches": 0}
+target-model: pass
+diversity: pass
+visuals: pass
+E:\딥러닝\기말고사\report\orchestration\20261216T020046Z\report_manifest.json
+{"run_id": "20261216T020046Z", "status": "pass", "gate_final_report": true, "missing_roles": [], "stale_conflicts": 0, "hash_mismatches": 0}
+report: ready_for_solar
+target-model: pass
+diversity: pass
+visuals: pass
+E:\딥러닝\기말고사\report\orchestration\20261216T020046Z\report_manifest.json
+{"run_id": "20261216T020046Z", "status": "pass", "gate_final_report": true, "missing_roles": [], "stale_conflicts": 0, "hash_mismatches": 0}
+report: ready_for_solar
+Offline preparation complete 20261216T020046Z

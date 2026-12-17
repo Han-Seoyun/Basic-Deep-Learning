@@ -1,0 +1,24 @@
+{
+  "seed": 20261116,
+  "max_sample_rows": 30000,
+  "filters": {
+    "mw": [
+      150,
+      550
+    ],
+    "logP": [
+      -1,
+      5
+    ],
+    "hba_max": 10,
+    "hbd_max": 5,
+    "tpsa_max": 140,
+    "PAINS_alert": 0,
+    "Solubility_AqSolDB_min": -5,
+    "AMES_max_exclusive": 0.5,
+    "hERG_max_exclusive": 0.5,
+    "DILI_max_exclusive": 0.7
+  },
+  "interpretation": "exploratory prioritization; thresholds are heuristic, not clinical safety cutoffs; CYP is annotated, not hard filtered; no target activity used here",
+  "sampling": "uniform random priorities seed 20261116 among eligible rows; structure deduplication and scaffold balancing occur downstream"
+}

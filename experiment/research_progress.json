@@ -1,0 +1,12 @@
+{
+  "updated_at": "2026-12-13T16:14:20.234216+09:00",
+  "status": "RUNNING",
+  "processes": {
+    "posebusters": 28408
+  },
+  "notes": "PoseBusters representative analysis is resumable. Chemprop and ChemBERTa evaluated. PLIP alternative ProLIF pilot done; further validation remains.",
+  "posebusters_last_observed_rows": 289,
+  "posebusters_total_expected": 2507,
+  "resume_instruction": "If PID 28408 is no longer running, execute: & \"E:\\???\\admet_ai_inference\\.venv_win\\python.exe\" \"E:\\???\\????\\experiment\\research_analysis\\posebusters_resume.py\". Do not run a second copy while PID 28408 is active.",
+  "continuation": "Other tasks remain pending; no automatic downstream orchestration is running."
+}

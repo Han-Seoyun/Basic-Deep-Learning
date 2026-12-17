@@ -1,0 +1,7 @@
+# Preserve pinned input bytes across Git checkouts.
+/skill/** -text
+/experiment/** -text
+/report/*.docx binary
+/AGENTS.md text eol=lf
+/.gitattributes text eol=lf
+/.gitignore text eol=lf

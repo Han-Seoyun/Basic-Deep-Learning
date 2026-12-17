@@ -1,0 +1,28 @@
+              _             
+             (_)            
+   __ _ _ __  _ _ __   __ _ 
+  / _` | '_ \| | '_ \ / _` |
+ | (_| | | | | | | | | (_| |
+  \__, |_| |_|_|_| |_|\__,_|
+   __/ |                    
+  |___/                     
+
+gnina v1.3.3 master:6fe1ce2   Built Jun 30 2026.
+gnina is based on smina and AutoDock Vina.
+Please cite appropriately.
+
+Commandline: gnina --receptor /work/input/receptor/complex_H_review.pdb --ligand /work/input/receptor/B5O_independent_start.sdf --center_x 33.230 --center_y -11.4885 --center_z -23.122 --size_x 13.558 --size_y 21.719 --size_z 14.978 --seed 29 --exhaustiveness 8 --num_modes 9 --cnn_scoring rescore --device 0 --out /work/output/B5O_seed_29.sdf --log /work/output/B5O_seed_29.log
+Using random seed: 29
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1      -11.53       -1.00       0.9380      7.864
+    2      -11.94       -0.80       0.9327      7.748
+    3       -8.88       -0.84       0.7952      7.743
+    4      -11.45       -0.81       0.5351      7.318
+    5      -10.91       -0.67       0.5095      7.344
+    6      -11.01       -0.77       0.4996      7.339
+    7      -11.77       -0.62       0.4503      7.261
+    8      -10.13       -0.93       0.4340      7.213
+    9       -9.79       -1.16       0.4096      6.919

@@ -1,0 +1,166 @@
+{
+  "inputs": [
+    {
+      "path": "skill/scripts/figures.py",
+      "sha256": "76d331e08351baba2f6f746cfd749093ed488d726da18882ed8d8aa1b66cbdaa"
+    },
+    {
+      "path": "experiment/research_analysis/test_similarity_error_diagnostics.csv",
+      "sha256": "8e5254248418de59d1d16230ab3ba86f74b285607505ea77590cab8bc2273e9c"
+    },
+    {
+      "path": "experiment/research_analysis/pareto_scenarios.csv",
+      "sha256": "7f9d5d782afbb7c2ab3787e71cc63287dac97ed24f382bfcbb45a06f91fa24ff"
+    },
+    {
+      "path": "experiment/research_analysis/candidate_three_models.csv",
+      "sha256": "6ecbe46a7dadd734dccb18a75499d2e01ddf470901e4f1d9c15dc63b9403250e"
+    },
+    {
+      "path": "experiment/integrity_20261213/parent_scores_valid.csv",
+      "sha256": "3fb1ff357924e9960a369529e719f5d28023e5c2538303167fb1785daf9da5ab"
+    },
+    {
+      "path": "experiment/research_analysis/posebusters_representatives.csv",
+      "sha256": "2545437f55eb98b07039f46655a1cbf01ddabfe7232fb2acb16adc1e24cf64c7"
+    }
+  ],
+  "selected_figures": [
+    {
+      "path": "experiment/figures/dhodh/01_models.png",
+      "sha256": "5304ce82fe2ac2ea12f08826ddaa72ec0a2fe15750b7add2d794a1b1388c1510",
+      "description": "Scaffold holdout의 측정값과 모델별 예측값. RMSE는 index.summary.models에 기록."
+    },
+    {
+      "path": "experiment/figures/dhodh/02_selection.png",
+      "sha256": "05af886d6b4aaa433e4a7f6710ffeedd80459bb0aa332e9ddeca700e0de9ce6b",
+      "description": "조건별 Pareto set 크기와 6개 목적을 적용한 집합의 Tanimoto similarity. GNN–ExtraTrees 차이 ≤1.5, 유사도 ≥0.40인 탐색 기준."
+    },
+    {
+      "path": "experiment/figures/dhodh/03_candidates.png",
+      "sha256": "db9a94df2aa6c541a0ea5e8dc4fbaa7bd75475b195411370b3e343bcfbdb7360",
+      "description": "세 활성 예측, 두 GNINA 점수, 가장 가까운 학습 화합물과의 Tanimoto similarity 및 대표 pose별 22개 검사. index.summary.comparisons 참조."
+    },
+    {
+      "path": "experiment/figures/dhodh/04_structure.png",
+      "sha256": "b18f26b966b8429a7856f72bfd3e6962817c0242296a218e54765b41b501343c",
+      "description": "RDKit 모화합물 구조와 분자 특성, 예측 logS 및 독성 점수. index.summary 참조."
+    }
+  ],
+  "summary": {
+    "pose_pass_count": 2208,
+    "pose_checks": [
+      "mol_pred_loaded",
+      "mol_cond_loaded",
+      "sanitization",
+      "inchi_convertible",
+      "all_atoms_connected",
+      "no_radicals",
+      "bond_lengths",
+      "bond_angles",
+      "internal_steric_clash",
+      "aromatic_ring_flatness",
+      "non-aromatic_ring_non-flatness",
+      "double_bond_flatness",
+      "internal_energy",
+      "protein-ligand_maximum_distance",
+      "minimum_distance_to_protein",
+      "minimum_distance_to_organic_cofactors",
+      "minimum_distance_to_inorganic_cofactors",
+      "minimum_distance_to_waters",
+      "volume_overlap_with_protein",
+      "volume_overlap_with_organic_cofactors",
+      "volume_overlap_with_inorganic_cofactors",
+      "volume_overlap_with_waters"
+    ],
+    "models": {
+      "GNN": 1.0495885289096913,
+      "ExtraTrees": 0.9734260193667215,
+      "ChemBERTa + Ridge": 1.0126582669621256,
+      "Chemprop": 1.0801137935705485
+    },
+    "candidate": "CHEMBL4931814",
+    "fronts": [
+      1,
+      5,
+      39,
+      433
+    ],
+    "eligible": 20,
+    "comparisons": [
+      {
+        "id": "CHEMBL4931814",
+        "gnn_pIC50_mean": 6.541109085083008,
+        "ecfp_extratrees_pIC50": 6.494665405161445,
+        "chemberta_pred_pIC50": 6.108694,
+        "best_CNNscore": 0.9209828377,
+        "best_CNNaffinity": 5.7471642494,
+        "nearest_train_tanimoto": 0.4054054054054054,
+        "pose_pass": true
+      },
+      {
+        "id": "CHEMBL2139606",
+        "gnn_pIC50_mean": 6.460750579833984,
+        "ecfp_extratrees_pIC50": 6.574166618076486,
+        "chemberta_pred_pIC50": 5.7312694,
+        "best_CNNscore": 0.967988193,
+        "best_CNNaffinity": 7.6495575905,
+        "nearest_train_tanimoto": 0.2736842105263158,
+        "pose_pass": true
+      },
+      {
+        "id": "CHEMBL1601878",
+        "gnn_pIC50_mean": 6.292872905731201,
+        "ecfp_extratrees_pIC50": 7.318684800554872,
+        "chemberta_pred_pIC50": 7.4365425,
+        "best_CNNscore": 0.9677095413,
+        "best_CNNaffinity": 7.5501403809,
+        "nearest_train_tanimoto": 0.2816901408450704,
+        "pose_pass": true
+      },
+      {
+        "id": "CHEMBL5487054",
+        "gnn_pIC50_mean": 6.014537811279297,
+        "ecfp_extratrees_pIC50": 6.539274690135492,
+        "chemberta_pred_pIC50": 4.633523,
+        "best_CNNscore": 0.956161499,
+        "best_CNNaffinity": 6.687936306,
+        "nearest_train_tanimoto": 0.25,
+        "pose_pass": true
+      },
+      {
+        "id": "CHEMBL1181519",
+        "gnn_pIC50_mean": 6.325145721435547,
+        "ecfp_extratrees_pIC50": 6.516457775866684,
+        "chemberta_pred_pIC50": 5.6397986,
+        "best_CNNscore": 0.9541063905,
+        "best_CNNaffinity": 5.9287567139,
+        "nearest_train_tanimoto": 0.2837837837837837,
+        "pose_pass": true
+      },
+      {
+        "id": "CHEMBL5941781",
+        "gnn_pIC50_mean": 6.171921253204346,
+        "ecfp_extratrees_pIC50": 6.622985243986263,
+        "chemberta_pred_pIC50": 7.748955,
+        "best_CNNscore": 0.9538853765,
+        "best_CNNaffinity": 6.5115408897,
+        "nearest_train_tanimoto": 0.3037974683544304,
+        "pose_pass": true
+      }
+    ],
+    "smiles": "C[C@H](Oc1ccccc1F)c1nnc2n1CCCC2",
+    "descriptors": {
+      "분자식": "C14H16FN3O",
+      "분자량 (Da)": "261.30",
+      "계산 logP": "2.89",
+      "TPSA (Å²)": "39.94"
+    },
+    "admet": {
+      "예측 logS": "-1.453",
+      "Ames": "0.216",
+      "hERG": "0.280",
+      "DILI": "0.511"
+    }
+  }
+}

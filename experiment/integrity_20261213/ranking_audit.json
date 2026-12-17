@@ -1,0 +1,39 @@
+{
+  "input_states": 3879,
+  "invalid_states": 6,
+  "valid_states": 3873,
+  "input_parents": 2509,
+  "retained_parents": 2507,
+  "excluded_parents": [
+    "CHEMBL4973222",
+    "CHEMBL1461393"
+  ],
+  "original_top5": {
+    "CHEMBL2139606": {
+      "original_state": "CHEMBL2139606_s1",
+      "new_state": "CHEMBL2139606_s1",
+      "affected": false
+    },
+    "CHEMBL1601878": {
+      "original_state": "CHEMBL1601878_s1",
+      "new_state": "CHEMBL1601878_s1",
+      "affected": false
+    },
+    "CHEMBL5487054": {
+      "original_state": "CHEMBL5487054_s1",
+      "new_state": "CHEMBL5487054_s1",
+      "affected": false
+    },
+    "CHEMBL1181519": {
+      "original_state": "CHEMBL1181519_s2",
+      "new_state": "CHEMBL1181519_s2",
+      "affected": false
+    },
+    "CHEMBL5941781": {
+      "original_state": "CHEMBL5941781_s1",
+      "new_state": "CHEMBL5941781_s1",
+      "affected": false
+    }
+  },
+  "caveat": "Filtering invalid poses is not PoseBusters validation; any remaining alternate states are not independently validated."
+}

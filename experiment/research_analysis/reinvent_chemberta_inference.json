@@ -1,0 +1,6 @@
+{
+  "count": 1947,
+  "device": "cuda",
+  "elapsed_seconds": 1.3688900470733643,
+  "interpretation": "Prediction only; no experimental validation and similarity is an uncalibrated domain proxy."
+}

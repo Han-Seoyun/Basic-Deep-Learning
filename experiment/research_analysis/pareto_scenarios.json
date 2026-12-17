@@ -1,0 +1,14 @@
+{
+  "front_counts": {
+    "activity": 1,
+    "activity_docking": 5,
+    "activity_admet": 39,
+    "activity_docking_admet": 433,
+    "full_objective_front_with_domain_and_agreement": 1
+  },
+  "n": 2507,
+  "directions": "maximize pIC50, CNNaffinity, logS; minimize Ames, hERG, DILI",
+  "domain_threshold": "Tanimoto >= 0.4 heuristic, not validated",
+  "model_gap_threshold": "<=1.5 pIC50 inherited prior filter, heuristic",
+  "warning": "initial selection already filtered; no PoseBusters gate or experimental binding affinity"
+}

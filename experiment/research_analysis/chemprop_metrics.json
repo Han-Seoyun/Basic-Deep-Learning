@@ -1,0 +1,10 @@
+{
+  "n": 253,
+  "rmse": 1.0801137935705485,
+  "mae": 0.8661038983312267,
+  "r2": 0.15843267591618782,
+  "pearson": 0.4048976095919123,
+  "spearman": 0.3381076946578837,
+  "best_checkpoint_sha256": "7c49167a5198b5fcfa774ca1c6c536a8a47c4962f40962d6f0ebce41b6323a44",
+  "note": "D-MPNN; one seed; early stopping on validation only; exact original split verified"
+}

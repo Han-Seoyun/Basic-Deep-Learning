@@ -1,0 +1,12 @@
+{
+  "run_type": "sampling",
+  "device": "cpu",
+  "parameters": {
+    "model_file": "/Volumes/T9/\ub525\ub7ec\ub2dd/\uae30\ub9d0\uace0\uc0ac/experiment/models/reinvent_pubchem.prior",
+    "output_file": "/Volumes/T9/\ub525\ub7ec\ub2dd/\uae30\ub9d0\uace0\uc0ac/experiment/generated/reinvent_raw.csv",
+    "num_smiles": 2000,
+    "unique_molecules": false,
+    "randomize_smiles": false,
+    "isomeric_smiles": true
+  }
+}

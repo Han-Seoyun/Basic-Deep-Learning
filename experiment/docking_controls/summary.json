@@ -1,0 +1,82 @@
+{
+  "scope": "balanced measured-activity, unique-scaffold held-out stress panel; not prevalence representative",
+  "n": 40,
+  "high_n": 20,
+  "low_n": 20,
+  "metrics": {
+    "CNNscore": {
+      "spearman_rho": 0.06557530848247829,
+      "spearman_p": 0.6876717816029507,
+      "case_control_auroc": 0.5925
+    },
+    "CNNaffinity": {
+      "spearman_rho": 0.5591256631696289,
+      "spearman_p": 0.00017662549303661034,
+      "case_control_auroc": 0.8175
+    },
+    "minimizedAffinity": {
+      "spearman_rho": 0.333505324256381,
+      "spearman_p": 0.03546440874248674,
+      "case_control_auroc": 0.65
+    }
+  },
+  "prolif": {
+    "tool": "ProLIF",
+    "version": "2.2.3",
+    "protein": "ATOM records only",
+    "ids": [
+      "CHEMBL4931814_s1",
+      "CHEMBL5952135_s1",
+      "B5O_crystal"
+    ],
+    "interpretation": "exploratory contacts; cofactors excluded from parser"
+  },
+  "candidate_ids": [
+    "B5O_crystal",
+    "CHEMBL4931814_s1",
+    "CHEMBL5952135_s1"
+  ],
+  "posebusters": {
+    "version": "6.2.2",
+    "n": 42,
+    "checks": [
+      "mol_pred_loaded",
+      "mol_cond_loaded",
+      "sanitization",
+      "inchi_convertible",
+      "all_atoms_connected",
+      "no_radicals",
+      "bond_lengths",
+      "bond_angles",
+      "internal_steric_clash",
+      "aromatic_ring_flatness",
+      "non-aromatic_ring_non-flatness",
+      "double_bond_flatness",
+      "internal_energy",
+      "protein-ligand_maximum_distance",
+      "minimum_distance_to_protein",
+      "minimum_distance_to_organic_cofactors",
+      "minimum_distance_to_inorganic_cofactors",
+      "minimum_distance_to_waters",
+      "volume_overlap_with_protein",
+      "volume_overlap_with_organic_cofactors",
+      "volume_overlap_with_inorganic_cofactors",
+      "volume_overlap_with_waters"
+    ],
+    "all_22_pass_n": 37
+  },
+  "redocking": {
+    "n": 3,
+    "all_below_2A": true,
+    "rmsd_A": [
+      0.9158725624597921,
+      0.6007893393972077,
+      0.8807348853845479
+    ]
+  },
+  "limits": [
+    "case-control AUROC is conditional on deliberately selected pIC50 extremes",
+    "GNINA scores are computational estimates and are not measured binding affinities",
+    "ProLIF contacts exclude retained cofactors and depend on protonation and pose"
+  ]
+}

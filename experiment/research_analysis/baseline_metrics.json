@@ -1,0 +1,20 @@
+{
+  "gnn_mean": {
+    "n": 253,
+    "rmse": 1.0495885289096913,
+    "mae": 0.8410723226194307,
+    "r2": 0.20532785326605285,
+    "pearson": 0.4585310373681813,
+    "spearman": 0.44236234376170036
+  },
+  "ecfp_extratrees": {
+    "n": 253,
+    "rmse": 0.9734260193667215,
+    "mae": 0.7664703583978818,
+    "r2": 0.31647289456992655,
+    "pearson": 0.5767826316613558,
+    "spearman": 0.5463343225623986
+  },
+  "gnn_seed_sd_note": "Seed disagreement is not calibrated uncertainty",
+  "elapsed_seconds": 0.0692148208618164
+}

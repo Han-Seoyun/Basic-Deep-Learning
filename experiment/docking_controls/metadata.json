@@ -1,0 +1,18 @@
+{
+  "selection": "held-out scaffold test; 20 unique-scaffold pIC50 >= 7 and 20 unique-scaffold pIC50 < 6",
+  "selection_is_prevalence_representative": false,
+  "seed": 20261216,
+  "rdkit": "2026.03.6",
+  "python": "3.12.1",
+  "input_sha256": "2a272ad58320b86abc7efdb2baf73b0bf4d6fb782187575eebad264c950a920e",
+  "receptor_sha256": "c2838b2669d1743b3ed3d537e9fdde681322e32081227876bde144bfe19fc544",
+  "reference_ligand_sha256": "e1133c944ace091f4031e80e01af1f07c9ced5211572c9fea7543cb73360cc49",
+  "gnina_image": "gnina/gnina@sha256:9da3dc61eef272cecb60798933a9a977d028c47024845fdf1f05a941ce5e25a2",
+  "gnina": {
+    "seed": 20261216,
+    "exhaustiveness": 8,
+    "num_modes": 3,
+    "autobox_ligand": "reference_B5O.sdf",
+    "autobox_add_A": 4
+  }
+}

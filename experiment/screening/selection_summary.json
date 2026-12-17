@@ -1,0 +1,50 @@
+{
+  "status": "pre_docking_only_not_final_drug_candidates",
+  "per_source": [
+    {
+      "source": "ChEMBL37",
+      "track": "nearer_training_chemistry",
+      "scored": 153,
+      "unknown_target_pool": 152,
+      "selected_for_docking": 60,
+      "quota": 60
+    },
+    {
+      "source": "ChEMBL37",
+      "track": "exploration",
+      "scored": 28136,
+      "unknown_target_pool": 28135,
+      "selected_for_docking": 20,
+      "quota": 20
+    },
+    {
+      "source": "REINVENT",
+      "track": "generated_exploration",
+      "scored": 318,
+      "unknown_target_pool": 318,
+      "selected_for_docking": 20,
+      "quota": 20
+    }
+  ],
+  "rules": [
+    "ADMET filters in filter_config.json",
+    "Uniform priority sample of 30,000 ADMET-passing ChEMBL rows",
+    "Remove duplicate structures and multifragment structures",
+    "Exclude any molecule in downloaded DHODH activity records, regardless of label or split",
+    "Rank by AttentiveFP mean minus seed SD, one compound per Murcko scaffold",
+    "After an initial rank-only audit yielded 99/100 low-similarity candidates, select 60 ChEMBL with nearest-train Tanimoto >=0.4, 20 lower-similarity ChEMBL, and 20 generated exploration structures; 0.4 is a heuristic, not a validated applicability domain",
+    "Generated structures must be absent from full successful ChEMBL37 canonical list"
+  ],
+  "selected_unique_scaffolds": 100,
+  "domain_flag_counts": {
+    "nearer_training_chemistry": 60,
+    "extrapolative": 40
+  },
+  "limits": [
+    "No GNINA predictions yet",
+    "Seed SD is disagreement, not calibrated predictive uncertainty",
+    "Biochemical IC50 does not imply AML cellular differentiation",
+    "Single assay-pooled target model cannot establish kinase/other-target selectivity",
+    "Top neighborhood candidates include phosphorus-acid motifs: physiological ionization and intracellular access are unmodeled; ADMET pass is not proof of usable cellular exposure"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "requested": 2000,
+  "returned_rows": 2000,
+  "rdkit_valid_rows": 1947,
+  "valid_fraction": 0.9735,
+  "unique_valid_structures": 1947,
+  "unique_fraction_of_valid": 1.0,
+  "absent_from_chembl37_valid_canonical": 1943,
+  "novel_fraction_of_unique": 0.9979455572675912,
+  "murcko_scaffolds": 1576,
+  "novelty_scope": "Exact canonical isomeric SMILES against all 2,897,804 successful ChEMBL37 predictions; failed inputs excluded; no tautomer equivalence, no PubChem or patent novelty claim",
+  "target_conditioned": false
+}

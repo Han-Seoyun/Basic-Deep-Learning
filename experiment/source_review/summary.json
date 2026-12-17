@@ -1,0 +1,85 @@
+{
+  "checked": "2026-12-17",
+  "targets": [
+    {
+      "gene": "DHODH",
+      "chembl": "CHEMBL1966",
+      "uniprot": "Q02127",
+      "pdb": "6J3B",
+      "resolution_A": 1.6,
+      "structure_doi": "10.1002/2211-5463.12658",
+      "structures": 1649,
+      "scaffolds": 462
+    },
+    {
+      "gene": "MEN1",
+      "chembl": "CHEMBL1615381",
+      "uniprot": "O00255",
+      "pdb": "8E90",
+      "resolution_A": 1.85,
+      "structure_doi": "10.1038/s41586-023-05755-9",
+      "structures": 193,
+      "scaffolds": 88
+    },
+    {
+      "gene": "KDM1A",
+      "chembl": "CHEMBL6136",
+      "uniprot": "O60341",
+      "pdb": "6TUY",
+      "resolution_A": 2.6,
+      "structure_doi": "10.1016/j.ejmech.2022.114410",
+      "structures": 3267,
+      "scaffolds": 1436
+    },
+    {
+      "gene": "ENPP1",
+      "chembl": "CHEMBL5925",
+      "uniprot": "P22413",
+      "pdb": "6WEW",
+      "resolution_A": 2.73,
+      "structure_doi": "10.1107/S2059798320010505",
+      "structures": 325,
+      "scaffolds": 134
+    },
+    {
+      "gene": "WEE1",
+      "chembl": "CHEMBL5491",
+      "uniprot": "P30291",
+      "pdb": "5V5Y",
+      "resolution_A": 1.9,
+      "structure_doi": "10.1021/acs.jmedchem.7b00996",
+      "structures": 936,
+      "scaffolds": 344
+    }
+  ],
+  "publications": {
+    "31408336": "10.1021/acs.jmedchem.9b00959",
+    "38913862": "10.1093/bioinformatics/btae416",
+    "10.1186/s13321-021-00522-2": "10.1186/s13321-021-00522-2",
+    "10.1186/s13321-024-00812-5": "10.1186/s13321-024-00812-5",
+    "10.1186/s13321-020-00456-1": "10.1186/s13321-020-00456-1",
+    "10.1038/s41467-025-58606-8": "10.1038/s41467-025-58606-8",
+    "10.3389/fphar.2020.565644": "10.3389/fphar.2020.565644",
+    "10.1021/acs.jcim.3c01250": "10.1021/acs.jcim.3c01250",
+    "10.1186/s13321-021-00548-6": "10.1186/s13321-021-00548-6",
+    "10.1039/d3sc04185a": "10.1039/d3sc04185a",
+    "10.1007/s10994-006-6226-1": "10.1007/s10994-006-6226-1",
+    "10.1002/2211-5463.12658": "10.1002/2211-5463.12658",
+    "PMC12379018": "10.1111/bjh.20224",
+    "PMC7466750": "10.1107/s2059798320010505",
+    "27641501": "10.1016/j.cell.2016.08.057"
+  },
+  "cnnscore": {
+    "reference": "CHEMBL4931814",
+    "all_valid": 2507,
+    "higher_all": 58,
+    "front": 433,
+    "higher_front": 8
+  },
+  "scopes": {
+    "AML": "Sykes 2016 preclinical differentiation. JNJ-74856665 phase 1 only for that agent.",
+    "structure": "RCSB and Zeng for structure and ligand. UniProt for identity. PDB alone cannot establish clinical effects.",
+    "local": "ChEMBL 37 API snapshot for distinct_compounds. Local input rows and five-target curated counts are project calculations.",
+    "threshold": "Tanimoto 0.40 exploratory local rule. DataSAIL only for similarity checks."
+  }
+}

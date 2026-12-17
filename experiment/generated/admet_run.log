@@ -1,0 +1,156 @@
+SMILES to Mol:   0%|          | 0/256 [00:00<?, ?it/s]SMILES to Mol: 100%|██████████| 256/256 [00:00<00:00, 15888.46it/s]
+Computing physchem properties:   0%|          | 0/256 [00:00<?, ?it/s]Computing physchem properties:  12%|█▎        | 32/256 [00:00<00:00, 313.89it/s]Computing physchem properties:  25%|██▌       | 64/256 [00:00<00:00, 303.06it/s]Computing physchem properties:  38%|███▊      | 98/256 [00:00<00:00, 315.66it/s]Computing physchem properties:  51%|█████     | 130/256 [00:00<00:00, 312.08it/s]Computing physchem properties:  64%|██████▍   | 165/256 [00:00<00:00, 324.49it/s]Computing physchem properties:  77%|███████▋  | 198/256 [00:00<00:00, 323.67it/s]Computing physchem properties:  90%|█████████ | 231/256 [00:00<00:00, 324.98it/s]Computing physchem properties: 100%|██████████| 256/256 [00:00<00:00, 323.48it/s]
+model ensembles:   0%|          | 0/2 [00:00<?, ?it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+/Volumes/T9/딥러닝/admet_ai_inference/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/setup.py:175: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+/Volumes/T9/딥러닝/admet_ai_inference/.venv/lib/python3.11/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/Volumes/T9/딥러닝/admet_ai_inference/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'predict_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=7` in the `DataLoader` to improve performance.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 28.28it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.59it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.95it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.84it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.95it/s 
+model ensembles:  50%|█████     | 1/2 [00:00<00:00,  1.16it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.35it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.38it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.33it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 28.84it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 28.69it/s 
+model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.29it/s]model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.27it/s]
+SMILES to Mol:   0%|          | 0/256 [00:00<?, ?it/s]SMILES to Mol: 100%|██████████| 256/256 [00:00<00:00, 17542.79it/s]
+Computing physchem properties:   0%|          | 0/256 [00:00<?, ?it/s]Computing physchem properties:  12%|█▏        | 30/256 [00:00<00:00, 292.17it/s]Computing physchem properties:  25%|██▌       | 64/256 [00:00<00:00, 319.06it/s]Computing physchem properties:  38%|███▊      | 98/256 [00:00<00:00, 322.14it/s]Computing physchem properties:  51%|█████     | 131/256 [00:00<00:00, 319.73it/s]Computing physchem properties:  64%|██████▍   | 165/256 [00:00<00:00, 325.11it/s]Computing physchem properties:  77%|███████▋  | 198/256 [00:00<00:00, 324.61it/s]Computing physchem properties:  90%|█████████ | 231/256 [00:00<00:00, 320.97it/s]Computing physchem properties: 100%|██████████| 256/256 [00:00<00:00, 323.02it/s]
+model ensembles:   0%|          | 0/2 [00:00<?, ?it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 28.90it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.95it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.68it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.33it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.85it/s 
+model ensembles:  50%|█████     | 1/2 [00:00<00:00,  1.39it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.54it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.46it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.42it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.88it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.12it/s 
+model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.39it/s]model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.39it/s]
+SMILES to Mol:   0%|          | 0/256 [00:00<?, ?it/s]SMILES to Mol: 100%|██████████| 256/256 [00:00<00:00, 17605.21it/s]
+Computing physchem properties:   0%|          | 0/256 [00:00<?, ?it/s]Computing physchem properties:  13%|█▎        | 34/256 [00:00<00:00, 333.39it/s]Computing physchem properties:  27%|██▋       | 68/256 [00:00<00:00, 333.58it/s]Computing physchem properties:  40%|███▉      | 102/256 [00:00<00:00, 316.06it/s]Computing physchem properties:  52%|█████▏    | 134/256 [00:00<00:00, 311.14it/s]Computing physchem properties:  66%|██████▌   | 168/256 [00:00<00:00, 320.75it/s]Computing physchem properties:  80%|███████▉  | 204/256 [00:00<00:00, 331.55it/s]Computing physchem properties:  93%|█████████▎| 238/256 [00:00<00:00, 333.97it/s]Computing physchem properties: 100%|██████████| 256/256 [00:00<00:00, 328.99it/s]
+model ensembles:   0%|          | 0/2 [00:00<?, ?it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.23it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.13it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.62it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.88it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 28.23it/s 
+model ensembles:  50%|█████     | 1/2 [00:00<00:00,  1.43it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 28.45it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 21.47it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.21it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.46it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.54it/s 
+model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.36it/s]model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.37it/s]
+SMILES to Mol:   0%|          | 0/256 [00:00<?, ?it/s]SMILES to Mol: 100%|██████████| 256/256 [00:00<00:00, 16364.27it/s]
+Computing physchem properties:   0%|          | 0/256 [00:00<?, ?it/s]Computing physchem properties:  12%|█▎        | 32/256 [00:00<00:00, 308.96it/s]Computing physchem properties:  25%|██▌       | 65/256 [00:00<00:00, 318.35it/s]Computing physchem properties:  38%|███▊      | 97/256 [00:00<00:00, 305.47it/s]Computing physchem properties:  50%|█████     | 129/256 [00:00<00:00, 309.01it/s]Computing physchem properties:  64%|██████▍   | 165/256 [00:00<00:00, 323.37it/s]Computing physchem properties:  79%|███████▉  | 202/256 [00:00<00:00, 338.41it/s]Computing physchem properties:  93%|█████████▎| 239/256 [00:00<00:00, 347.53it/s]Computing physchem properties: 100%|██████████| 256/256 [00:00<00:00, 333.44it/s]
+model ensembles:   0%|          | 0/2 [00:00<?, ?it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 33.29it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 33.21it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 33.85it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 33.40it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 33.37it/s 
+model ensembles:  50%|█████     | 1/2 [00:00<00:00,  1.52it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 33.03it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 33.48it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 33.56it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 33.30it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 33.27it/s 
+model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.52it/s]model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.52it/s]
+SMILES to Mol:   0%|          | 0/256 [00:00<?, ?it/s]SMILES to Mol: 100%|██████████| 256/256 [00:00<00:00, 17243.88it/s]
+Computing physchem properties:   0%|          | 0/256 [00:00<?, ?it/s]Computing physchem properties:  14%|█▍        | 37/256 [00:00<00:00, 364.62it/s]Computing physchem properties:  29%|██▉       | 74/256 [00:00<00:00, 337.03it/s]Computing physchem properties:  43%|████▎     | 109/256 [00:00<00:00, 337.25it/s]Computing physchem properties:  56%|█████▌    | 143/256 [00:00<00:00, 332.00it/s]Computing physchem properties:  70%|██████▉   | 178/256 [00:00<00:00, 335.94it/s]Computing physchem properties:  83%|████████▎ | 212/256 [00:00<00:00, 324.97it/s]Computing physchem properties:  96%|█████████▌| 245/256 [00:00<00:00, 325.18it/s]Computing physchem properties: 100%|██████████| 256/256 [00:00<00:00, 330.12it/s]
+model ensembles:   0%|          | 0/2 [00:00<?, ?it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.46it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.54it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.46it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.03it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.62it/s 
+model ensembles:  50%|█████     | 1/2 [00:00<00:00,  1.45it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 28.67it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.11it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.20it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.31it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.49it/s 
+model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.44it/s]model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.44it/s]
+SMILES to Mol:   0%|          | 0/256 [00:00<?, ?it/s]SMILES to Mol: 100%|██████████| 256/256 [00:00<00:00, 16967.03it/s]
+Computing physchem properties:   0%|          | 0/256 [00:00<?, ?it/s]Computing physchem properties:  13%|█▎        | 34/256 [00:00<00:00, 333.95it/s]Computing physchem properties:  27%|██▋       | 68/256 [00:00<00:00, 325.14it/s]Computing physchem properties:  39%|███▉      | 101/256 [00:00<00:00, 310.34it/s]Computing physchem properties:  53%|█████▎    | 135/256 [00:00<00:00, 320.66it/s]Computing physchem properties:  66%|██████▌   | 168/256 [00:00<00:00, 310.30it/s]Computing physchem properties:  79%|███████▊  | 201/256 [00:00<00:00, 312.30it/s]Computing physchem properties:  92%|█████████▏| 236/256 [00:00<00:00, 320.89it/s]Computing physchem properties: 100%|██████████| 256/256 [00:00<00:00, 318.48it/s]
+model ensembles:   0%|          | 0/2 [00:00<?, ?it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.47it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.94it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.84it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.33it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.60it/s 
+model ensembles:  50%|█████     | 1/2 [00:00<00:00,  1.41it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.97it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 28.97it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 29.41it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 28.92it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 28.49it/s 
+model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.40it/s]model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.40it/s]
+SMILES to Mol:   0%|          | 0/256 [00:00<?, ?it/s]SMILES to Mol: 100%|██████████| 256/256 [00:00<00:00, 16486.39it/s]
+Computing physchem properties:   0%|          | 0/256 [00:00<?, ?it/s]Computing physchem properties:  12%|█▎        | 32/256 [00:00<00:00, 319.82it/s]Computing physchem properties:  26%|██▌       | 66/256 [00:00<00:00, 328.38it/s]Computing physchem properties:  40%|███▉      | 102/256 [00:00<00:00, 339.30it/s]Computing physchem properties:  53%|█████▎    | 136/256 [00:00<00:00, 337.53it/s]Computing physchem properties:  66%|██████▋   | 170/256 [00:00<00:00, 328.79it/s]Computing physchem properties:  80%|███████▉  | 204/256 [00:00<00:00, 330.61it/s]Computing physchem properties:  93%|█████████▎| 238/256 [00:00<00:00, 325.28it/s]Computing physchem properties: 100%|██████████| 256/256 [00:00<00:00, 329.32it/s]
+model ensembles:   0%|          | 0/2 [00:00<?, ?it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 31.11it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 30.37it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 31.01it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 31.19it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 31.35it/s 
+model ensembles:  50%|█████     | 1/2 [00:00<00:00,  1.45it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 31.46it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 31.18it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 31.19it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 31.19it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 0:00:00 • 0:00:00 31.24it/s 
+model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.45it/s]model ensembles: 100%|██████████| 2/2 [00:01<00:00,  1.45it/s]
+SMILES to Mol:   0%|          | 0/155 [00:00<?, ?it/s]SMILES to Mol: 100%|██████████| 155/155 [00:00<00:00, 19389.12it/s]
+Computing physchem properties:   0%|          | 0/155 [00:00<?, ?it/s]Computing physchem properties:  22%|██▏       | 34/155 [00:00<00:00, 337.08it/s]Computing physchem properties:  45%|████▍     | 69/155 [00:00<00:00, 342.32it/s]Computing physchem properties:  70%|██████▉   | 108/155 [00:00<00:00, 361.88it/s]Computing physchem properties:  94%|█████████▍| 146/155 [00:00<00:00, 367.59it/s]Computing physchem properties: 100%|██████████| 155/155 [00:00<00:00, 360.05it/s]
+model ensembles:   0%|          | 0/2 [00:00<?, ?it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3/3 0:00:00 • 0:00:00 51.69it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3/3 0:00:00 • 0:00:00 51.31it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3/3 0:00:00 • 0:00:00 51.60it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3/3 0:00:00 • 0:00:00 51.31it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3/3 0:00:00 • 0:00:00 50.69it/s 
+model ensembles:  50%|█████     | 1/2 [00:00<00:00,  2.43it/s]GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3/3 0:00:00 • 0:00:00 49.91it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3/3 0:00:00 • 0:00:00 52.09it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3/3 0:00:00 • 0:00:00 51.68it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3/3 0:00:00 • 0:00:00 52.49it/s 
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3/3 0:00:00 • 0:00:00 51.77it/s 
+model ensembles: 100%|██████████| 2/2 [00:00<00:00,  2.41it/s]model ensembles: 100%|██████████| 2/2 [00:00<00:00,  2.41it/s]
+Saved 1947 rows: 1947 ok, 0 failed -> /Volumes/T9/딥러닝/기말고사/experiment/generated/admet

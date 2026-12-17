@@ -1,0 +1,13 @@
+{
+  "input_sha256": "fc7552122ff73bde8e7483ade70959aaede2b8c9e7998c4585812f2309d82416",
+  "rows_done": 2897819,
+  "ok": 2897804,
+  "failed": 15,
+  "prediction_bytes": 5723742246,
+  "failure_bytes": 1988,
+  "compute_seconds": 59569.48352269943,
+  "complete": true,
+  "rows_per_second": 48.64603197198718,
+  "eta_hours": 0.0,
+  "weights_unchanged": true
+}

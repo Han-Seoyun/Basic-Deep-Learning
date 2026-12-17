@@ -1,0 +1,119 @@
+{
+  "scope": "Separate post-selection Mol2Mol calculation. The historical 2507-parent screen is unchanged. All scores are computational predictions.",
+  "unique_smiles": 262,
+  "distinct_nonisomeric_smiles": 233,
+  "scaffolds": 104,
+  "singleton_scaffolds": 90,
+  "same_connectivity_as_parent": 2,
+  "unassigned_stereo": 129,
+  "in_training_or_holdout": 0,
+  "predictions": {
+    "activity": 262,
+    "ADMET": 262
+  },
+  "counts": {
+    "activity_pass": {
+      "molecules": 144,
+      "scaffolds": 71
+    },
+    "admet_pass": {
+      "molecules": 144,
+      "scaffolds": 40
+    },
+    "joint_pass": {
+      "molecules": 81,
+      "scaffolds": 34
+    },
+    "dock_available": {
+      "molecules": 261,
+      "scaffolds": 104
+    },
+    "supplementary": {
+      "molecules": 2,
+      "scaffolds": 2
+    },
+    "pose_pass": {
+      "molecules": 256,
+      "scaffolds": 102
+    },
+    "standard_eligible": {
+      "molecules": 81,
+      "scaffolds": 34
+    },
+    "pareto_6": {
+      "molecules": 65,
+      "scaffolds": 29
+    },
+    "exploratory_hit": {
+      "molecules": 7,
+      "scaffolds": 3
+    },
+    "hit_and_pose_pass": {
+      "molecules": 7,
+      "scaffolds": 3
+    }
+  },
+  "admet_failure_counts_overlapping": {
+    "MW": 0,
+    "logP": 3,
+    "HBA": 0,
+    "HBD": 0,
+    "TPSA": 0,
+    "logS": 2,
+    "AMES": 17,
+    "hERG": 72,
+    "DILI": 52
+  },
+  "dock_status": {
+    "standard": 259,
+    "supplement_original_SMILES": 2,
+    "excluded_Se_radical_no_MMFF": 1
+  },
+  "valid_states": 400,
+  "states": 401,
+  "poses": 3609,
+  "poses_per_state_histogram": {
+    "9": 401
+  },
+  "exceptions": [
+    {
+      "id": "M2M_0106",
+      "dock_status": "excluded_Se_radical_no_MMFF"
+    },
+    {
+      "id": "M2M_0172",
+      "dock_status": "supplement_original_SMILES"
+    },
+    {
+      "id": "M2M_0178",
+      "dock_status": "supplement_original_SMILES"
+    }
+  ],
+  "scaffold_method": "Group member measurements by nonchiral Murcko scaffold. Medians omit missing docking values. Scaffolds were not docked as molecules.",
+  "pareto_scope": "Only standard-docked analogues passing both activity and ADMET. PoseBusters is a diagnostic, not a filter.",
+  "pareto": {
+    "front_counts": {
+      "activity": 1,
+      "activity_docking": 4,
+      "activity_admet": 38,
+      "activity_docking_admet": 65,
+      "full_objective_front_with_domain_and_agreement": 7
+    },
+    "final_priority_ids": [
+      "M2M_0001",
+      "M2M_0009",
+      "M2M_0023",
+      "M2M_0026",
+      "M2M_0030",
+      "M2M_0155",
+      "M2M_0233"
+    ]
+  },
+  "joint_and_similarity": 8,
+  "similarity_sensitivity": {
+    "0.39": 8,
+    "0.4": 7,
+    "0.41": 1
+  },
+  "pareto_and_similarity_nonisomeric_smiles": 5
+}

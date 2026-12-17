@@ -1,0 +1,13 @@
+chembl 0 / 28289 1
+chembl 2560 / 28289 5
+chembl 5120 / 28289 8
+chembl 7680 / 28289 12
+chembl 10240 / 28289 16
+chembl 12800 / 28289 21
+chembl 15360 / 28289 25
+chembl 17920 / 28289 29
+chembl 20480 / 28289 32
+chembl 23040 / 28289 36
+chembl 25600 / 28289 40
+chembl 28160 / 28289 43
+{'source': 'chembl', 'input_rows': 30000, 'unique_single_fragment': 28289, 'predicted_rows': 28289, 'scaffolds': 13568, 'known_dhodh_any_activity': 2, 'failed': 0, 'seconds': 43.59923791885376, 'ranking': 'mean pIC50 minus seed standard deviation; heuristic not calibrated confidence bound', 'all_models_trained_on': 'training split only; validation selects checkpoint; test untouched', 'nearest_training_similarity_definition': 'Morgan radius 2 2048 bit Tanimoto; not a validated applicability-domain cutoff'}

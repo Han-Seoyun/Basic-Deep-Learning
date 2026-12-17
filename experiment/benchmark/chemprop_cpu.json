@@ -1,0 +1,86 @@
+{
+  "model": "Chemprop D-MPNN",
+  "device": "cpu",
+  "n": 253,
+  "checkpoint": "experiment/research_analysis/chemprop_run/model_0/best.pt",
+  "checkpoint_sha256": "7c49167a5198b5fcfa774ca1c6c536a8a47c4962f40962d6f0ebce41b6323a44",
+  "capacity_value": 318301,
+  "capacity_unit": "model_parameters",
+  "load_seconds": 0.011677599977701902,
+  "featurization_seconds": 0.18361609999556094,
+  "warmup_seconds": 0.15814620000310242,
+  "inference_repetitions": [
+    {
+      "repeat": 1,
+      "wall_seconds": 0.1636270000017248,
+      "process_cpu_seconds": 0.328125,
+      "peak_rss_bytes": 1004441600,
+      "rss_before_bytes": 972599296,
+      "peak_rss_delta_bytes": 31842304,
+      "peak_cuda_allocated_bytes": 0,
+      "cuda_allocated_before_bytes": 0,
+      "peak_cuda_delta_bytes": 0
+    },
+    {
+      "repeat": 2,
+      "wall_seconds": 0.1614265999814961,
+      "process_cpu_seconds": 0.34375,
+      "peak_rss_bytes": 1005170688,
+      "rss_before_bytes": 1004437504,
+      "peak_rss_delta_bytes": 733184,
+      "peak_cuda_allocated_bytes": 0,
+      "cuda_allocated_before_bytes": 0,
+      "peak_cuda_delta_bytes": 0
+    },
+    {
+      "repeat": 3,
+      "wall_seconds": 0.161323700012872,
+      "process_cpu_seconds": 0.34375,
+      "peak_rss_bytes": 1005817856,
+      "rss_before_bytes": 1004408832,
+      "peak_rss_delta_bytes": 1409024,
+      "peak_cuda_allocated_bytes": 0,
+      "cuda_allocated_before_bytes": 0,
+      "peak_cuda_delta_bytes": 0
+    }
+  ],
+  "inference_median_seconds": 0.1614265999814961,
+  "throughput_median_molecules_per_second": 1567.2757775298537,
+  "peak_rss_mib": 959.22265625,
+  "peak_rss_delta_mib": 30.3671875,
+  "peak_cuda_allocated_mib": 0.0,
+  "peak_cuda_delta_mib": 0.0,
+  "rmse": 1.0801138097753353,
+  "prediction_sha256": "e7e2908c401ac7d29b040719786d44b126d20976dc04d95fcff4898821f5ed98",
+  "started_utc": "2026-12-16T13:52:27.654785+00:00",
+  "finished_utc": "2026-12-16T13:52:33.148390+00:00",
+  "system_gpu_before": {
+    "utilization_percent": 4,
+    "memory_used_mib": 878
+  },
+  "system_gpu_after": {
+    "utilization_percent": 5,
+    "memory_used_mib": 879
+  },
+  "test_ids_sha256": "8c4af42ecdce63f95831bdef1d201a7153c981dab3c6b1ebd92c6f92f6fff0bf",
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda_runtime": "13.2",
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "rdkit": "2026.09.2",
+    "packages": {
+      "dgl": "1.1.2",
+      "dgllife": "0.3.2",
+      "transformers": "4.46.3",
+      "chemprop": "2.3.1",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2"
+    },
+    "torch_threads": 2,
+    "batch_size": 64,
+    "warmup_full_sets": 1,
+    "full_repetitions": 3
+  }
+}

@@ -1,0 +1,5 @@
+                 set  unique_structures  unique_scaffolds  scaffold_fraction  scaffold_entropy_nats  internal_diversity_1_mean_tanimoto  sampled_nonself_pairs  median_nearest_train_tanimoto
+     ChEMBL_screened              28289             13568           0.479621               7.879816                            0.891269                   9997                       0.221053
+Generated_ADMET_pass                318               194           0.610063               4.559976                            0.898942                   9977                       0.204423
+    Docking_priority                100               100           1.000000               4.605170                            0.864835                   9886                       0.407407
+Shortlist 100

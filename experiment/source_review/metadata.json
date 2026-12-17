@@ -1,0 +1,233 @@
+{
+  "checked": "2026-12-17",
+  "scope": "Selected public fields only. Crossref, Europe PMC, PubMed, NCI, ChEMBL and UniProt. Project counts come from frozen local data.",
+  "sources": {
+    "31408336": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=31408336&format=json",
+      "record": {
+        "title": "Pushing the Boundaries of Molecular Representation for Drug Discovery with the Graph Attention Mechanism.",
+        "pmcid": null,
+        "doi": "10.1021/acs.jmedchem.9b00959",
+        "id": "31408336",
+        "pubYear": "2020"
+      }
+    },
+    "38913862": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=38913862&format=json",
+      "record": {
+        "title": "ADMET-AI: a machine learning ADMET platform for evaluation of large-scale chemical libraries.",
+        "pmcid": "PMC11226862",
+        "doi": "10.1093/bioinformatics/btae416",
+        "id": "38913862",
+        "pubYear": "2024"
+      }
+    },
+    "CHEMBL1615381": {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL1615381.json",
+      "record": {
+        "chembl_id": "CHEMBL1615381",
+        "accession": "O00255",
+        "taxon": 9606
+      }
+    },
+    "CHEMBL1966": {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL1966.json",
+      "record": {
+        "chembl_id": "CHEMBL1966",
+        "accession": "Q02127",
+        "taxon": 9606
+      }
+    },
+    "CHEMBL5491": {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL5491.json",
+      "record": {
+        "chembl_id": "CHEMBL5491",
+        "accession": "P30291",
+        "taxon": 9606
+      }
+    },
+    "CHEMBL5925": {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL5925.json",
+      "record": {
+        "chembl_id": "CHEMBL5925",
+        "accession": "P22413",
+        "taxon": 9606
+      }
+    },
+    "CHEMBL6136": {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL6136.json",
+      "record": {
+        "chembl_id": "CHEMBL6136",
+        "accession": "O60341",
+        "taxon": 9606
+      }
+    },
+    "10.1186/s13321-021-00522-2": {
+      "url": "https://api.crossref.org/works/10.1186/s13321-021-00522-2",
+      "record": {
+        "doi": "10.1186/s13321-021-00522-2",
+        "title": "GNINA 1.0: molecular docking with deep learning",
+        "author": "McNutt",
+        "year": 2021
+      }
+    },
+    "10.1186/s13321-024-00812-5": {
+      "url": "https://api.crossref.org/works/10.1186/s13321-024-00812-5",
+      "record": {
+        "doi": "10.1186/s13321-024-00812-5",
+        "title": "Reinvent 4: Modern AI–driven generative molecule design",
+        "author": "Loeffler",
+        "year": 2024
+      }
+    },
+    "10.1186/s13321-020-00456-1": {
+      "url": "https://api.crossref.org/works/10.1186/s13321-020-00456-1",
+      "record": {
+        "doi": "10.1186/s13321-020-00456-1",
+        "title": "An open source chemical structure curation pipeline using RDKit",
+        "author": "Bento",
+        "year": 2020
+      }
+    },
+    "10.1038/s41467-025-58606-8": {
+      "url": "https://api.crossref.org/works/10.1038/s41467-025-58606-8",
+      "record": {
+        "doi": "10.1038/s41467-025-58606-8",
+        "title": "Data splitting to avoid information leakage with DataSAIL",
+        "author": "Joeres",
+        "year": 2025
+      }
+    },
+    "10.3389/fphar.2020.565644": {
+      "url": "https://api.crossref.org/works/10.3389/fphar.2020.565644",
+      "record": {
+        "doi": "10.3389/fphar.2020.565644",
+        "title": "Molecular Sets (MOSES): A Benchmarking Platform for Molecular Generation Models",
+        "author": "Polykovskiy",
+        "year": 2020
+      }
+    },
+    "10.1021/acs.jcim.3c01250": {
+      "url": "https://api.crossref.org/works/10.1021/acs.jcim.3c01250",
+      "record": {
+        "doi": "10.1021/acs.jcim.3c01250",
+        "title": "Chemprop: A Machine Learning Package for Chemical Property Prediction",
+        "author": "Heid",
+        "year": 2023
+      }
+    },
+    "10.1186/s13321-021-00548-6": {
+      "url": "https://api.crossref.org/works/10.1186/s13321-021-00548-6",
+      "record": {
+        "doi": "10.1186/s13321-021-00548-6",
+        "title": "ProLIF: a library to encode molecular interactions as fingerprints",
+        "author": "Bouysset",
+        "year": 2021
+      }
+    },
+    "10.1039/d3sc04185a": {
+      "url": "https://api.crossref.org/works/10.1039/D3SC04185A",
+      "record": {
+        "doi": "10.1039/d3sc04185a",
+        "title": "PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences",
+        "author": "Buttenschoen",
+        "year": 2024
+      }
+    },
+    "10.1007/s10994-006-6226-1": {
+      "url": "https://api.crossref.org/works/10.1007/s10994-006-6226-1",
+      "record": {
+        "doi": "10.1007/s10994-006-6226-1",
+        "title": "Extremely randomized trees",
+        "author": "Geurts",
+        "year": 2006
+      }
+    },
+    "10.1002/2211-5463.12658": {
+      "url": "https://api.crossref.org/works/10.1002/2211-5463.12658",
+      "record": {
+        "doi": "10.1002/2211-5463.12658",
+        "title": "A novel series of human dihydroorotate dehydrogenase inhibitors discovered by <i>in vitro</i> screening: inhibition activity and crystallographic binding mode",
+        "author": "Zeng",
+        "year": 2019
+      }
+    },
+    "O00255": {
+      "url": "https://rest.uniprot.org/uniprotkb/O00255.json",
+      "record": {
+        "accession": "O00255",
+        "gene": "MEN1",
+        "taxon": 9606
+      }
+    },
+    "O60341": {
+      "url": "https://rest.uniprot.org/uniprotkb/O60341.json",
+      "record": {
+        "accession": "O60341",
+        "gene": "KDM1A",
+        "taxon": 9606
+      }
+    },
+    "P22413": {
+      "url": "https://rest.uniprot.org/uniprotkb/P22413.json",
+      "record": {
+        "accession": "P22413",
+        "gene": "ENPP1",
+        "taxon": 9606
+      }
+    },
+    "P30291": {
+      "url": "https://rest.uniprot.org/uniprotkb/P30291.json",
+      "record": {
+        "accession": "P30291",
+        "gene": "WEE1",
+        "taxon": 9606
+      }
+    },
+    "PMC12379018": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMC12379018&format=json",
+      "record": {
+        "title": "A phase 1, first-in-human, dose-escalation study of JNJ-74856665 (dihydroorotate dehydrogenase inhibitor) alone or in combination in patients with AML or MDS.",
+        "pmcid": "PMC12379018",
+        "doi": "10.1111/bjh.20224",
+        "id": "40598790",
+        "pubYear": "2025"
+      }
+    },
+    "PMC7466750": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMC7466750&format=json",
+      "record": {
+        "title": "Crystal structures of human ENPP1 in apo and bound forms.",
+        "pmcid": "PMC7466750",
+        "doi": "10.1107/s2059798320010505",
+        "id": "32876064",
+        "pubYear": "2020"
+      }
+    },
+    "Q02127": {
+      "url": "https://rest.uniprot.org/uniprotkb/Q02127.json",
+      "record": {
+        "accession": "Q02127",
+        "gene": "DHODH",
+        "taxon": 9606
+      }
+    },
+    "27641501": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27641501/",
+      "record": {
+        "id": "27641501",
+        "doi": "10.1016/j.cell.2016.08.057",
+        "pubYear": "2016",
+        "title": "Inhibition of Dihydroorotate Dehydrogenase Overcomes Differentiation Blockade in Acute Myeloid Leukemia"
+      }
+    },
+    "NCI": {
+      "url": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/dhodh-inhibitor-jnj-74856665",
+      "record": {
+        "agent": "JNJ-74856665",
+        "target": "DHODH",
+        "scope": "mechanism of the named agent only"
+      }
+    }
+  }
+}

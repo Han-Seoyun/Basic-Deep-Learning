@@ -1,0 +1,441 @@
+{
+  "claim_scopes": {
+    "AML": "Sykes 2016 preclinical differentiation. JNJ-74856665 phase 1 only for that agent.",
+    "structure": "RCSB and Zeng for structure and ligand. UniProt for identity. PDB alone cannot establish clinical effects.",
+    "local": "ChEMBL 37 API snapshot for distinct_compounds. Local input rows and five-target curated counts are project calculations.",
+    "threshold": "Tanimoto 0.40 exploratory local rule. DataSAIL only for similarity checks."
+  },
+  "targets": [
+    {
+      "gene": "DHODH",
+      "chembl": "CHEMBL1966",
+      "uniprot": "Q02127",
+      "pdb": "6J3B",
+      "resolution_A": 1.6,
+      "structure_doi": "10.1002/2211-5463.12658",
+      "structures": 1649,
+      "scaffolds": 462
+    },
+    {
+      "gene": "MEN1",
+      "chembl": "CHEMBL1615381",
+      "uniprot": "O00255",
+      "pdb": "8E90",
+      "resolution_A": 1.85,
+      "structure_doi": "10.1038/s41586-023-05755-9",
+      "structures": 193,
+      "scaffolds": 88
+    },
+    {
+      "gene": "KDM1A",
+      "chembl": "CHEMBL6136",
+      "uniprot": "O60341",
+      "pdb": "6TUY",
+      "resolution_A": 2.6,
+      "structure_doi": "10.1016/j.ejmech.2022.114410",
+      "structures": 3267,
+      "scaffolds": 1436
+    },
+    {
+      "gene": "ENPP1",
+      "chembl": "CHEMBL5925",
+      "uniprot": "P22413",
+      "pdb": "6WEW",
+      "resolution_A": 2.73,
+      "structure_doi": "10.1107/S2059798320010505",
+      "structures": 325,
+      "scaffolds": 134
+    },
+    {
+      "gene": "WEE1",
+      "chembl": "CHEMBL5491",
+      "uniprot": "P30291",
+      "pdb": "5V5Y",
+      "resolution_A": 1.9,
+      "structure_doi": "10.1021/acs.jmedchem.7b00996",
+      "structures": 936,
+      "scaffolds": 344
+    }
+  ],
+  "CNNscore": {
+    "reference": "CHEMBL4931814",
+    "all_valid": 2507,
+    "higher_all": 58,
+    "front": 433,
+    "higher_front": 8
+  },
+  "ChEMBL37_snapshot": 2921148,
+  "candidate_trace": {
+    "id": "CHEMBL4931814",
+    "source": "ChEMBL",
+    "row_id": 1027637,
+    "canonical_isomeric_smiles": "C[C@H](Oc1ccccc1F)c1nnc2n1CCCC2",
+    "PDB": "6J3B",
+    "state_id": "CHEMBL4931814_s1",
+    "state_charge": 0,
+    "poses": 9,
+    "AttentiveFP_pIC50": 6.541109085083008,
+    "ExtraTrees_pIC50": 6.494665405161445,
+    "model_gap": 0.04644367992156262,
+    "nearest_train_Tanimoto": 0.4054054054054054,
+    "CNNscore": 0.9209828377,
+    "CNNaffinity": 5.7471642494,
+    "logS": -1.453304886817932,
+    "AMES": 0.2163609564304351,
+    "hERG": 0.279531717300415,
+    "DILI": 0.5112841725349426,
+    "final_priority": true
+  },
+  "flow_columns": [
+    "stage",
+    "unit",
+    "input",
+    "retained",
+    "failed",
+    "excluded"
+  ],
+  "flow": [
+    [
+      "target_comparison",
+      "target",
+      5,
+      1,
+      0,
+      4
+    ],
+    [
+      "ChEMBL_ADMET_inference",
+      "input row",
+      2897819,
+      2897804,
+      15,
+      0
+    ],
+    [
+      "initial_REINVENT_validity",
+      "generated row",
+      2000,
+      1947,
+      53,
+      0
+    ],
+    [
+      "property_ADMET_filter",
+      "ChEMBL or valid REINVENT row",
+      2899766,
+      168825,
+      15,
+      2730926
+    ],
+    [
+      "structure_standardization_and_deduplication",
+      "filter-pass structure",
+      168825,
+      158621,
+      0,
+      10204
+    ],
+    [
+      "two_model_activity_gate",
+      "scored structure",
+      158621,
+      2596,
+      0,
+      156025
+    ],
+    [
+      "3D_structure_preparation",
+      "parent molecule",
+      2596,
+      2509,
+      0,
+      87
+    ],
+    [
+      "GNINA_state_validation",
+      "prepared molecular state",
+      3879,
+      3873,
+      6,
+      0
+    ],
+    [
+      "GNINA_parent_aggregation",
+      "prepared parent",
+      2509,
+      2507,
+      0,
+      2
+    ],
+    [
+      "six_objective_Pareto",
+      "GNINA-retained parent",
+      2507,
+      433,
+      0,
+      2074
+    ],
+    [
+      "exploratory_domain_and_agreement",
+      "six-objective Pareto parent",
+      433,
+      1,
+      0,
+      432
+    ],
+    [
+      "candidate_conditioned_Mol2Mol",
+      "requested generated row",
+      512,
+      262,
+      15,
+      235
+    ],
+    [
+      "analogue_activity_ADMET_joint_gate",
+      "unique generated analogue",
+      262,
+      81,
+      0,
+      181
+    ],
+    [
+      "analogue_six_objective_Pareto",
+      "joint-pass analogue",
+      81,
+      65,
+      0,
+      16
+    ],
+    [
+      "analogue_similarity_filter",
+      "six-objective Pareto analogue",
+      65,
+      7,
+      0,
+      58
+    ]
+  ],
+  "exclusions": {
+    "structure_standardization": {
+      "duplicate": 18,
+      "known_DHODH": 14,
+      "multiple_fragments_keep_original": 9874,
+      "unsupported_element": 298
+    },
+    "3D_preparation": {
+      "excluded_parent_count": 87,
+      "reason_field_complete": true
+    },
+    "activity_gate": {
+      "ChEMBL:either_model_below_6": 155671,
+      "ChEMBL:eligible": 2592,
+      "ChEMBL:model_gap_above_1.5": 36,
+      "REINVENT:either_model_below_6": 318,
+      "REINVENT:eligible": 4
+    }
+  },
+  "model_registry": [
+    [
+      "AttentiveFP ensemble",
+      "curated human DHODH exact biochemical IC50 transformed to pIC50",
+      "canonical isomeric SMILES converted to molecular graphs",
+      "mean pIC50 prediction from seeds 17, 29, and 43",
+      "primary activity gate and final-candidate activity estimate",
+      "included"
+    ],
+    [
+      "ECFP ExtraTrees",
+      "same curated human DHODH pIC50 split as AttentiveFP",
+      "Morgan ECFP fingerprint",
+      "predicted pIC50",
+      "independent representation gate and disagreement check",
+      "included"
+    ],
+    [
+      "Frozen ChemBERTa + Ridge",
+      "frozen pretrained encoder; Ridge head fitted to project DHODH pIC50 training split",
+      "tokenized SMILES",
+      "Ridge pIC50 prediction from attention-masked mean-pooled embeddings",
+      "held-out model comparison and candidate sensitivity analysis; not a screening gate",
+      "included"
+    ],
+    [
+      "Chemprop D-MPNN",
+      "project DHODH pIC50 training split; validation-only early stopping",
+      "canonical SMILES converted to directed molecular graphs",
+      "predicted pIC50",
+      "held-out model comparison; not a screening gate",
+      "included"
+    ],
+    [
+      "ADMET-AI",
+      "official ADMET-AI endpoint models; no project retraining",
+      "RDKit canonical isomeric SMILES",
+      "endpoint-specific regression values or class probabilities",
+      "full-library solubility, physicochemical, and ADMET filtering",
+      "recorded_external_not_submitted"
+    ],
+    [
+      "GNINA",
+      "pretrained GNINA container models; no project retraining",
+      "prepared receptor, docking box, and protonated 3D ligand states",
+      "pose, CNNscore, CNNaffinity, and minimizedAffinity",
+      "structure-based score and pose evaluation",
+      "container_digest_recorded"
+    ],
+    [
+      "REINVENT4",
+      "pretrained PubChem prior for initial sampling and pretrained Mol2Mol prior for candidate-conditioned sampling; no project fine-tuning",
+      "initial prior sampling or CHEMBL4931814-conditioned Mol2Mol input",
+      "generated SMILES subsequently validated and rescored by separate tools",
+      "chemical-space expansion",
+      "initial_included_mol2mol_recorded_external"
+    ]
+  ],
+  "holdout_enrichment": {
+    "test_n": 253,
+    "active_n": 194,
+    "activity_definition": "observed pIC50 >= 6",
+    "top_k_rule": "ceil(test_n * fraction)",
+    "tie_rule": "predicted pIC50 descending, then chembl_id ascending; boundary ties are reported",
+    "bootstrap": {
+      "method": "ordinary compound bootstrap percentile interval",
+      "replicates": 2000,
+      "seed": 20261217,
+      "interpretation": "sampling uncertainty conditional on this fixed holdout"
+    },
+    "columns": [
+      "top_percent",
+      "k",
+      "hits",
+      "EF",
+      "bootstrap_lo",
+      "bootstrap_hi",
+      "boundary_tie_crosses_cutoff"
+    ],
+    "models": {
+      "AttentiveFP": [
+        [
+          1,
+          3,
+          3,
+          1.304,
+          1.222,
+          1.406,
+          false
+        ],
+        [
+          5,
+          13,
+          13,
+          1.304,
+          1.174,
+          1.398,
+          false
+        ],
+        [
+          10,
+          26,
+          24,
+          1.204,
+          0.983,
+          1.329,
+          false
+        ]
+      ],
+      "ExtraTrees": [
+        [
+          1,
+          3,
+          3,
+          1.304,
+          1.222,
+          1.398,
+          false
+        ],
+        [
+          5,
+          13,
+          12,
+          1.204,
+          0.978,
+          1.368,
+          false
+        ],
+        [
+          10,
+          26,
+          23,
+          1.154,
+          0.998,
+          1.311,
+          true
+        ]
+      ],
+      "ChemBERTa": [
+        [
+          1,
+          3,
+          3,
+          1.304,
+          0.446,
+          1.398,
+          false
+        ],
+        [
+          5,
+          13,
+          11,
+          1.103,
+          0.794,
+          1.332,
+          false
+        ],
+        [
+          10,
+          26,
+          24,
+          1.204,
+          1.037,
+          1.344,
+          false
+        ]
+      ],
+      "Chemprop": [
+        [
+          1,
+          3,
+          3,
+          1.304,
+          1.222,
+          1.398,
+          false
+        ],
+        [
+          5,
+          13,
+          13,
+          1.304,
+          0.998,
+          1.39,
+          false
+        ],
+        [
+          10,
+          26,
+          24,
+          1.204,
+          1.037,
+          1.332,
+          false
+        ]
+      ]
+    },
+    "AttentiveFP_top5_mean_seed_Jaccard": 0.544,
+    "shared_by_three_seeds": 7,
+    "baseline": 1,
+    "ceiling_fixed_sample": 1.304,
+    "scope": "Post-hoc holdout analysis. Bootstrap prevalence varies. No model selection, superiority or prospective efficacy inference."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "rdkit_version": "2026.09.2",
+  "seed": 42,
+  "fingerprint": "Morgan radius 2, 2048 bits",
+  "novelty_reference": "exact canonical isomeric SMILES in DHODH training split, not all ChEMBL or patents",
+  "groups": {
+    "ChEMBL_docked": {
+      "input_count": 2503,
+      "valid_count": 2503,
+      "validity": 1.0,
+      "unique_count": 2503,
+      "uniqueness_of_valid": 1.0,
+      "unique_scaffolds_including_acyclic": 1370,
+      "internal_diversity_500_sample": 0.8690783050119613,
+      "sample_size": 500,
+      "not_exact_train_fraction": 1.0
+    },
+    "REINVENT_prior": {
+      "input_count": 2000,
+      "valid_count": 1947,
+      "validity": 0.9735,
+      "unique_count": 1947,
+      "uniqueness_of_valid": 1.0,
+      "unique_scaffolds_including_acyclic": 1576,
+      "internal_diversity_500_sample": 0.894375755169242,
+      "sample_size": 500,
+      "not_exact_train_fraction": 1.0
+    },
+    "DHODH_train": {
+      "input_count": 1179,
+      "valid_count": 1179,
+      "validity": 1.0,
+      "unique_count": 1179,
+      "uniqueness_of_valid": 1.0,
+      "unique_scaffolds_including_acyclic": 323,
+      "internal_diversity_500_sample": 0.7985767033496126,
+      "sample_size": 500,
+      "not_exact_train_fraction": 0.0
+    }
+  }
+}

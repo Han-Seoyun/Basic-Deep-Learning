@@ -1,0 +1,12 @@
+{
+  "reinvent": "4.8.24",
+  "scipy": "1.18.1",
+  "python": "3.12.16",
+  "torch": "2.12.0+cu126",
+  "rdkit": "2026.09.3",
+  "device": "cpu",
+  "threads": 2,
+  "seed": 20261215,
+  "url": "https://zenodo.org/records/20701824/files/pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior",
+  "sha256": "3bdf03adb4e77f21a1d344adcb8b2e18f06004cf9b9f276e412c5a7c4468ea31"
+}

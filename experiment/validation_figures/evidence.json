@@ -1,0 +1,1003 @@
+{
+  "diagnostics": {
+    "control_pose_pass": 35,
+    "candidate_pose_pass": 2,
+    "unique_residues": {
+      "B5O_crystal": 13,
+      "CHEMBL4931814_s1": 2,
+      "CHEMBL5952135_s1": 10
+    },
+    "unique_contact_types_by_residue": {
+      "B5O_crystal": {
+        "Anionic": 0,
+        "HBAcceptor": 2,
+        "Hydrophobic": 5,
+        "VdWContact": 11
+      },
+      "CHEMBL4931814_s1": {
+        "Anionic": 0,
+        "HBAcceptor": 0,
+        "Hydrophobic": 1,
+        "VdWContact": 1
+      },
+      "CHEMBL5952135_s1": {
+        "Anionic": 1,
+        "HBAcceptor": 0,
+        "Hydrophobic": 3,
+        "VdWContact": 8
+      }
+    },
+    "docking_scores": {
+      "CNNscore": {
+        "AUROC": 0.5925,
+        "bootstrap95": [
+          0.4,
+          0.77
+        ],
+        "high_in_top10": 7
+      },
+      "CNNaffinity": {
+        "AUROC": 0.8175,
+        "bootstrap95": [
+          0.67,
+          0.935
+        ],
+        "high_in_top10": 9
+      },
+      "gnn_mean": {
+        "AUROC": 0.92,
+        "bootstrap95": [
+          0.8125,
+          0.9975
+        ],
+        "high_in_top10": 10
+      },
+      "ecfp_extratrees": {
+        "AUROC": 0.9525,
+        "bootstrap95": [
+          0.8675,
+          1.0
+        ],
+        "high_in_top10": 10
+      },
+      "rank_mean_activity": {
+        "AUROC": 0.955,
+        "bootstrap95": [
+          0.8625,
+          1.0
+        ],
+        "high_in_top10": 10
+      },
+      "rank_plus_docking": {
+        "AUROC": 0.9275,
+        "bootstrap95": [
+          0.8225,
+          1.0
+        ],
+        "high_in_top10": 9
+      }
+    },
+    "benchmark_replay": [
+      {
+        "model": "ECFP ExtraTrees",
+        "device": "cpu",
+        "cpu_seconds_median": 0.109375,
+        "ms_median": 89.576,
+        "ms_min": 80.397,
+        "ms_max": 103.052
+      },
+      {
+        "model": "AttentiveFP ensemble (3 seeds)",
+        "device": "cpu",
+        "cpu_seconds_median": 1.78125,
+        "ms_median": 322.248,
+        "ms_min": 314.958,
+        "ms_max": 353.927
+      },
+      {
+        "model": "Frozen ChemBERTa + Ridge",
+        "device": "cpu",
+        "cpu_seconds_median": 1.453125,
+        "ms_median": 734.906,
+        "ms_min": 725.217,
+        "ms_max": 837.413
+      },
+      {
+        "model": "Frozen ChemBERTa + Ridge",
+        "device": "cuda",
+        "cpu_seconds_median": 0.03125,
+        "ms_median": 37.33,
+        "ms_min": 35.247,
+        "ms_max": 37.923
+      },
+      {
+        "model": "Chemprop D-MPNN",
+        "device": "cpu",
+        "cpu_seconds_median": 0.34375,
+        "ms_median": 161.427,
+        "ms_min": 161.324,
+        "ms_max": 163.627
+      },
+      {
+        "model": "Chemprop D-MPNN",
+        "device": "cuda",
+        "cpu_seconds_median": 0.046875,
+        "ms_median": 24.485,
+        "ms_min": 20.978,
+        "ms_max": 34.863
+      }
+    ],
+    "calibration": [
+      {
+        "model": "attentivefp_mean",
+        "stratum": "all",
+        "n": 253,
+        "q90": 1.6095054799942776,
+        "observed_coverage": 0.8853754940711462,
+        "Wilson95_descriptive": [
+          0.8402276370806266,
+          0.9189955852735702
+        ]
+      },
+      {
+        "model": "attentivefp_mean",
+        "stratum": "below_0.5",
+        "n": 17,
+        "q90": 1.6095054799942776,
+        "observed_coverage": 0.8823529411764706,
+        "Wilson95_descriptive": [
+          0.6566364940511487,
+          0.9671202262362062
+        ]
+      },
+      {
+        "model": "attentivefp_mean",
+        "stratum": "0.5_to_below_0.7",
+        "n": 58,
+        "q90": 1.6095054799942776,
+        "observed_coverage": 0.8793103448275862,
+        "Wilson95_descriptive": [
+          0.7712064595403947,
+          0.9402903395175917
+        ]
+      },
+      {
+        "model": "attentivefp_mean",
+        "stratum": "0.7_plus",
+        "n": 178,
+        "q90": 1.6095054799942776,
+        "observed_coverage": 0.8876404494382022,
+        "Wilson95_descriptive": [
+          0.8328253408646138,
+          0.9260775017268321
+        ]
+      },
+      {
+        "model": "extratrees",
+        "stratum": "all",
+        "n": 253,
+        "q90": 1.5739583530216263,
+        "observed_coverage": 0.9169960474308301,
+        "Wilson95_descriptive": [
+          0.8764473639940752,
+          0.9450710971173891
+        ]
+      },
+      {
+        "model": "extratrees",
+        "stratum": "below_0.5",
+        "n": 17,
+        "q90": 1.5739583530216263,
+        "observed_coverage": 0.8235294117647058,
+        "Wilson95_descriptive": [
+          0.5897054143116658,
+          0.9380887336237884
+        ]
+      },
+      {
+        "model": "extratrees",
+        "stratum": "0.5_to_below_0.7",
+        "n": 58,
+        "q90": 1.5739583530216263,
+        "observed_coverage": 0.9137931034482759,
+        "Wilson95_descriptive": [
+          0.8135637093712681,
+          0.962614616873808
+        ]
+      },
+      {
+        "model": "extratrees",
+        "stratum": "0.7_plus",
+        "n": 178,
+        "q90": 1.5739583530216263,
+        "observed_coverage": 0.9269662921348315,
+        "Wilson95_descriptive": [
+          0.8790680113530203,
+          0.9568249746897322
+        ]
+      }
+    ],
+    "note": "Control ranking is post hoc on the same fixed 40 structures. rank_mean_activity averages two percentile ranks. rank_plus_docking averages that score and CNNaffinity rank. 5000 stratified bootstrap samples, seed 52. Wilson intervals are descriptive; dependence within scaffold possible."
+  },
+  "research": {
+    "scenarios": [
+      {
+        "scope": "initial",
+        "activity": "AttentiveFP",
+        "population": 2507,
+        "pareto": 433,
+        "overlap": 433,
+        "after": 1,
+        "after_ids": "CHEMBL4931814",
+        "domain_first": 20,
+        "reverse": 15
+      },
+      {
+        "scope": "initial",
+        "activity": "ExtraTrees",
+        "population": 2507,
+        "pareto": 480,
+        "overlap": 334,
+        "after": 1,
+        "after_ids": "CHEMBL5952135",
+        "domain_first": 20,
+        "reverse": 16
+      },
+      {
+        "scope": "initial",
+        "activity": "mean",
+        "population": 2507,
+        "pareto": 443,
+        "overlap": 370,
+        "after": 1,
+        "after_ids": "CHEMBL5952135",
+        "domain_first": 20,
+        "reverse": 16
+      },
+      {
+        "scope": "initial",
+        "activity": "minimum",
+        "population": 2507,
+        "pareto": 454,
+        "overlap": 377,
+        "after": 1,
+        "after_ids": "CHEMBL4931814",
+        "domain_first": 20,
+        "reverse": 15
+      },
+      {
+        "scope": "followup",
+        "activity": "AttentiveFP",
+        "population": 81,
+        "pareto": 65,
+        "overlap": 65,
+        "after": 7,
+        "after_ids": "M2M_0001|M2M_0009|M2M_0023|M2M_0026|M2M_0030|M2M_0155|M2M_0233",
+        "domain_first": 8,
+        "reverse": 8
+      },
+      {
+        "scope": "followup",
+        "activity": "ExtraTrees",
+        "population": 81,
+        "pareto": 63,
+        "overlap": 56,
+        "after": 6,
+        "after_ids": "M2M_0001|M2M_0009|M2M_0026|M2M_0030|M2M_0155|M2M_0233",
+        "domain_first": 8,
+        "reverse": 7
+      },
+      {
+        "scope": "followup",
+        "activity": "mean",
+        "population": 81,
+        "pareto": 63,
+        "overlap": 61,
+        "after": 7,
+        "after_ids": "M2M_0001|M2M_0009|M2M_0023|M2M_0026|M2M_0030|M2M_0155|M2M_0233",
+        "domain_first": 8,
+        "reverse": 8
+      },
+      {
+        "scope": "followup",
+        "activity": "minimum",
+        "population": 81,
+        "pareto": 67,
+        "overlap": 64,
+        "after": 8,
+        "after_ids": "M2M_0001|M2M_0003|M2M_0009|M2M_0023|M2M_0026|M2M_0030|M2M_0155|M2M_0233",
+        "domain_first": 8,
+        "reverse": 8
+      }
+    ],
+    "candidates": [
+      {
+        "id": "CHEMBL4931814",
+        "canonical_smiles": "C[C@H](Oc1ccccc1F)c1nnc2n1CCCC2",
+        "gnn_pIC50_mean": 6.541109085083008,
+        "ecfp_extratrees_pIC50": 6.494665405161445,
+        "model_gap": 0.0464436799215626,
+        "nearest_train_tanimoto": 0.4054054054054054,
+        "best_CNNscore": 0.9209828377,
+        "best_CNNaffinity": 5.7471642494,
+        "Solubility_AqSolDB": -1.453304886817932,
+        "AMES": 0.2163609564304351,
+        "hERG": 0.279531717300415,
+        "DILI": 0.5112841725349426
+      },
+      {
+        "id": "CHEMBL5952135",
+        "canonical_smiles": "COc1ncccc1-c1cc(F)c(N(C)CCCC(=O)O)c(F)c1",
+        "gnn_pIC50_mean": 6.491884708404541,
+        "ecfp_extratrees_pIC50": 7.404457221937179,
+        "model_gap": 0.9125725135326376,
+        "nearest_train_tanimoto": 0.40625,
+        "best_CNNscore": 0.8836240768,
+        "best_CNNaffinity": 6.4880795479,
+        "Solubility_AqSolDB": -3.800624132156372,
+        "AMES": 0.1203096881508827,
+        "hERG": 0.2475213557481765,
+        "DILI": 0.6669248938560486
+      }
+    ],
+    "ablation": {
+      "gates": [
+        {
+          "gate": "AttentiveFP",
+          "selected": 244,
+          "TP": 193,
+          "precision": 0.7909836065573771,
+          "recall": 0.9948453608247423,
+          "screen": 9693
+        },
+        {
+          "gate": "ExtraTrees",
+          "selected": 210,
+          "TP": 180,
+          "precision": 0.8571428571428571,
+          "recall": 0.9278350515463918,
+          "screen": 15901
+        },
+        {
+          "gate": "both",
+          "selected": 208,
+          "TP": 179,
+          "precision": 0.8605769230769231,
+          "recall": 0.9226804123711341,
+          "screen": 2632
+        },
+        {
+          "gate": "both_gap",
+          "selected": 208,
+          "TP": 179,
+          "precision": 0.8605769230769231,
+          "recall": 0.9226804123711341,
+          "screen": 2596
+        }
+      ],
+      "positive": 194,
+      "test_n": 253,
+      "groups": 70,
+      "largest": 76,
+      "extra_minus_gnn": -0.07616250954296988,
+      "paired_scaffold_bootstrap_95": [
+        -0.21587751421924722,
+        0.0031625711871803943
+      ],
+      "test_below_or_equal_candidate": {
+        "CHEMBL4931814": 5,
+        "CHEMBL5952135": 5
+      }
+    },
+    "samplings_mean_3_seeds": {
+      "mol2mol": {
+        "requested": 512.0,
+        "valid": 494.333333,
+        "valid_rate": 0.965495,
+        "unique": 263.333333,
+        "unique_rate": 0.532635,
+        "parent_copies": 15.0,
+        "unique_nonparent": 262.333333,
+        "connectivity": 237.666667,
+        "ring_scaffolds": 102.333333,
+        "acyclic": 0.0,
+        "IntDiv": 0.326868,
+        "parent_similarity": 0.805423
+      },
+      "prior": {
+        "requested": 512.0,
+        "valid": 496.333333,
+        "valid_rate": 0.969401,
+        "unique": 496.333333,
+        "unique_rate": 1.0,
+        "parent_copies": 0.0,
+        "unique_nonparent": 496.333333,
+        "connectivity": 496.333333,
+        "ring_scaffolds": 429.333333,
+        "acyclic": 19.0,
+        "IntDiv": 0.885421,
+        "parent_similarity": 0.126845
+      }
+    },
+    "standardization": {
+      "versions": {
+        "chembl_structure_pipeline": "1.2.4",
+        "datasail": "1.4.0",
+        "rdkit": "2026.3.6",
+        "cvxpy": "1.6.5",
+        "numpy": "2.4.1",
+        "pandas": "3.0.5"
+      },
+      "records": 1649,
+      "standardized_changed": 0,
+      "parent_changed": 18,
+      "parent_overlap": 0,
+      "exclusion_flags": 0,
+      "method": "DataSAIL run_ecfp, 1024-bit radius 2 Tanimoto, standardized parent. Different from original 2048-bit domain check. No resplitting of models.",
+      "test_mean_max": 0.7231611126359528,
+      "test_count_ge_080": 70,
+      "mean_random_100": 0.7902021652422749,
+      "random_p025_p975": [
+        0.7771001880341593,
+        0.8029771144456163
+      ]
+    },
+    "analogue": {
+      "singleton_scaffolds": 90,
+      "largest": 104,
+      "unspecified": 129,
+      "hits_distinct_connectivities": 5,
+      "hits_other_connectivities": 4,
+      "hits_missing_stereo": [
+        "M2M_0001",
+        "M2M_0009"
+      ],
+      "hits_parent_connectivity": [
+        "M2M_0009"
+      ],
+      "failure_counts_nonexclusive": {
+        "hERG": 72,
+        "DILI": 52,
+        "AMES": 17,
+        "logP": 3,
+        "logS": 2
+      }
+    }
+  },
+  "validation": {
+    "development_n": 1396,
+    "official_test_n": 253,
+    "development_scaffolds": 392,
+    "development_assay_components": 67,
+    "aggregate_metrics": [
+      {
+        "validation_mode": "scaffold_5fold",
+        "model": "AttentiveFP ensemble",
+        "n": 1396,
+        "MAE": 0.75647804878269,
+        "RMSE": 0.9730597056404285,
+        "R2": 0.44121742789953233,
+        "Spearman": 0.6589746505910922,
+        "AUROC_pIC50_ge_6": 0.8224967264833498,
+        "precision_pIC50_ge_6": 0.8224699828473413,
+        "recall_pIC50_ge_6": 0.9283639883833494
+      },
+      {
+        "validation_mode": "scaffold_5fold",
+        "model": "ECFP ExtraTrees",
+        "n": 1396,
+        "MAE": 0.7298368868590012,
+        "RMSE": 0.9401280325914221,
+        "R2": 0.47839964296907966,
+        "Spearman": 0.6964044826159612,
+        "AUROC_pIC50_ge_6": 0.8424471770419144,
+        "precision_pIC50_ge_6": 0.852504638218924,
+        "recall_pIC50_ge_6": 0.8896418199419167
+      },
+      {
+        "validation_mode": "assay_component_5fold",
+        "model": "AttentiveFP ensemble",
+        "n": 1396,
+        "MAE": 1.0158006596417595,
+        "RMSE": 1.2366071850951201,
+        "R2": 0.09754115478402092,
+        "Spearman": 0.38364206091988806,
+        "AUROC_pIC50_ge_6": 0.6387424362430962,
+        "precision_pIC50_ge_6": 0.7482014388489209,
+        "recall_pIC50_ge_6": 0.9060987415295256
+      },
+      {
+        "validation_mode": "assay_component_5fold",
+        "model": "ECFP ExtraTrees",
+        "n": 1396,
+        "MAE": 0.8469345644107095,
+        "RMSE": 1.082764858387365,
+        "R2": 0.30811776603359675,
+        "Spearman": 0.6144373627003381,
+        "AUROC_pIC50_ge_6": 0.8028209579736465,
+        "precision_pIC50_ge_6": 0.8217194570135746,
+        "recall_pIC50_ge_6": 0.8789932236205228
+      }
+    ],
+    "conformal_90": {
+      "AttentiveFP ensemble": {
+        "global_q90": 1.6095054799942776,
+        "bins": {
+          "<0.30": {
+            "n": 42,
+            "q90": 1.6103298788141416
+          },
+          "0.30–<0.40": {
+            "n": 93,
+            "q90": 2.003777456649872
+          },
+          "0.40–<0.50": {
+            "n": 81,
+            "q90": 1.833482390002316
+          },
+          "0.50–<0.60": {
+            "n": 152,
+            "q90": 1.9343504314791249
+          },
+          "0.60–<0.70": {
+            "n": 328,
+            "q90": 1.6095054799942776
+          },
+          "0.70–<0.80": {
+            "n": 538,
+            "q90": 1.3988336617032795
+          },
+          "≥0.80": {
+            "n": 162,
+            "q90": 1.4683015937127983
+          }
+        },
+        "official_test_global_q90_coverage": 0.8853754940711462
+      },
+      "ECFP ExtraTrees": {
+        "global_q90": 1.5739583530216263,
+        "bins": {
+          "<0.30": {
+            "n": 42,
+            "q90": 2.0901725162955724
+          },
+          "0.30–<0.40": {
+            "n": 93,
+            "q90": 2.1330810432935694
+          },
+          "0.40–<0.50": {
+            "n": 81,
+            "q90": 2.004745430368592
+          },
+          "0.50–<0.60": {
+            "n": 152,
+            "q90": 1.8410785874975968
+          },
+          "0.60–<0.70": {
+            "n": 328,
+            "q90": 1.460479434599936
+          },
+          "0.70–<0.80": {
+            "n": 538,
+            "q90": 1.3710881014526048
+          },
+          "≥0.80": {
+            "n": 162,
+            "q90": 1.343972114374406
+          }
+        },
+        "official_test_global_q90_coverage": 0.9169960474308301
+      }
+    },
+    "support_thresholds_from_scaffold_oof": {
+      "similarity_p05": 0.3219354838709677,
+      "similarity_p25": 0.5887254901960784
+    },
+    "interpretation": [
+      "Outer-fold predictions are untouched by fitting and checkpoint selection.",
+      "Inner validation is group-disjoint and selects AttentiveFP checkpoints; both models fit the same inner-training rows.",
+      "Assay components join assays connected through multi-assay molecules, preventing an assay bridge across folds.",
+      "The 90% intervals are finite-sample absolute-residual intervals calibrated on scaffold OOF predictions; they quantify empirical model error, not experimental or clinical uncertainty.",
+      "Similarity categories are empirical support strata based on OOF quantiles, not validated applicability-domain boundaries."
+    ]
+  },
+  "independent_recalculation": [
+    {
+      "protocol": "assay_component_5fold",
+      "model": "attentivefp_mean",
+      "pooled_RMSE": 1.2366071850951201,
+      "n": 1396
+    },
+    {
+      "protocol": "assay_component_5fold",
+      "model": "extratrees",
+      "pooled_RMSE": 1.082764858387365,
+      "n": 1396
+    },
+    {
+      "protocol": "scaffold_5fold",
+      "model": "attentivefp_mean",
+      "pooled_RMSE": 0.9730597056404285,
+      "n": 1396
+    },
+    {
+      "protocol": "scaffold_5fold",
+      "model": "extratrees",
+      "pooled_RMSE": 0.9401280325914221,
+      "n": 1396
+    }
+  ],
+  "candidate_intervals": [
+    {
+      "id": "CHEMBL4931814",
+      "gnn_pIC50_mean": 6.541109,
+      "ecfp_extratrees_pIC50": 6.494665,
+      "nearest_train_tanimoto": 0.405405,
+      "candidate_set": "parent_comparison",
+      "support_category": "limited_support",
+      "similarity_bin": "0.40–<0.50",
+      "attentivefp_global_q90": 1.609505,
+      "attentivefp_lower90": 4.931604,
+      "attentivefp_upper90": 8.150615,
+      "attentivefp_local_or_global_q90": 1.833482,
+      "extratrees_global_q90": 1.573958,
+      "extratrees_lower90": 4.920707,
+      "extratrees_upper90": 8.068624,
+      "extratrees_local_or_global_q90": 2.004745
+    },
+    {
+      "id": "CHEMBL5952135",
+      "gnn_pIC50_mean": 6.491885,
+      "ecfp_extratrees_pIC50": 7.404457,
+      "nearest_train_tanimoto": 0.40625,
+      "candidate_set": "parent_comparison",
+      "support_category": "limited_support",
+      "similarity_bin": "0.40–<0.50",
+      "attentivefp_global_q90": 1.609505,
+      "attentivefp_lower90": 4.882379,
+      "attentivefp_upper90": 8.10139,
+      "attentivefp_local_or_global_q90": 1.833482,
+      "extratrees_global_q90": 1.573958,
+      "extratrees_lower90": 5.830499,
+      "extratrees_upper90": 8.978416,
+      "extratrees_local_or_global_q90": 2.004745
+    },
+    {
+      "id": "M2M_0001",
+      "gnn_pIC50_mean": 6.562346,
+      "ecfp_extratrees_pIC50": 6.594988,
+      "nearest_train_tanimoto": 0.4,
+      "candidate_set": "mol2mol_exploratory",
+      "support_category": "limited_support",
+      "similarity_bin": "0.40–<0.50",
+      "attentivefp_global_q90": 1.609505,
+      "attentivefp_lower90": 4.95284,
+      "attentivefp_upper90": 8.171851,
+      "attentivefp_local_or_global_q90": 1.833482,
+      "extratrees_global_q90": 1.573958,
+      "extratrees_lower90": 5.02103,
+      "extratrees_upper90": 8.168946,
+      "extratrees_local_or_global_q90": 2.004745
+    },
+    {
+      "id": "M2M_0009",
+      "gnn_pIC50_mean": 6.45005,
+      "ecfp_extratrees_pIC50": 6.494665,
+      "nearest_train_tanimoto": 0.405405,
+      "candidate_set": "mol2mol_exploratory",
+      "support_category": "limited_support",
+      "similarity_bin": "0.40–<0.50",
+      "attentivefp_global_q90": 1.609505,
+      "attentivefp_lower90": 4.840545,
+      "attentivefp_upper90": 8.059556,
+      "attentivefp_local_or_global_q90": 1.833482,
+      "extratrees_global_q90": 1.573958,
+      "extratrees_lower90": 4.920707,
+      "extratrees_upper90": 8.068624,
+      "extratrees_local_or_global_q90": 2.004745
+    },
+    {
+      "id": "M2M_0023",
+      "gnn_pIC50_mean": 7.320017,
+      "ecfp_extratrees_pIC50": 6.63625,
+      "nearest_train_tanimoto": 0.414634,
+      "candidate_set": "mol2mol_exploratory",
+      "support_category": "limited_support",
+      "similarity_bin": "0.40–<0.50",
+      "attentivefp_global_q90": 1.609505,
+      "attentivefp_lower90": 5.710512,
+      "attentivefp_upper90": 8.929523,
+      "attentivefp_local_or_global_q90": 1.833482,
+      "extratrees_global_q90": 1.573958,
+      "extratrees_lower90": 5.062291,
+      "extratrees_upper90": 8.210208,
+      "extratrees_local_or_global_q90": 2.004745
+    },
+    {
+      "id": "M2M_0026",
+      "gnn_pIC50_mean": 6.65088,
+      "ecfp_extratrees_pIC50": 6.594988,
+      "nearest_train_tanimoto": 0.4,
+      "candidate_set": "mol2mol_exploratory",
+      "support_category": "limited_support",
+      "similarity_bin": "0.40–<0.50",
+      "attentivefp_global_q90": 1.609505,
+      "attentivefp_lower90": 5.041375,
+      "attentivefp_upper90": 8.260386,
+      "attentivefp_local_or_global_q90": 1.833482,
+      "extratrees_global_q90": 1.573958,
+      "extratrees_lower90": 5.02103,
+      "extratrees_upper90": 8.168946,
+      "extratrees_local_or_global_q90": 2.004745
+    },
+    {
+      "id": "M2M_0030",
+      "gnn_pIC50_mean": 6.809316,
+      "ecfp_extratrees_pIC50": 6.594988,
+      "nearest_train_tanimoto": 0.4,
+      "candidate_set": "mol2mol_exploratory",
+      "support_category": "limited_support",
+      "similarity_bin": "0.40–<0.50",
+      "attentivefp_global_q90": 1.609505,
+      "attentivefp_lower90": 5.199811,
+      "attentivefp_upper90": 8.418822,
+      "attentivefp_local_or_global_q90": 1.833482,
+      "extratrees_global_q90": 1.573958,
+      "extratrees_lower90": 5.02103,
+      "extratrees_upper90": 8.168946,
+      "extratrees_local_or_global_q90": 2.004745
+    },
+    {
+      "id": "M2M_0155",
+      "gnn_pIC50_mean": 6.611206,
+      "ecfp_extratrees_pIC50": 6.614967,
+      "nearest_train_tanimoto": 0.4,
+      "candidate_set": "mol2mol_exploratory",
+      "support_category": "limited_support",
+      "similarity_bin": "0.40–<0.50",
+      "attentivefp_global_q90": 1.609505,
+      "attentivefp_lower90": 5.0017,
+      "attentivefp_upper90": 8.220711,
+      "attentivefp_local_or_global_q90": 1.833482,
+      "extratrees_global_q90": 1.573958,
+      "extratrees_lower90": 5.041008,
+      "extratrees_upper90": 8.188925,
+      "extratrees_local_or_global_q90": 2.004745
+    },
+    {
+      "id": "M2M_0233",
+      "gnn_pIC50_mean": 6.473252,
+      "ecfp_extratrees_pIC50": 6.369304,
+      "nearest_train_tanimoto": 0.402597,
+      "candidate_set": "mol2mol_exploratory",
+      "support_category": "limited_support",
+      "similarity_bin": "0.40–<0.50",
+      "attentivefp_global_q90": 1.609505,
+      "attentivefp_lower90": 4.863746,
+      "attentivefp_upper90": 8.082757,
+      "attentivefp_local_or_global_q90": 1.833482,
+      "extratrees_global_q90": 1.573958,
+      "extratrees_lower90": 4.795346,
+      "extratrees_upper90": 7.943262,
+      "extratrees_local_or_global_q90": 2.004745
+    }
+  ],
+  "docking": {
+    "scope": "balanced measured-activity, unique-scaffold held-out stress panel; not prevalence representative",
+    "n": 40,
+    "high_n": 20,
+    "low_n": 20,
+    "metrics": {
+      "CNNscore": {
+        "spearman_rho": 0.06557530848247829,
+        "spearman_p": 0.6876717816029507,
+        "case_control_auroc": 0.5925
+      },
+      "CNNaffinity": {
+        "spearman_rho": 0.5591256631696289,
+        "spearman_p": 0.00017662549303661034,
+        "case_control_auroc": 0.8175
+      },
+      "minimizedAffinity": {
+        "spearman_rho": 0.333505324256381,
+        "spearman_p": 0.03546440874248674,
+        "case_control_auroc": 0.65
+      }
+    },
+    "prolif": {
+      "tool": "ProLIF",
+      "version": "2.2.3",
+      "protein": "ATOM records only",
+      "ids": [
+        "CHEMBL4931814_s1",
+        "CHEMBL5952135_s1",
+        "B5O_crystal"
+      ],
+      "interpretation": "exploratory contacts; cofactors excluded from parser"
+    },
+    "candidate_ids": [
+      "B5O_crystal",
+      "CHEMBL4931814_s1",
+      "CHEMBL5952135_s1"
+    ],
+    "posebusters": {
+      "version": "6.2.2",
+      "n": 42,
+      "checks": [
+        "mol_pred_loaded",
+        "mol_cond_loaded",
+        "sanitization",
+        "inchi_convertible",
+        "all_atoms_connected",
+        "no_radicals",
+        "bond_lengths",
+        "bond_angles",
+        "internal_steric_clash",
+        "aromatic_ring_flatness",
+        "non-aromatic_ring_non-flatness",
+        "double_bond_flatness",
+        "internal_energy",
+        "protein-ligand_maximum_distance",
+        "minimum_distance_to_protein",
+        "minimum_distance_to_organic_cofactors",
+        "minimum_distance_to_inorganic_cofactors",
+        "minimum_distance_to_waters",
+        "volume_overlap_with_protein",
+        "volume_overlap_with_organic_cofactors",
+        "volume_overlap_with_inorganic_cofactors",
+        "volume_overlap_with_waters"
+      ],
+      "all_22_pass_n": 37
+    },
+    "redocking": {
+      "n": 3,
+      "all_below_2A": true,
+      "rmsd_A": [
+        0.9158725624597921,
+        0.6007893393972077,
+        0.8807348853845479
+      ]
+    },
+    "limits": [
+      "case-control AUROC is conditional on deliberately selected pIC50 extremes",
+      "GNINA scores are computational estimates and are not measured binding affinities",
+      "ProLIF contacts exclude retained cofactors and depend on protonation and pose"
+    ]
+  },
+  "benchmark": [
+    {
+      "model": "ECFP ExtraTrees",
+      "device": "cpu",
+      "n": 253,
+      "capacity_value": 300364,
+      "capacity_unit": "tree_nodes",
+      "load_seconds": 0.398625,
+      "featurization_seconds": 0.116498,
+      "warmup_seconds": 0.107113,
+      "inference_median_seconds": 0.089576,
+      "throughput_median_molecules_per_second": 2824.404643,
+      "peak_rss_mib": 694.296875,
+      "peak_rss_delta_mib": 2.257812,
+      "peak_cuda_allocated_mib": 0.0,
+      "peak_cuda_delta_mib": 0.0,
+      "rmse": 0.973426
+    },
+    {
+      "model": "AttentiveFP ensemble (3 seeds)",
+      "device": "cpu",
+      "n": 253,
+      "capacity_value": 368463,
+      "capacity_unit": "model_parameters",
+      "load_seconds": 0.033888,
+      "featurization_seconds": 0.597046,
+      "warmup_seconds": 0.328057,
+      "inference_median_seconds": 0.322248,
+      "throughput_median_molecules_per_second": 785.109361,
+      "peak_rss_mib": 729.03125,
+      "peak_rss_delta_mib": 1.136719,
+      "peak_cuda_allocated_mib": 0.0,
+      "peak_cuda_delta_mib": 0.0,
+      "rmse": 1.049589
+    },
+    {
+      "model": "Frozen ChemBERTa + Ridge",
+      "device": "cpu",
+      "n": 253,
+      "capacity_value": 3427440,
+      "capacity_unit": "model_parameters",
+      "load_seconds": 0.341997,
+      "featurization_seconds": 0.019459,
+      "warmup_seconds": 0.740738,
+      "inference_median_seconds": 0.734906,
+      "throughput_median_molecules_per_second": 344.261668,
+      "peak_rss_mib": 749.542969,
+      "peak_rss_delta_mib": 9.808594,
+      "peak_cuda_allocated_mib": 0.0,
+      "peak_cuda_delta_mib": 0.0,
+      "rmse": 1.012658
+    },
+    {
+      "model": "Frozen ChemBERTa + Ridge",
+      "device": "cuda",
+      "n": 253,
+      "capacity_value": 3427440,
+      "capacity_unit": "model_parameters",
+      "load_seconds": 0.43525,
+      "featurization_seconds": 0.02692,
+      "warmup_seconds": 0.260472,
+      "inference_median_seconds": 0.03733,
+      "throughput_median_molecules_per_second": 6777.463457,
+      "peak_rss_mib": 1169.410156,
+      "peak_rss_delta_mib": 0.515625,
+      "peak_cuda_allocated_mib": 44.477051,
+      "peak_cuda_delta_mib": 31.393066,
+      "rmse": 1.012658
+    },
+    {
+      "model": "Chemprop D-MPNN",
+      "device": "cpu",
+      "n": 253,
+      "capacity_value": 318301,
+      "capacity_unit": "model_parameters",
+      "load_seconds": 0.011678,
+      "featurization_seconds": 0.183616,
+      "warmup_seconds": 0.158146,
+      "inference_median_seconds": 0.161427,
+      "throughput_median_molecules_per_second": 1567.275778,
+      "peak_rss_mib": 959.222656,
+      "peak_rss_delta_mib": 30.367188,
+      "peak_cuda_allocated_mib": 0.0,
+      "peak_cuda_delta_mib": 0.0,
+      "rmse": 1.080114
+    },
+    {
+      "model": "Chemprop D-MPNN",
+      "device": "cuda",
+      "n": 253,
+      "capacity_value": 318301,
+      "capacity_unit": "model_parameters",
+      "load_seconds": 0.105965,
+      "featurization_seconds": 0.205674,
+      "warmup_seconds": 0.197261,
+      "inference_median_seconds": 0.024485,
+      "throughput_median_molecules_per_second": 10332.772449,
+      "peak_rss_mib": 1296.316406,
+      "peak_rss_delta_mib": 0.863281,
+      "peak_cuda_allocated_mib": 47.503906,
+      "peak_cuda_delta_mib": 47.503906,
+      "rmse": 1.080114
+    }
+  ],
+  "unsupported": [
+    {
+      "model": "ECFP ExtraTrees",
+      "device": "cuda",
+      "reason": "The saved scikit-learn estimator has no CUDA inference path."
+    },
+    {
+      "model": "AttentiveFP ensemble (3 seeds)",
+      "device": "cuda",
+      "reason": "The available DGL 1.1.2 Windows build reports that its CUDA Device API is not enabled; the original project configuration is CPU."
+    }
+  ],
+  "hardware": {
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda_runtime": "13.2",
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "rdkit": "2026.09.2",
+    "packages": {
+      "dgl": "1.1.2",
+      "dgllife": "0.3.2",
+      "transformers": "4.46.3",
+      "chemprop": "2.3.1",
+      "scikit-learn": "1.9.1",
+      "psutil": "7.2.2"
+    },
+    "torch_threads": 2,
+    "batch_size": 64,
+    "warmup_full_sets": 1,
+    "full_repetitions": 3
+  }
+}

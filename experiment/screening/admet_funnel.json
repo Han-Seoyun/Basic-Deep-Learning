@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "input": 2897819,
+    "status_ok": 2897804,
+    "complete_required": 2897804,
+    "physchem": 2005758,
+    "no_pains": 1899075,
+    "solubility": 1431927,
+    "toxicity": 164779
+  },
+  "sensitivity_ames_herg": {
+    "0.3": 70664,
+    "0.5": 164779,
+    "0.7": 284576
+  },
+  "sample_rows": 30000,
+  "seconds": 6.450530767440796,
+  "source_bytes": 5723742246,
+  "full_dataset_unique_structures": "not computed; counts above are input rows"
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "artifacts": [
+    {
+      "path": "experiment/admet/validation_report.json",
+      "role": "admet_summary",
+      "sha256": "e03dd2757219d90336e6f644e3ca3e1afc9e3a2802fdcb03f9620929f26e2712",
+      "description": "기존 실행 기록; 현 머신에서 전체 행/가중치를 재검증한 것은 아님"
+    },
+    {
+      "path": "experiment/admet/run_metadata.json",
+      "role": "metadata",
+      "sha256": "1fd69bad170647418ded063a3c51ebe6ffd0de387f8f8381f0f15c66bd722567",
+      "description": "기존 실행 기록; 현 머신에서 전체 행/가중치를 재검증한 것은 아님"
+    },
+    {
+      "path": "experiment/admet/checkpoint.json",
+      "role": "metadata",
+      "sha256": "bd9a37bb71b32a0b3625e919962293f6401a63505d2c38742f93dff2e9aae10c",
+      "description": "기존 실행 기록; 현 머신에서 전체 행/가중치를 재검증한 것은 아님"
+    },
+    {
+      "path": "experiment/admet/endpoint_metadata.csv",
+      "role": "metadata",
+      "sha256": "d55d350ffde6c8ffdbde52d401f8910fb35e3728f54df5c9665cb9167c3d211d",
+      "description": "기존 실행 기록; 현 머신에서 전체 행/가중치를 재검증한 것은 아님"
+    },
+    {
+      "path": "experiment/admet/failures.csv",
+      "role": "metadata",
+      "sha256": "ff44e9869c4ef6d17498819e6d77f2c1e7401e44d14edbeb076bf6f4060bc1ab",
+      "description": "기존 실행 기록; 현 머신에서 전체 행/가중치를 재검증한 것은 아님"
+    },
+    {
+      "path": "experiment/admet/prediction_sample_first20.csv",
+      "role": "sample_predictions",
+      "sha256": "4df35ce510bc0253cd3c3acd7c43d746cfb037614fa174a4e6123e100f3fe54f",
+      "description": "실제 딥러닝 추론의 첫 20행. 대표 표본/최종 후보/전량 통계가 아님"
+    },
+    {
+      "path": "experiment/implementation_checks.json",
+      "role": "implementation_checks",
+      "sha256": "d02f9f4f805e8d2022bb59b5b2a60e7cdfe7e9694bb1a0186b005fa5355656a8",
+      "description": "이번 구현 검증의 범위와 한계; 실험 성과가 아님"
+    },
+    {
+      "path": "experiment/target.json",
+      "role": "target",
+      "sha256": "7d9fb62f122b2d26d5cc5ca751d8648759461f7aebfb443a0960a7514286417f",
+      "description": "Selected target, biological sources and structural limitations"
+    },
+    {
+      "path": "experiment/target_comparison.csv",
+      "role": "target_comparison",
+      "sha256": "392c6b2d341c4a845da00e9152ead49947b28810ea65ae2790ea98bddedb11ca",
+      "description": "Identical curation across five targets; counts are not total research volume"
+    },
+    {
+      "path": "skill/references/experiment/target_decision.md",
+      "role": "target_comparison",
+      "sha256": "0aef369192a064e5befcd1ee2316044fb573cbb3f29846462bfbb87ea2ef5798",
+      "description": "Decision rationale and rejected alternatives"
+    },
+    {
+      "path": "experiment/results_summary.json",
+      "role": "analysis_summary",
+      "sha256": "54ee5d537ae46d419aaadcce6472bea4ab8d34417f7717c71fee76e09e919095",
+      "description": "Actual results and uncompleted docking steps"
+    },
+    {
+      "path": "experiment/screening/filter_config.json",
+      "role": "selection",
+      "sha256": "a7d066d557f1d8db071d3936c8189f2ea49b08c2aa723d19e10633a4462d5e59",
+      "description": "Heuristic ADMET criteria, specified before filtering"
+    },
+    {
+      "path": "experiment/screening/admet_funnel.json",
+      "role": "selection",
+      "sha256": "9b3accaac8247cb65959040d8890f872b01ab2bbe3f67cd027fdb5fe9b17d57f",
+      "description": "Entire-population sequential counts and threshold sensitivity"
+    },
+    {
+      "path": "experiment/screening/histograms.json",
+      "role": "visualization_data",
+      "sha256": "91f24809eb33736ad815afc7eb69c96121fe5d421a57c25bfe0a1da0437d73ba",
+      "description": "Whole-population distributions before and after filtering"
+    },
+    {
+      "path": "experiment/training/metrics.json",
+      "role": "model_evaluation",
+      "sha256": "54212e6c887c2b843aab71061086582db8eb379a4f2f2132b52c0001352c696d",
+      "description": "Scaffold-held-out evaluation, GNN and baseline"
+    },
+    {
+      "path": "experiment/models/gnn_config.json",
+      "role": "model_methods",
+      "sha256": "576078f0cb1bd7d6db71d17d07172668668354cfae2fae563f159c71da0da29c",
+      "description": "Exact architecture, seeds, optimization, split sizes"
+    },
+    {
+      "path": "experiment/generated/diversity_summary.json",
+      "role": "generation",
+      "sha256": "c0e5a781cb86611d4f900c58e7cdf78f9633d0537b9ac0635662e51bc444e091",
+      "description": "Validity/uniqueness/novelty with comparison scope"
+    },
+    {
+      "path": "experiment/generated/generation_plan.json",
+      "role": "generation",
+      "sha256": "019bfebd179493db921247b55de8ab10f98d17cb690830faf00dc1375c3905da",
+      "description": "Unconditional generation configuration, prior hash"
+    },
+    {
+      "path": "experiment/screening/diversity_metrics.csv",
+      "role": "diversity",
+      "sha256": "397d4afb75615471a3cf869e1457f37167cf1b733e807fd38478f7c48d74294a",
+      "description": "Scaffold counts, entropy and sampled pair diversity"
+    },
+    {
+      "path": "experiment/screening/selection_summary.json",
+      "role": "selection",
+      "sha256": "34877700d1719a57e3d4ee7f2fe7008b4a134e03c565eb632a3166ae09389f3f",
+      "description": "Pre-docking priorities, quotas, domain heuristic and limitations"
+    },
+    {
+      "path": "experiment/screening/preliminary_top10.csv",
+      "role": "preliminary_candidates",
+      "sha256": "39e391d26694e1e78e24b34c4320cb67666c4ad7704e137d2ce282b2b81f3339",
+      "description": "Ten neighborhood-track priorities; NOT final candidates"
+    },
+    {
+      "path": "experiment/screening/structure_panel.csv",
+      "role": "preliminary_candidates",
+      "sha256": "05c60a02d99457db1bdface95d9376b04064d21739542d73d00a2a0f952b109b",
+      "description": "Two representative structures per selection track shown in figure 6"
+    },
+    {
+      "path": "experiment/structures/docking_plan.json",
+      "role": "docking_plan",
+      "sha256": "1f63ab9a7bae9570ce155c5706f4a72ab51f2a446718177ce2bc5424d31d4d24",
+      "description": "NOT executed; heavy atom extraction and docking requirements"
+    },
+    {
+      "path": "experiment/structures/ligand_preparation.json",
+      "role": "docking_plan",
+      "sha256": "e1b6578d81d10225ac0bbada79f172f976d88979c5ceac674e5ab8cb75e6d4e3",
+      "description": "Input-state conformers; pH and tautomer treatment not validated"
+    },
+    {
+      "path": "experiment/verification.json",
+      "role": "verification",
+      "sha256": "b7e379b1be788eca0fd7ae804d168b7063d80eced1372c6423d5af4a9b5039b0",
+      "description": "Checks of saved calculations and remaining limitations"
+    },
+    {
+      "path": "experiment/source_inventory.json",
+      "role": "provenance",
+      "sha256": "f1125851f0a95f4b05dacf3aefbf9afcbea2b7a7acb845815d5c7dfd14650317",
+      "description": "Large external input checksums; these inputs are not included"
+    },
+    {
+      "path": "experiment/figures/01_target_comparison.png",
+      "role": "figure",
+      "sha256": "6f342ca8ee69741902567312e59945681bcf24824b90c98892a9a57bf42a2edd",
+      "description": "Five-target curated structure/scaffold counts; source target_comparison.csv"
+    },
+    {
+      "path": "experiment/figures/02_screening_funnel.png",
+      "role": "figure",
+      "sha256": "eef0b6994c832b65406203b40ba1fe41b2a78100d557ba419481c7a341c8f38c",
+      "description": "Whole-population ADMET funnel and cutoff sensitivity; source screening/admet_funnel.json"
+    },
+    {
+      "path": "experiment/figures/03_heldout_predictions.png",
+      "role": "figure",
+      "sha256": "48bd265485b7d23135e22a950bfd2789c082b6851099903a2e66849e9398b447",
+      "description": "253 scaffold-held-out predictions; GNN vs ExtraTrees; source training/DHODH_predictions.csv"
+    },
+    {
+      "path": "experiment/figures/04_learning_tradeoff.png",
+      "role": "figure",
+      "sha256": "90bfe910bb0c1f1a5b5f43bd2223a563380c1fe5933a7f0496f2c4ae817986a8",
+      "description": "Validation learning curves and pre-docking solubility/pIC50; source training/learning_curves.csv and screening/docking_priority_100.csv"
+    },
+    {
+      "path": "experiment/figures/05_chemical_space.png",
+      "role": "figure",
+      "sha256": "2043ace9eb31ca2ec0653f79fffcf3862e913f36459185a4380b763808f39c2e",
+      "description": "Morgan PCA of 4000 sampled ChEMBL, 1947 generated, 1649 labeled molecules; visualization only"
+    },
+    {
+      "path": "experiment/figures/06_preliminary_structures.png",
+      "role": "figure",
+      "sha256": "12efca537a318eb7526ef42e945bcb9409028259bdc5016d6e8c81111e545484",
+      "description": "Two structures from each of three selection tracks; source screening/structure_panel.csv; not final drug candidates"
+    }
+  ]
+}

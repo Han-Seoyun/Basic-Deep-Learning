@@ -1,0 +1,12 @@
+{
+  "model": "solar-mini-4-5-261203",
+  "reasoning_effort": "max",
+  "context_policy": "provider_max",
+  "context_window": "512K",
+  "limit": {
+    "context": 512000,
+    "output": 128000
+  },
+  "draft_tokens": 65536,
+  "repair_tokens": 81920
+}

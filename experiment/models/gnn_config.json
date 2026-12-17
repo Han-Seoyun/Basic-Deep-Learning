@@ -1,0 +1,31 @@
+{
+  "architecture": "DGL-LifeSci AttentiveFPPredictor",
+  "num_layers": 2,
+  "num_timesteps": 2,
+  "graph_feat_size": 64,
+  "dropout": 0.15,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "device": "cpu",
+  "torch_threads": 2,
+  "batch_size": 64,
+  "max_epochs": 60,
+  "patience": 10,
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "label_mean_train": 6.899183297070833,
+  "label_sd_train": 1.263532238151171,
+  "split_seed": 20261116,
+  "split_counts": {
+    "train": 1179,
+    "test": 253,
+    "validation": 217
+  },
+  "selection": "lowest validation RMSE; test set never selects checkpoints",
+  "label": "median exact biochemical IC50 transformed to pIC50; conflicts >1 log removed",
+  "input_sha256": "a953dd85e96177ed15074eb9429ddb7de92477fa19d918fb07d760bc03258e8e"
+}

@@ -1,0 +1,106 @@
+{
+  "parts": [
+    {
+      "file": "part_00.npz",
+      "first_index": 0,
+      "n": 250000,
+      "sha256": "05ece35d0a02ba14bd341dbe0341441e2d00ea132ea955bd78cf0804d4ae1e40"
+    },
+    {
+      "file": "part_01.npz",
+      "first_index": 250000,
+      "n": 250000,
+      "sha256": "1a8c762ad2c9c920f67bc0003f4e9aa5a58502c59048c8b2c417e5146278a0f7"
+    },
+    {
+      "file": "part_02.npz",
+      "first_index": 500000,
+      "n": 250000,
+      "sha256": "3bd94d6947ab324860a5f238f1d61c55ec63fcf03d0f3ffa64af3bfc48293e5a"
+    },
+    {
+      "file": "part_03.npz",
+      "first_index": 750000,
+      "n": 250000,
+      "sha256": "4d03dabd6d5ccd6eff290c38fbdece974a1cbb1843b31a58661ec1271cac2eb0"
+    },
+    {
+      "file": "part_04.npz",
+      "first_index": 1000000,
+      "n": 250000,
+      "sha256": "dc5ff53938a0a9adc6ef05d2a6719b714fb65423b83dbae1524818e39701c1b5"
+    },
+    {
+      "file": "part_05.npz",
+      "first_index": 1250000,
+      "n": 250000,
+      "sha256": "df4c512a7f68897ecef59a97285a71841f45f2275a8417961073be7115cfccaf"
+    },
+    {
+      "file": "part_06.npz",
+      "first_index": 1500000,
+      "n": 250000,
+      "sha256": "8a363dfd4f6ef492494355f39480eb6ddbd2f9474dc2bb7578d4ef584723ae9e"
+    },
+    {
+      "file": "part_07.npz",
+      "first_index": 1750000,
+      "n": 250000,
+      "sha256": "0faac750e4bffafc0a245ce5748acdc94827734ee2a532f5489a9ada990c6462"
+    },
+    {
+      "file": "part_08.npz",
+      "first_index": 2000000,
+      "n": 250000,
+      "sha256": "db277a4347f05acc287485469ea89292a84822a721ddc83edfc9919dd4d940d2"
+    },
+    {
+      "file": "part_09.npz",
+      "first_index": 2250000,
+      "n": 250000,
+      "sha256": "c56134d876c7902a6a1329e1cc489db10358123cabfcda921bc1b03e2a6692c7"
+    },
+    {
+      "file": "part_10.npz",
+      "first_index": 2500000,
+      "n": 250000,
+      "sha256": "0f05bec9bdd5d1d99c78d8dcd243e055134c47e7df950130faf8edeac9536eba"
+    },
+    {
+      "file": "part_11.npz",
+      "first_index": 2750000,
+      "n": 147819,
+      "sha256": "96daa8951d1f999f871831d02a53dae3ed19ddf1f4f6066669a03a3ca3da3af3"
+    },
+    {
+      "file": "part_12.npz",
+      "first_index": 2897819,
+      "n": 1947,
+      "sha256": "acfc14a9610279244465953ad04b4d536df797ce4366bf7eaa35688126db71a6"
+    }
+  ],
+  "sources": [
+    {
+      "source": "ChEMBL",
+      "bytes": 5723742246,
+      "sha256": "e8241ad9724beb2efc0a42f015a9117be7a022f9d95ca3449627284fdf1cca28"
+    },
+    {
+      "source": "REINVENT",
+      "bytes": 3867912,
+      "sha256": "625057ae57667d6ee241471f8358fb6e393f00269670bc161f69df48a9cdd7fb"
+    }
+  ],
+  "row_key_sha256": "1f6ea33fe30c39494356b173d2f6b72154f72a20a924e11dddfca713f316016d",
+  "values": [
+    "molecular_weight",
+    "logP",
+    "hydrogen_bond_acceptors",
+    "hydrogen_bond_donors",
+    "tpsa",
+    "Solubility_AqSolDB",
+    "AMES",
+    "hERG",
+    "DILI"
+  ]
+}

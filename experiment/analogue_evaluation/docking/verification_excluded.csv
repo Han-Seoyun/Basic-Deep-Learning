@@ -1,0 +1,5 @@
+state_id,reason
+M2M_0172_s1,roundtrip connectivity or stereochemistry mismatch
+M2M_0172_s2,roundtrip connectivity or stereochemistry mismatch
+M2M_0178_s1,parent heavy topology or specified tetrahedral stereo changed
+M2M_0178_s2,parent heavy topology or specified tetrahedral stereo changed

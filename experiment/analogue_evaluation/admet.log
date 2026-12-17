@@ -1,0 +1,95 @@
+W1216 10:37:01.847000 364 site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+
+SMILES to Mol:   0%|          | 0/256 [00:00<?, ?it/s]
+SMILES to Mol: 100%|██████████| 256/256 [00:00<00:00, 5118.08it/s]
+
+Computing physchem properties:   0%|          | 0/256 [00:00<?, ?it/s]
+Computing physchem properties:   4%|▍         | 11/256 [00:00<00:02, 105.22it/s]
+Computing physchem properties:  12%|█▏        | 30/256 [00:00<00:01, 150.10it/s]
+Computing physchem properties:  20%|█▉        | 50/256 [00:00<00:01, 169.59it/s]
+Computing physchem properties:  26%|██▌       | 67/256 [00:00<00:01, 168.41it/s]
+Computing physchem properties:  33%|███▎      | 84/256 [00:00<00:01, 166.60it/s]
+Computing physchem properties:  39%|███▉      | 101/256 [00:00<00:01, 148.01it/s]
+Computing physchem properties:  46%|████▌     | 117/256 [00:00<00:01, 135.93it/s]
+Computing physchem properties:  52%|█████▏    | 133/256 [00:00<00:00, 142.13it/s]
+Computing physchem properties:  59%|█████▊    | 150/256 [00:01<00:00, 148.48it/s]
+Computing physchem properties:  65%|██████▍   | 166/256 [00:01<00:00, 138.78it/s]
+Computing physchem properties:  71%|███████   | 181/256 [00:01<00:00, 129.60it/s]
+Computing physchem properties:  76%|███████▌  | 195/256 [00:01<00:00, 127.30it/s]
+Computing physchem properties:  81%|████████▏ | 208/256 [00:01<00:00, 122.62it/s]
+Computing physchem properties:  87%|████████▋ | 223/256 [00:01<00:00, 127.50it/s]
+Computing physchem properties:  92%|█████████▏| 236/256 [00:01<00:00, 126.78it/s]
+Computing physchem properties:  97%|█████████▋| 249/256 [00:01<00:00, 117.10it/s]
+Computing physchem properties: 100%|██████████| 256/256 [00:01<00:00, 133.74it/s]
+
+model ensembles:   0%|          | 0/2 [00:00<?, ?it/s]GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+You are using a CUDA device ('NVIDIA GeForce RTX 4060') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+E:\딥러닝\admet_ai_inference\.venv_win\Lib\site-packages\lightning\pytorch\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+E:\딥러닝\admet_ai_inference\.venv_win\Lib\site-packages\lightning\pytorch\trainer\connectors\data_connector.py:434: The 'predict_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=11` in the `DataLoader` to improve performance.
+Predicting ---------------------------------- 4/4 0:00:00 • 0:00:00 27.52it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ---------------------------------- 4/4 0:00:00 • 0:00:00 32.26it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ---------------------------------- 4/4 0:00:00 • 0:00:00 27.27it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ---------------------------------- 4/4 0:00:00 • 0:00:00 32.26it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ---------------------------------- 4/4 0:00:00 • 0:00:00 24.00it/s 
+
+model ensembles:  50%|█████     | 1/2 [00:02<00:02,  2.17s/it]GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ---------------------------------- 4/4 0:00:00 • 0:00:00 38.46it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ---------------------------------- 4/4 0:00:00 • 0:00:00 27.52it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ---------------------------------- 4/4 0:00:00 • 0:00:00 27.52it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ---------------------------------- 4/4 0:00:00 • 0:00:00 31.91it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ---------------------------------- 4/4 0:00:00 • 0:00:00 27.52it/s 
+
+model ensembles: 100%|██████████| 2/2 [00:02<00:00,  1.36s/it]
+model ensembles: 100%|██████████| 2/2 [00:02<00:00,  1.48s/it]
+
+SMILES to Mol:   0%|          | 0/6 [00:00<?, ?it/s]
+SMILES to Mol: 100%|██████████| 6/6 [00:00<00:00, 6000.43it/s]
+
+Computing physchem properties:   0%|          | 0/6 [00:00<?, ?it/s]
+Computing physchem properties: 100%|██████████| 6/6 [00:00<00:00, 162.16it/s]
+
+model ensembles:   0%|          | 0/2 [00:00<?, ?it/s]GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ----------------------------------- 1/1 0:00:00 • 0:00:00 0.00it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ----------------------------------- 1/1 0:00:00 • 0:00:00 0.00it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ----------------------------------- 1/1 0:00:00 • 0:00:00 0.00it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ----------------------------------- 1/1 0:00:00 • 0:00:00 0.00it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ----------------------------------- 1/1 0:00:00 • 0:00:00 0.00it/s 
+
+model ensembles:  50%|█████     | 1/2 [00:00<00:00,  7.86it/s]GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ----------------------------------- 1/1 0:00:00 • 0:00:00 0.00it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ----------------------------------- 1/1 0:00:00 • 0:00:00 0.00it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ----------------------------------- 1/1 0:00:00 • 0:00:00 0.00it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ----------------------------------- 1/1 0:00:00 • 0:00:00 0.00it/s 
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting ----------------------------------- 1/1 0:00:00 • 0:00:00 0.00it/s 
+
+model ensembles: 100%|██████████| 2/2 [00:00<00:00,  8.05it/s]
+model ensembles: 100%|██████████| 2/2 [00:00<00:00,  8.02it/s]
+Saved 262 rows: 262 ok, 0 failed -> E:\딥러닝\기말고사\experiment\analogue_evaluation\admet

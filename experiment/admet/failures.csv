@@ -1,0 +1,16 @@
+﻿row_id,chembl_id,smiles,stage,error_type,message
+41189,CHEMBL4298947,CN(C)c1ccc(N(C)C)cc1.F[PH](F)(F)(F)(F)F,validation,ValueError,Empty or invalid SMILES
+52501,CHEMBL4299174,CCOC(=O)c1ccc(CNCc2ccc(OCc3ccccc3)cc2)cc1.F[PH](F)(F)(F)(F)F,validation,ValueError,Empty or invalid SMILES
+54955,CHEMBL4299170,C[C@H](CCC(=O)NCCCN(CCCNC(=O)CC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3[C@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3C[C@H](O)[C@]12C)C(=O)c1ccc(CNCc2ccc(OCc3ccccc3)cc2)cc1)[C@H]1CC[C@H]2[C@@H]3[C@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3C[C@H](O)[C@]12C.F[PH](F)(F)(F)(F)F,validation,ValueError,Empty or invalid SMILES
+957254,CHEMBL5079826,Cc1ccc2ccc3ccc(C)nc3c2n1.F[PH](F)(F)(F)(F)F,validation,ValueError,Empty or invalid SMILES
+957406,CHEMBL5081058,F[PH](F)(F)(F)(F)F.c1cnc2c(c1)ccc1cccnc12,validation,ValueError,Empty or invalid SMILES
+959191,CHEMBL5080118,F[PH](F)(F)(F)(F)F.O=[N+]([O-])c1cc2cccnc2c2ncccc12,validation,ValueError,Empty or invalid SMILES
+968648,CHEMBL5081654,F[PH](F)(F)(F)(F)F.c1ccc(-c2ccnc3c2ccc2c(-c4ccccc4)ccnc23)cc1,validation,ValueError,Empty or invalid SMILES
+1211363,CHEMBL5089382,Cc1cnc2c(ccc3c(C)c(C)cnc32)c1C.F[PH](F)(F)(F)(F)F,validation,ValueError,Empty or invalid SMILES
+1212160,CHEMBL5086217,F[PH](F)(F)(F)(F)F.Nc1cc2cccnc2c2ncccc12,validation,ValueError,Empty or invalid SMILES
+1217888,CHEMBL5093058,Clc1ccc2ccc3cccnc3c2n1.F[PH](F)(F)(F)(F)F,validation,ValueError,Empty or invalid SMILES
+1607298,CHEMBL5828057,NN(C[Ar])C(=S)Nc1sccc1C(=O)c1ccc(Cl)cc1,validation,ValueError,Empty or invalid SMILES
+2799885,CHEMBL4080644,Cc1ccc2c(c1)-n1-c(=O)/c=c\c(=O)-n-2-c2cc(C)ccc2-1,validation,ValueError,Empty or invalid SMILES
+2897408,CHEMBL4298435,F[AsH](F)(F)(F)(F)F,validation,ValueError,Empty or invalid SMILES
+2897812,CHEMBL4298667,F[PH](F)(F)(F)(F)F.N=c1ccc2c(-c3ccccc3)c3ccc(N)cc3sc-2c1,validation,ValueError,Empty or invalid SMILES
+2897814,CHEMBL4298696,CCCCCCCCCCCCCCCCCCPCCCCCCCCCCCCCC.F[PH](F)(F)(F)(F)F,validation,ValueError,Empty or invalid SMILES
