@@ -48,6 +48,25 @@ def evidence_tables(facts):
             ("후속 평가", ["구분", "유사체 수", "scaffold 수"], follow)]
 
 
+def table_registry(facts):
+    """Bind short author-selected identifiers to the same tables used in the audit."""
+    tables = {}
+    for key, (_, columns, rows) in zip(('initial', 'followup'), evidence_tables(facts), strict=True):
+        tables[key] = dict(columns=columns, rows=rows)
+    cv = facts['validation_contract']
+    tables['oof'] = dict(columns=cv['columns'], rows=cv['rows'])
+    comparisons = facts['science_contract']['required_tables']
+    by_header = {'ID':'candidates', '활성 목적':'order', '활성 기준':'ablation', '대조군 순위 지표':'controls'}
+    for table in comparisons:
+        key = by_header[table['columns'][0]]
+        if key in tables:
+            raise ValueError('Duplicate comparison table ' + key)
+        tables[key] = table
+    if set(by_header.values()) - tables.keys():
+        raise ValueError('Missing comparison table')
+    return tables
+
+
 def model_name(key):
     return "ExtraTrees" if "ExtraTrees" in key else key.split("_")[0]
 
@@ -93,26 +112,26 @@ def instructions(facts, citations):
         "\n제출 직전 적용할 수치 및 서지 규칙\n"
         "아래는 원자료에서 검산한 사실이다. 이전 단계의 요약과 섞지 않는다. "
         "최초 선별과 후속 평가를 각각 표로 제시한다. 각 배열은 [주제, columns, rows]다. "
-        "validation_contract가 있으면 여기에 지정된 columns와 rows로 별도의 작은 OOF 검증 표 한 개를 반드시 포함한다. "
+        "validation_contract의 두 분할을 비교하는 표를 table_id oof로 한 번 배치한다. "
         "열 이름·모델명·RMSE 소수 셋째 자리와 순서를 그대로 보존한다. OOF는 1,396개 합산값이다. "
         "ablation에서 라이브러리 단독 선별은 AttentiveFP 9,693개, ExtraTrees 15,901개이며 시험집합 선택 수는 각각 244개, 210개다. 서로 다른 모집단과 선별 순서는 별도 문장이나 표 열로 구분한다. "
         "후보 적용 범위에서 경험적 90% 오차 범위의 하한과 pIC50 6을 비교한다. "
         "같은 253개에 대한 측정 장치와 추론 시간 중앙값, RSS 및 GPU 할당량을 구분한다. "
         "결론에는 활성 목적 또는 적용 순서에 따라 후보가 달라진다는 점도 포함한다. "
-        "두 표의 단계명과 숫자는 보존하고 단계별 건수와 집계 단위를 명확히 한다. 입력·통과·제외 열로 확장할 때 차감이 맞아야 한다. 천 단위 쉼표는 허용한다. "
+        "두 표의 단계명과 숫자는 보존하고 단계별 건수와 집계 단위를 명확히 한다. 입력·통과·제외 건수의 차감을 확인한다. 천 단위 쉼표는 허용한다. "
         "표와 그림 캡션은 각각 자료 바로 아래 가운데 정렬 10pt다. 표의 머리글은 간결하게 쓰고, 강조할 수치는 조판기가 정하므로 색상 태그를 넣지 않는다. "
         "pIC50 = 9 − log10(IC50[nM]). 1,649는 전체 자료이며 최초 학습 1,179개, 검증 217개, 시험 253개다. "
         "개요와 결론까지 2,596은 활성 기준 통과, GNINA 투입은 2,509개, 집계는 2,507개로 구분한다. "
         "유사도 0.40에서 활성 목적 순서를 AttentiveFP, ExtraTrees, 평균, 최솟값으로 두면 최초 Pareto 우선 결과는 1/1/1/1개, 유사도 우선은 15/16/16/15개다. 후속은 각각 7/6/7/8개와 8/7/8/8개다. "
         "모델의 시험 성능과 문헌의 결과를 분리하고, 적용 범위는 경험적 오차로 해석한다. 최초 선별 표는 최초 선별 결과에 둔다. "
-        "표의 caption과 필요한 추가 열 및 해석은 직접 작성한다. resource_profile과 domain_validation 그림을 각각 한 번 넣는다. 비교는 그림과 표로, 판단은 짧은 평서문으로 쓴다. 나머지 도표는 필요에 따라 구성한다. "
+        "표의 caption과 해석을 직접 작성한다. resource_profile과 domain_validation 그림을 각각 한 번 넣는다. 비교는 그림과 표로, 판단은 짧은 평서문으로 쓴다. 나머지 도표는 필요에 따라 구성한다. "
         "최초 표의 데이터베이스 통계와 생성 요청은 참고값이다. 합산 입력은 처리 행과 유효 구조다. "
         "후속 표는 서로 겹치는 평가 집단이다. 81개에서 65개를 선정하며 256개는 별도 진단이다. "
         "본문은 표의 숫자 나열을 줄이고 비교 이유와 의사결정을 설명한다.\n"
         + json.dumps(evidence_tables(facts), ensure_ascii=False) +
         "\n검산 자료\n" + json.dumps(facts, ensure_ascii=False, allow_nan=False) +
         "\n성능을 표로 제시하면 시험 RMSE, R², Spearman을 소수 셋째 자리로 쓴다. "
-        "두 표의 첫 열은 고정하며 기준·집계 단위는 추가 열이나 캡션으로 설명한다. 모든 docking, scaffold, Pareto 용어를 영어로 표기한다. 수치가 포함된 가상 예시를 만들지 않는다. 입체표시를 포함한 후보의 canonical SMILES를 정확히 한 번 기재한다. 구조명은 원자 단위 근거로 제한한다. "
+        "두 표의 첫 열은 고정하며 기준·집계 단위는 캡션이나 인접 본문으로 설명한다. 모든 docking, scaffold, Pareto 용어를 영어로 표기한다. 수치가 포함된 가상 예시를 만들지 않는다. 입체표시를 포함한 후보의 canonical SMILES를 정확히 한 번 기재한다. 구조명은 원자 단위 근거로 제한한다. "
         "결론에는 CHEMBL4931814, Pareto set 433개에서 Tanimoto 0.40 이상 1개로 좁힌 이유, "
         "후속 유사체 262개에서 공동 통과 81개, Pareto 65개, 최종 7개를 구분해 결론 본문에 명시한다. 활성 목적 변경과 선별 순서 변경의 영향을 각각 한 번 설명한다. 참고문헌은 아래 목록에서 실제 인용한 출처만 쓴다. "
         "출처가 필요한 연구 배경과 모델 설명에 각각 해당 인용을 붙인다. 본문은 [1] 또는 [1, 2], "

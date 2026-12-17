@@ -54,7 +54,7 @@ class Recovery(unittest.TestCase):
         edit = dict(path='sections[0].tables[0].caption',value='표 1. T')
         verdict = dict(checks=dict.fromkeys(r._module('semantic_gate').TOPICS,True),issues=[])
         responses = [answer(json.dumps(data)),answer('',finish='length'),
-                     answer(json.dumps(dict(edits=[edit]))),answer(json.dumps(verdict))]
+                     answer(json.dumps(dict(values=[edit['value']]))),answer(json.dumps(verdict))]
         with TemporaryDirectory() as td, patch.object(r.checks,'instructions',return_value=''), \
                 patch.object(r,'validate_submission'), patch.object(r.checks,'audit',side_effect=[bad,ok]), \
                 patch('urllib.request.urlopen',side_effect=responses) as api:
@@ -62,8 +62,11 @@ class Recovery(unittest.TestCase):
             _,_,accepted = r.validated_response(b,'fixture',run)
             self.assertEqual(api.call_count,4)
             requests = [json.loads((run/f'attempts/{i}/request.json').read_bytes()) for i in (2,3)]
-            self.assertEqual([x['max_tokens'] for x in requests],[65536,81920])
-            self.assertEqual(requests[0]['messages'][-1],requests[1]['messages'][-1])
+            self.assertEqual([x['max_tokens'] for x in requests],[32768,49152])
+            initial, retry = [json.loads(x['messages'][1]['content']) for x in requests]
+            self.assertEqual(initial['base_sha256'],retry['base_sha256'])
+            self.assertEqual(initial['targets'],retry['targets'])
+            self.assertEqual(retry['response_format'],'ordered_values')
             self.assertEqual(json.loads((run/'attempt_history.json').read_bytes())[1]['outcome'],'patch_length')
             self.assertEqual(accepted,r.edits.replay(run/'attempts/3',r.solar_document))
 

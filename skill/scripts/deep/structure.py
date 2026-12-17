@@ -65,11 +65,22 @@ def _asset_key(path):
     return folder,re.sub('[-_]','',name)
 
 
-def normalize(data,allowed,catalog, *, repair_figures=False):
+def normalize(data,allowed,catalog, *, repair_figures=False, table_registry=None):
     doc=copy.deepcopy(data)
     if not isinstance(doc,dict) or not isinstance(doc.get('sections'),list):
         return doc
     for s in doc['sections']:
+        for table in s.get('tables', []):
+            if 'table_id' not in table:
+                continue
+            key = table.pop('table_id')
+            if not table_registry or not isinstance(key, str) or key not in table_registry:
+                raise ValueError('Unknown evidence table')
+            spec = table_registry[key]
+            for field in ('columns', 'rows'):
+                if field in table and table[field] != spec[field]:
+                    raise ValueError('Conflicting evidence table values: '+key)
+                table[field] = copy.deepcopy(spec[field])
         for f in s.get('figures',[]):
             path=f.get('path')
             if not isinstance(path,str) or path in allowed or '..' in path or '\\' in path:
@@ -83,7 +94,7 @@ def normalize(data,allowed,catalog, *, repair_figures=False):
                for g,n in groups for it in g for v in [it.get('after_paragraph',n)]):
             continue
         ordered=[sorted(g,key=lambda t:t.get('after_paragraph',n)) for g,n in groups]
-        fix_numbers = repair_figures and kind == 'figures'
+        fix_numbers = repair_figures if kind == 'figures' else bool(table_registry)
         if not fix_numbers and all(g==o for (g,_),o in zip(groups,ordered)):
             continue
         tags=[re.match(label+r'\s*(\d+)\s*[.]',t.get('caption','')) for group in ordered for t in group]

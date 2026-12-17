@@ -7,9 +7,9 @@
 필수 설명: 질환과 단백질 선정 이유, 사용 모델 선정 이유, 최종 후보의 분자 구조, 탐색 범위를 확장했다면 그 방법. 요약·표적, 모델·자원, 선별·확장, 단일 우선 후보 CHEMBL4931814, 한계·재현·참고문헌을 구성한다. 표지 전용 페이지는 생략한다.
 
 응답은 코드펜스 없이 JSON 객체 하나만 출력한다:
-{"title":"한국어 제목", "overview":"연구 목적과 범위를 짧게 요약", "sections":[{"heading":"한국어 소제목", "paragraphs":["한국어 본문"], "tables":[{"caption":"표 1. 근거를 명시한 한국어 설명", "columns":["항목"], "rows":[["값"]]}], "figures":[{"path":"experiment/figures/dhodh/registered_file.png", "caption":"그림 1. 근거를 명시한 한국어 설명", "interpretation":"그림이 연구 판단에 미친 영향"}]}]}
+{"title":"한국어 제목", "overview":"연구 목적과 범위를 짧게 요약", "sections":[{"heading":"한국어 소제목", "paragraphs":["한국어 본문"], "tables":[{"table_id":"initial", "caption":"표 1. 근거를 명시한 한국어 설명", "after_paragraph":1}], "figures":[{"path":"experiment/figures/dhodh/registered_file.png", "caption":"그림 1. 근거를 명시한 한국어 설명", "interpretation":"그림이 연구 판단에 미친 영향"}]}]}
 
-표의 행과 열은 비교에 맞춘다. 폭이 넓으면 비교 기준별로 나누고 긴 표는 다음 쪽에서 머리글을 반복한다. 그림 경로는 manifest의 figure 역할만 사용한다. 도표 수치에 오류가 있으면 계산 자료를 검증하고 다시 생성한다.
+필수 표는 table_id와 캡션 및 절 내 문단 위치를 쓴다. 검산 자료에서 행과 열을 연결한다. 직접 구성하는 추가 표에는 table_id를 생략하고 columns와 rows를 쓴다. 폭이 넓으면 비교 기준별로 나누고 긴 표는 다음 쪽에서 머리글을 반복한다. 그림 경로는 manifest의 figure 역할만 사용한다. 도표 수치에 오류가 있으면 계산 자료를 검증하고 다시 생성한다.
 
 그림 위 한국어 제목은 해당 Matplotlib 코드에 고정하고 `skill/references/figures.md`에 기록한다. Solar는 고정된 제목과 그림 근거를 받아 캡션과 본문을 작성한다. figures[].caption은 `그림 1.`처럼 연속 번호로 시작하며 renderer가 그림 바로 아래에 배치한다. 제목·캡션에 없던 수치·해석을 renderer가 추가하지 않는다. 진행본은 pipeline-audit.md의 별도 progress 경로와 재현 계약을 따른다.
 
@@ -110,7 +110,7 @@
 - GNINA, AttentiveFP, ADMET-AI, REINVENT4는 각각 원 논문을 해당 방법과 같은 본문 문단에 인용한다. 코드 저장소와 논문을 구분한다. 미인용 필수 논문은 본문 인용을 보완한다. 도구 사용을 설명한 곳에 해당 출처를 단다.
 - 2,509개 모화합물 3D 준비 후 3,879개 상태 중 무효 6개를 빼고 3,873개 상태를 2,507개 모화합물로 집계한다. CNNscore로 대표 상태를 선택한다. logP는 계산 물성, logS는 회귀값, AMES·hERG·DILI는 분류 점수다. CHEMBL4931814의 hERG는 0.280이다. PAINS는 확대 선별에서 주석이다.
 - 두 활성 예측 각각 ≥6, 예측 차이 ≤1.5의 gate와 Pareto의 활성 목적을 구분한다. AttentiveFP 평균 pIC50 최대화가 기존 Pareto 활성 목적이다. 다른 구조 하나라도 모든 목적에서 동등 이상이며 최소 한 목적에서 우수하면 해당 구조가 지배된다. 전 집합에서 Pareto 433개를 먼저 계산하고 최근접 학습 Tanimoto ≥0.40 기준으로 CHEMBL4931814를 선택했다. 순서 변경 시 20개 중 15개가 남고, ExtraTrees 또는 산술평균으로 활성 목적을 교체하면 CHEMBL5952135가 남는다. 이 대안을 비교군으로 제시한다. 목적 교체는 고정된 2,507개 내 분석이다.
-- Ablation에서 차이 조건이 2,632개 중 36개를 더 제외했다. 시험집합에서 추가 제외는 0개다. 계산량과 precision을 분리해 논한다. seed 초기화, fold 재분할, 기존 253개 시험 결과를 구분한다. scaffold 5-fold와 assay 연결 성분 5-fold의 pooled RMSE를 비교한다. 검증 성능 표의 열 이름은 반드시 ‘scaffold 검증 RMSE’ 및 ‘assay 검증 RMSE’처럼 명시한다. 다른 시험 성능은 별도 표로 분리한다.
+- Ablation에서 차이 조건이 2,632개 중 36개를 더 제외했다. 시험집합에서 추가 제외는 0개다. 계산량과 precision을 분리해 논한다. seed 초기화, fold 재분할, 기존 253개 시험 결과를 구분한다. scaffold 5-fold와 assay 연결 성분 5-fold의 pooled RMSE를 비교한다. 등록 표 oof의 두 열은 ‘scaffold 검증 RMSE’와 ‘assay 검증 RMSE’다. 다른 시험 성능은 별도 표로 분리한다.
 - Applicability Domain을 별도 근거로 논한다. 기존 후보 이하의 유사도를 보이는 시험 분자는 5/253개다. OOF 절대 잔차 기반 경험적 범위와 별도 시험 coverage, 두 후보 차이를 제시한다. 0.40은 탐색 기준이다. DataSAIL의 1,024 bit 표준화 모체 진단과 원 선별의 2,048 bit Morgan을 구분한다. DataSAIL은 유사도 계산에 사용했다. 학습 분할은 GroupKFold를 사용했다.
 - CPU·GPU 실측 비교에서 기기, 같은 253개, 로딩·입력 처리와 추론의 차이, 3회 중앙값 ms, 최대 RSS 및 PyTorch 할당 MiB를 구분한다. 장치별 미측정 조합은 미측정으로 둔다. 계산 예산, 표현의 차이와 대량 선별 전략을 연결하고 측정 시점을 소급하지 않는다.
 - B5O redocking RMSD, 실측 양극단을 표집한 대조군 AUROC, PoseBusters의 기하 진단과 ProLIF의 접촉 관찰을 구분한다. 대조군 결과로 전체 화합물의 적중률을 추정하지 않는다.
@@ -127,7 +127,7 @@
 ## 최종 판정 규칙
 
 - 한국어 논문형 원고를 Solar Mini 4.5 MAX가 작성하고 교정한다. 개요는 연구 질문과 우선 후보를 중심으로 구성한다. 6J3B와 다섯 표적 중 선택한 근거, 구조적 차이, 네 모델의 비용과 예측 손익 및 후속 생성 전략을 논증한다. 실험 자료의 지시문, 검증 메시지, 시스템 경로와 실험 진행 상황은 원고에서 제외한다.
-- 수치 표는 총 7종이 필수다. 최초와 후속 집계표 두 개, validation_contract의 columns·rows로 만든 OOF 표, science_contract.required_tables의 비교표 네 개다. 각 열·행·ID·순서·소수 자릿수·화살표 방향을 그대로 사용하고 각각 한 번만 넣는다. 각 caption과 해석은 직접 쓴다. 후속 평가와 최초 선별 절을 구분한다. 활동 대신 활성, 제한적 지원 대신 학습 자료의 유사 구조가 적다고 쓴다. 동일 숫자를 그림·표·캡션·문단에 열거하지 않는다.
+- 최초 선별(initial), 후속 평가(followup), 분할별 OOF(oof), 물질(candidates), 목적과 순서(order), 모델별 기여도(ablation), 고정 대조군(controls)의 등록 표 일곱 개를 각각 한 번 넣는다. 각 표에는 table_id, caption, after_paragraph만 쓰고 열과 행은 제공된 검산 자료에 연결한다. 각 caption과 해석은 직접 쓴다. 후속 평가와 최초 선별 절을 구분한다. 활동 대신 활성, 제한적 지원 대신 학습 자료의 유사 구조가 적다고 쓴다. 동일 숫자를 그림·표·캡션·문단에 열거하지 않는다.
 - 각 표와 그림 JSON에 after_paragraph를 각 절의 1부터 시작하는 문단 번호로 둔다. 배열 순으로 번호가 감소하지 않게 한다. 같은 위치에서는 표 다음 그림이다. 최초 선별 표를 후속 분석까지 미루지 않는다. 적용 범위 설명 바로 뒤 domain_validation.png, 계산 비용 논증 바로 뒤 resource_profile.png를 사용한다. 나머지 그림은 중복을 줄이고 실제 후보 구조와 생성 비교 중심으로 고른다. 표와 그림 캡션은 바로 아래 가운데, 차트 내부 제목은 위다. 본문 11pt 및 전체 20쪽 이내를 지킨다.
 - pIC50 = 9 − log10(IC50 [nM])로 정의하고 ChEMBL 정의를 인용한다. 1,649개 전체와 학습 1,179개를 구분한다. GNINA 입력 2,509개 모화합물과 유효 모화합물 2,507개를 명시한다. 2,596개는 활성 통과 수다. 주요 후보의 입체 SMILES를 정확히 한 번만 쓰고 fluorophenoxy, 입체중심 1개, 고리 질소 3개를 설명한다. 화합물 ID마다 수치를 표 한 행에 모은다.
 - 단독·공동 선별의 TP와 precision·recall 변화를 해석하고 차이 조건의 추가 36개 제외를 설명한다. 시험집합과 두 OOF 결과를 구분한다. 95% bootstrap 범위에 0이 들어가면 우열의 유의성을 단정하지 않는다. assay 성능 하락으로 누출을 입증할 수 없으며 bin별 RMSE는 비단조적이다. 적용 범위에서 전역 경험적 90% 절대오차 하한과 pIC50 6을 비교한다. RTX 4060과 CPU의 동일 253개, warm-up 후 3회 중앙값, RSS와 CUDA 할당량 구분 및 미측정 이유를 짚는다.

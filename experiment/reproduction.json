@@ -187,7 +187,7 @@
     },
     {
       "path": "skill/references/reproduction.md",
-      "sha256": "1ef48625910c728e9047c8227bee8cc52ee6abfe3793b5130a2ae08a8dd05e1d"
+      "sha256": "210d7a99bd0eaf7ccde75a7881d231ce1c3aa28d1f1a0f56ea4080763859aae1"
     },
     {
       "path": "skill/scripts/seeded_reinvent.py",
@@ -199,7 +199,7 @@
     },
     {
       "path": "skill/scripts/deep/report.py",
-      "sha256": "0151cfc075f80a83638a045e5971bfffc35731d47228d4eb337c9cdd6055f17a"
+      "sha256": "a61ad623345283910d3853d335626f82ed1e5442cc61db12ab6b46c634604f16"
     },
     {
       "path": "skill/scripts/review_layout.py",
@@ -211,7 +211,7 @@
     },
     {
       "path": "skill/references/deep/writing.md",
-      "sha256": "8b11ae968cfdf78de2e9e946ff8cb2e967c140b6e2206f5db7010c8a55afd245"
+      "sha256": "d1360dfd1c158d466c5ce092b829b789ca10be3541c79600c0ef75ac9cf2b1a7"
     },
     {
       "path": "skill/references/modules/report-author-qa/guide.md",
@@ -411,7 +411,7 @@
     },
     {
       "path": "skill/SKILL.md",
-      "sha256": "5728645eae52b928aed4d5142339ad76e50b2068750204f4793fa2f204d56d60"
+      "sha256": "2abe3f9bde30c8060c0f54e4365f9c989a756d1cfd7afacb0a963fadc5fffbb6"
     },
     {
       "path": "skill/references/modules/contracts.md",
@@ -479,7 +479,7 @@
     },
     {
       "path": "skill/scripts/deep/submission_checks.py",
-      "sha256": "eb0d37aa9bc7bf937046c8de4def9bab427066456869aa33eec3c56a9831d621"
+      "sha256": "1bea19d041761ce6c7f5f3bba719f778221cd9a8bbaac9294676ce02a6e46d46"
     },
     {
       "path": "skill/scripts/deep/test_submission_checks.py",
@@ -1207,7 +1207,7 @@
     },
     {
       "path": "skill/scripts/test_isolated_replay.py",
-      "sha256": "4c53c30a9f40f764b40f4ee7bf2c050e01fade46027d3f16c744335452822a63"
+      "sha256": "c694b1638b081da30e17cbf1806f1e7c7572a8dbf899e15bdf84e006d38c70ce"
     },
     {
       "path": "skill/scripts/validation_figures.py",
@@ -1215,15 +1215,15 @@
     },
     {
       "path": "skill/scripts/deep/evidence_packet.py",
-      "sha256": "4a54cc6bee30bd33f8da18de7b08db4f520be6b2943bc8d3578f8a0a0fc1f6f5"
+      "sha256": "aac83463c7d6a6386e262f284daf3e466964c7dd379167780b83c5ebedfc205a"
     },
     {
       "path": "skill/scripts/deep/science_guard.py",
-      "sha256": "59d9c676b677fdf9efa853b85d9a7c08ba777de83e4f7d39c73021cf2e4d5926"
+      "sha256": "40461cdc0794fa3a6dd42e4a90af6357297ad75f0bdb5843d2e15b0c4d9d977f"
     },
     {
       "path": "skill/scripts/deep/semantic_gate.py",
-      "sha256": "f7da8beebcbd7b9984c1315b9f977b21fa7934c31a17fe653f33e27374bc2f40"
+      "sha256": "b310faa6c6bae7453f13c908375a723df768ed3b8e0032428ecdb30afff0cc2e"
     },
     {
       "path": "skill/scripts/deep/citation_guard.py",
@@ -1243,7 +1243,7 @@
     },
     {
       "path": "skill/scripts/run_submission.py",
-      "sha256": "ea19e19956f8d833c18b6c4fbe912b47af0ad662fb92b80af3bd4fff4213a636"
+      "sha256": "fa08c2c493323b52328b558099cc1a86057306c1bc0720dec4b8bea8565aafcf"
     },
     {
       "path": "skill/scripts/deep/test_final_flow.py",
@@ -1387,11 +1387,11 @@
     },
     {
       "path": "skill/scripts/test_run_guard.py",
-      "sha256": "9eb150edce94dd2d6a85a1cd98179be873f2068b1cf7f3f0561f843cd539dbc7"
+      "sha256": "03b2fd3c5b74032c33bf83f4530a8640ae8ed3ad1686fa128c907a9335b4ffd1"
     },
     {
       "path": "skill/scripts/deep/local_edits.py",
-      "sha256": "398cafc697d5e73fe711ea230ea475b89236a90ff97b37a8a582a727cb0d5c99"
+      "sha256": "841ecc7011ceec3eb74690950508b43a061b686492d04b74c67663f586577cf3"
     },
     {
       "path": "skill/scripts/deep/test_science06.py",
@@ -1523,11 +1523,11 @@
     },
     {
       "path": "skill/scripts/deep/structure.py",
-      "sha256": "95515f2f5ccbaacff1700c0d6d36488001a09157b659c722288c8a8e87e4bb37"
+      "sha256": "d821bfbf9eeabe3e256a4578e3ed0dbf85be39894045698782082b3fb49cab36"
     },
     {
       "path": "skill/scripts/deep/test_partial07.py",
-      "sha256": "d1845f0fc58d5643cdcd52bf882d72d8a6623b071d04faf2db214cbb4d942684"
+      "sha256": "30007560a67ba0075d35924458ec5d1a2136193a24e82aa7ff8e99386d1142ae"
     },
     {
       "path": "skill/scripts/deep/test_science07.py",
@@ -1695,7 +1695,7 @@
     },
     {
       "path": "skill/scripts/deep/partial_output.py",
-      "sha256": "0ba0202c0017d6f6c6be91dca6fd5c849d6dae346acd056d1508913ae0eea241"
+      "sha256": "71e8956f422f6b45de0b34e130325a9cf60b842755595e14f0c541d7aabf5bb5"
     },
     {
       "path": "skill/scripts/deep/test_citation_figure_claims.py",
@@ -1703,11 +1703,11 @@
     },
     {
       "path": "skill/scripts/deep/test_final_recovery.py",
-      "sha256": "de8193c2df0bf50f8014f418a851d79022bc33506f5e90895aa4edb5c5282e29"
+      "sha256": "f502557128407d1e0299c44d7f6343f0751a60a99f8d7971b5b7d4d234633418"
     },
     {
       "path": "skill/scripts/deep/test_generation_metric_guard.py",
-      "sha256": "0b1f8e4af41a3731eba9373df90c255f0fae0e6bcfb246a4e0236e49bd6d3389"
+      "sha256": "e7736271b1c7b5135d86f46a9760c677319a192c2fb0fa6f325fea475748dec9"
     },
     {
       "path": "skill/scripts/deep/test_last_run_numeric_claims.py",
@@ -1716,6 +1716,10 @@
     {
       "path": "skill/scripts/deep/test_partial_output.py",
       "sha256": "82b38a8b8253c6d34d75bf929d7407cd8422b107654abbb0bcf0fab290af3d1a"
+    },
+    {
+      "path": "skill/scripts/deep/test_table_repair.py",
+      "sha256": "726071ccddbffe27efddb90d167d04c483b2c33700c99a5c8bb756fabf6e358f"
     }
   ],
   "workflow": "skill/SKILL.md"

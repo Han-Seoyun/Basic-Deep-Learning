@@ -129,6 +129,7 @@ def bundle(manifest_path=None):
         if inherited['instructions'].count(policy)!=1:
             raise ValueError('Solar policy missing or duplicated in projected instructions')
         verified = {'required_figures': edits.required_figures(figures),
+                    'table_registry': checks.table_registry(facts),
                     'facts': facts, 'citations': sources, 'solar_policy':policy,
                     'solar_policy_sha256':hashlib.sha256(policy.encode()).hexdigest()}
     return {**verified, 'instructions': inherited['instructions'], 'evidence': evidence,
@@ -312,6 +313,15 @@ def solar_document(content):
 
 def build_request(b):
     final_rules = checks.instructions(b['facts'], b['citations']) if 'facts' in b else ''
+    if b.get('table_registry'):
+        keys = {key:spec['columns'] for key,spec in b['table_registry'].items()}
+        final_rules += (
+            '\n최종 표 배치 규칙. 아래 일곱 table_id를 각 한 번씩 관련 절의 tables에 넣는다. '
+            '필수 표는 {"table_id":"ID","caption":"표 N. 한국어 설명","after_paragraph":1}의 세 필드만 작성한다. '
+            'ID를 실제 키로 바꾸고 해당 절에서 설명한 문단 위치와 읽는 순서의 번호를 쓴다. '
+            '열과 행은 검산한 실험 자료에서 자동 연결한다. 해석은 인접 본문에 쓴다. '
+            'initial은 최초 선별, followup은 후속 유사체, oof는 분할별 검증이다. '
+            '추가 표만 columns와 rows를 직접 작성한다.\n' + json.dumps(keys, ensure_ascii=False))
     if b.get('required_figures'):
         final_rules += ('\n필수 그림은 각각 한 번씩 figures 배열에 넣는다. 계산 비용 문단 뒤 resource_profile, '
                         '적용 범위 문단 뒤 domain_validation을 배치하고 캡션과 해석을 모두 쓴다. '
@@ -404,7 +414,8 @@ def repair_request(b, draft, findings, attempt):
 
 def normalize(data,b):
     return structure.normalize(data,b.get('figures',[]),b.get('citations',{}),
-                               repair_figures=bool(b.get('required_figures')))
+                               repair_figures=bool(b.get('required_figures')),
+                               table_registry=b.get('table_registry'))
 
 
 def replay_document(folder,b):
@@ -455,6 +466,9 @@ def checkpoint(run, b, result, attempt, target, *, recover=False):
         data = _module('partial_output').extract(content)
         if not data:
             return
+        for sec in data['sections']:
+            sec['tables'] = [t for t in sec.get('tables', [])
+                             if 'table_id' not in t or t['table_id'] in b.get('table_registry', {})]
         data = normalize(data, b)
         if previous.is_file() and target.exists():
             saved = json.loads(previous.read_bytes())
@@ -712,7 +726,7 @@ def validated_response(b, key, run, pending=None, feedback=None):
             break
         if patch_source is not None and data is None:
             if outcome == 'patch_length':
-                request = edits.retry_truncated(request, PROFILE['repair_tokens'])
+                request = edits.retry_truncated(request, PROFILE['repair_tokens'], b.get('solar_policy', ''))
                 continue
             if outcome in ('transport_error','invalid_response','invalid_patch'):
                 if outcome == 'invalid_patch':

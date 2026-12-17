@@ -56,7 +56,11 @@ def project(records, inherited, figures):
         if item.startswith('SKILL.md\n'):
             # Only authorship rules belong in the Solar context, never host invocation steps.
             contract=solar_policy(item)
-            parts.append('FILE: SKILL.md\n'+contract+'\n')
+            start, end = '<!-- DRAFT:BEGIN -->', '<!-- DRAFT:END -->'
+            if item.count(start) != 1 or item.count(end) != 1 or item.index(start) >= item.index(end):
+                raise ValueError('Missing or ambiguous Solar draft instructions')
+            draft = item.split(start, 1)[1].split(end, 1)[0].strip()
+            parts.append('FILE: SKILL.md\n'+contract+'\n'+draft+'\n')
         elif item.split('\n',1)[0] in keep:
             parts.append('FILE: '+item.split('## JSON output constraints')[0])
     if len(parts)!=len(keep) or {p.splitlines()[0] for p in parts}!={'FILE: '+k for k in keep}:

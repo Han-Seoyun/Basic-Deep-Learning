@@ -306,24 +306,29 @@ def _check_generation_metrics(body: str, sections: list[dict[str, Any]],
             errors.append(f"과학 계약 — {method} {metric} 수치 불일치. 기준 {expected}")
 
     for sentence in re.split(r"(?<=[.!?])\s+|\n+", body):
-        labels = list(method_pattern.finditer(sentence))
-        methods = ["prior" if label.group().lower() == "prior" else "Mol2Mol" for label in labels]
-        for index, label in enumerate(labels):
-            end = labels[index+1].start() if index+1 < len(labels) else len(sentence)
-            segment = sentence[label.end():end]
-            metrics = list(metric_pattern.finditer(segment))
-            for j, metric in enumerate(metrics):
-                # Never attribute the next metric's value to the preceding label.
-                tail = segment[metric.end():metrics[j+1].start() if j+1 < len(metrics) else None]
-                values = re.findall(r"(?<![\d.])0\.\d+(?!\d)", tail)
-                if not values:
-                    continue
-                if (index == 1 and len(set(methods)) == len(methods) == 2
-                        and re.search(r"각각\s*0\.", tail) and len(values) >= 2):
-                    for name, value in zip(methods, values):
-                        compare(name, metric.lastgroup, value)
-                else:
-                    compare(methods[index], metric.lastgroup, values[0])
+        metrics = list(metric_pattern.finditer(sentence))
+        method_order = []
+        previous_metric_end = 0
+        for index, metric in enumerate(metrics):
+            next_metric_start = metrics[index + 1].start() if index + 1 < len(metrics) else len(sentence)
+            segment = sentence[previous_metric_end:next_metric_start]
+            metric_offset = metric.end() - previous_metric_end
+            values = re.findall(r"(?<![\d.])0\.\d+(?!\d)", segment[metric_offset:])
+            labels = [label for label in method_pattern.finditer(segment)
+                      if label.start() < metric_offset
+                      or re.search(r"(?<![\d.])0\.\d+(?!\d)", segment[label.end():])]
+            methods = ["prior" if label.group().lower() == "prior" else "Mol2Mol"
+                       for label in labels]
+            methods = list(dict.fromkeys(methods))
+            if methods:
+                method_order = methods
+            if values and method_order:
+                if len(method_order) == 1:
+                    compare(method_order[0], metric.lastgroup, values[0])
+                elif len(values) >= len(method_order):
+                    for method, value in zip(method_order, values):
+                        compare(method, metric.lastgroup, value)
+            previous_metric_end = metric.end()
     if registered:
         return
     for method in ("prior", "Mol2Mol"):

@@ -316,7 +316,24 @@ def record_delivery(archive, **delivery):
                     record=read(checkpoint)
                     if record.get('sha256')==delivery.get('sha256'):
                         delivery.update(partial=bool(record.get('partial')),attempt=record['attempt'])
-                except (ValueError, OSError, KeyError, AttributeError):
+                        # The last request can fail before producing any manuscript.
+                        # Attribute findings only to the exact DOCX being delivered.
+                        folder = checkpoint.parent/'attempts'/str(record['attempt'])
+                        checks = folder/'deterministic_checks.json'
+                        if checks.is_file():
+                            result = read(checks)
+                            delivery['manuscript_checks'] = {
+                                'attempt':record['attempt'], 'error_count':len(result['errors']),
+                                'warning_count':len(result.get('warnings', [])),
+                                'source':checks.relative_to(archive).as_posix(),
+                            }
+                        last = archive/'last_feedback.json'
+                        if last.is_file():
+                            feedback = read(last)
+                            delivery['last_request'] = {
+                                'attempt':feedback.get('attempt'), 'stage':feedback.get('stage')}
+                        break
+                except (ValueError, OSError, KeyError, AttributeError, TypeError):
                     continue
     # A terminal record is more important than optional state mirroring.
     save(archive/'delivery.json',delivery)

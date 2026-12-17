@@ -7,6 +7,20 @@ import workspace_space as space
 
 
 class Reservation(unittest.TestCase):
+    def test_delivered_manuscript_check_is_separate_from_patch_failure(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(app,'ROOT',Path(folder)):
+            archive = app.ROOT/'experiment/report_audit/fixture'
+            run = archive/'runs/test'
+            app.save(run/'checkpoint.json',dict(attempt=1,sha256='saved',partial=False))
+            app.save(run/'attempts/1/deterministic_checks.json',dict(errors=['A','B'],warnings=[]))
+            app.save(archive/'last_feedback.json',dict(attempt=3,stage='patch_length',errors=['limit']))
+            app.record_delivery(archive,status='pending',sha256='saved')
+            result = app.read(archive/'delivery.json')
+            self.assertEqual(result['manuscript_checks']['error_count'],2)
+            self.assertEqual(result['manuscript_checks']['attempt'],1)
+            self.assertEqual(result['last_request'],dict(attempt=3,stage='patch_length'))
+            self.assertFalse(result['approved'])
+
     def test_duplicate_and_explicit_new_request(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)

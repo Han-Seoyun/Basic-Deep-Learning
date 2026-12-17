@@ -69,6 +69,12 @@ def run():
         if (req['messages'][0]['content'].count(policy)!=1 or b['solar_policy']!=policy
                 or any(t in req['messages'][0]['content'] for t in ('UPSTAGE_API_KEY','새 에이전트 실행','변경한 지침 파일'))):
             raise ValueError('Incomplete author instructions or leaked host instructions')
+        table_ids = {'initial','followup','oof','candidates','order','ablation','controls'}
+        if (set(b.get('table_registry', {})) != table_ids
+                or 'table_id' not in req['messages'][0]['content']
+                or '최종 표 배치 규칙' not in req['messages'][-1]['content']
+                or not all('"'+key+'":' in req['messages'][-1]['content'] for key in table_ids)):
+            raise ValueError('Missing evidence table bindings in the actual Solar request')
         if not json.loads(b['evidence']).get('skill/references/experiment/target_decision.md'):
             raise ValueError('Missing relocated target decision in the Solar evidence')
         course=json.loads(b['evidence'])['experiment/source_review/course_evidence.json']

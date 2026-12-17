@@ -57,6 +57,16 @@ class GenerationMetricGuardTests(unittest.TestCase):
             self.assertFalse([err for err in self.errors(text) if "수치 불일치" in err])
         self.assertTrue(any("수치 불일치" in err for err in self.errors("prior parent_similarity 0.805")))
 
+    def test_report_08_metric_first_compact_sentence(self):
+        text = ("동일 예산 512회씩 3 seed의 평균 IntDiv는 prior 0.885, "
+                "Mol2Mol 0.327이고 모화합물 유사도는 0.127과 0.805다 [16].")
+        self.assertFalse([error for error in self.errors(text) if "수치 불일치" in error])
+
+        wrong = text.replace("0.127과 0.805", "0.805와 0.127")
+        errors = self.errors(wrong)
+        self.assertTrue(any("prior parent_similarity 수치 불일치" in error for error in errors))
+        self.assertTrue(any("Mol2Mol parent_similarity 수치 불일치" in error for error in errors))
+
     def test_compact_respective_values_preserve_model_attribution(self):
         correct = self.errors("prior와 Mol2Mol의 IntDiv는 각각 0.885와 0.327이다.")
         self.assertFalse(any("IntDiv 수치 불일치" in error for error in correct))

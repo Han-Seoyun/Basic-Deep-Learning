@@ -169,6 +169,11 @@ def _complete_item(node: _Node, kind: str) -> dict | None:
             or not isinstance(after.value, int) or isinstance(after.value, bool)):
         return None
     if kind == "tables":
+        if "table_id" in source and "columns" not in source and "rows" not in source:
+            key = _complete_string(source["table_id"])
+            if not key:
+                return None
+            return {"caption": caption, "table_id": key, "after_paragraph": after.value}
         columns = [_complete_string(item) for item in _sequence(source.get("columns"))]
         rows = []
         for row in _sequence(source.get("rows")):
