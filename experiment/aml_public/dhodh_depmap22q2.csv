@@ -1,0 +1,1087 @@
+depmap_id,cell_line_name,gene,gene_name,entrez_id,dependency,comparison_group,lineage,primary_disease,subtype_disease
+ACH-000001,NIH:OVCAR-3,DHODH (1723),DHODH,1723,-0.2255184790168775,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000004,HEL,DHODH (1723),DHODH,1723,-1.4095421409769746,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M6 (Erythroleukemia)"
+ACH-000005,HEL 92.1.7,DHODH (1723),DHODH,1723,-0.8094905746220733,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M6 (Erythroleukemia)"
+ACH-000007,LS513,DHODH (1723),DHODH,1723,-0.5786194060463004,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000009,C2BBe1,DHODH (1723),DHODH,1723,-0.2033842668194983,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000011,253J,DHODH (1723),DHODH,1723,-0.4568889499482814,non_blood,urinary_tract,Bladder Cancer,Carcinoma
+ACH-000012,HCC827,DHODH (1723),DHODH,1723,-0.2572521922125213,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000013,ONCO-DG-1,DHODH (1723),DHODH,1723,-0.1271472675735449,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000014,Hs 294T,DHODH (1723),DHODH,1723,-0.2157618901886301,non_blood,skin,Skin Cancer,Melanoma
+ACH-000015,NCI-H1581,DHODH (1723),DHODH,1723,-0.24397014005218,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Large Cell Carcinoma"
+ACH-000017,SK-BR-3,DHODH (1723),DHODH,1723,-0.5885875193227333,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000018,T24,DHODH (1723),DHODH,1723,-0.3866032099614895,non_blood,urinary_tract,Bladder Cancer,Carcinoma
+ACH-000019,MCF7,DHODH (1723),DHODH,1723,-0.6156965083783629,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000021,NCI-H1693,DHODH (1723),DHODH,1723,-0.1039379743805094,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000022,PA-TU-8988S,DHODH (1723),DHODH,1723,-0.2751984925860893,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000023,PA-TU-8988T,DHODH (1723),DHODH,1723,-0.2053393008821217,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000024,OPM-2,DHODH (1723),DHODH,1723,-0.6552038109564229,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000025,CH-157MN,DHODH (1723),DHODH,1723,-0.1240419852519899,non_blood,central_nervous_system,Brain Cancer,Meningioma
+ACH-000028,KPL-1,DHODH (1723),DHODH,1723,-0.6932417705239047,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000029,HCC-827-GR5,DHODH (1723),DHODH,1723,-0.3446084496109153,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000030,PC-14,DHODH (1723),DHODH,1723,-0.7881676496751682,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000035,NCI-H1650,DHODH (1723),DHODH,1723,-0.1990160562204154,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000036,U343,DHODH (1723),DHODH,1723,-0.1511876807024084,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000037,S-117,DHODH (1723),DHODH,1723,-0.3446486494918963,non_blood,soft_tissue,Sarcoma,Thyroid Sarcoma
+ACH-000039,SK-N-MC,DHODH (1723),DHODH,1723,-0.2372308758432653,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-000040,U-118 MG,DHODH (1723),DHODH,1723,-0.2107524506766674,non_blood,central_nervous_system,Brain Cancer,Glioma
+ACH-000041,RD-ES,DHODH (1723),DHODH,1723,-0.2280700944494005,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-000042,Panc 02.03,DHODH (1723),DHODH,1723,-0.3608522436525689,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000045,MV4;11,DHODH (1723),DHODH,1723,-0.6053145955939828,AML,blood,Leukemia,Acute Myelogenous Leukemia (AML)
+ACH-000047,GCIY,DHODH (1723),DHODH,1723,-0.4842431121232333,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000048,TOV-112D,DHODH (1723),DHODH,1723,-0.1116192638057399,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, endometrioid"
+ACH-000052,A-673,DHODH (1723),DHODH,1723,-0.2589718770095802,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-000053,KARPAS-299,DHODH (1723),DHODH,1723,-0.4444476103940216,other_blood,lymphocyte,Lymphoma,"T-cell, Non-Hodgkins, Anaplastic Large Cell (ALCL)"
+ACH-000054,HT-1080,DHODH (1723),DHODH,1723,-0.1198364138350696,non_blood,soft_tissue,Sarcoma,Fibrosarcoma
+ACH-000055,D283 Med,DHODH (1723),DHODH,1723,-0.4631362468568139,non_blood,central_nervous_system,Brain Cancer,Medulloblastoma
+ACH-000060,Panc 10.05,DHODH (1723),DHODH,1723,-0.2026768689775832,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000067,Hs 683,DHODH (1723),DHODH,1723,-0.2795257862554503,non_blood,central_nervous_system,Brain Cancer,Oligodendroglioma
+ACH-000070,697,DHODH (1723),DHODH,1723,-1.19590648747699,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), B-cell"
+ACH-000074,KU812,DHODH (1723),DHODH,1723,-0.6498962640708894,other_blood,blood,Leukemia,"Chronic Myelogenous Leukemia (CML), blast crisis"
+ACH-000075,U-87 MG,DHODH (1723),DHODH,1723,-0.1101652152281033,non_blood,central_nervous_system,Brain Cancer,Astrocytoma
+ACH-000076,NCO2,DHODH (1723),DHODH,1723,-0.6717800651520001,other_blood,blood,Leukemia,Chronic Myelogenous Leukemia (CML)
+ACH-000077,MJ,DHODH (1723),DHODH,1723,-0.2979066981947625,other_blood,lymphocyte,Lymphoma,"T-cell, Non-Hodgkins, Cutaneous"
+ACH-000078,MHH-NB-11,DHODH (1723),DHODH,1723,-0.2960101833106192,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-000082,"G-292, clone A141B1",DHODH (1723),DHODH,1723,-0.0806621399134114,non_blood,bone,Bone Cancer,Osteosarcoma
+ACH-000085,T3M-4,DHODH (1723),DHODH,1723,-0.3000496731937645,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000086,ACC-MESO-1,DHODH (1723),DHODH,1723,-0.1372142785460235,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-000087,SK-ES-1,DHODH (1723),DHODH,1723,-0.0493832543560248,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-000092,NCI-H2452,DHODH (1723),DHODH,1723,-0.089663074932831,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-000093,Panc 05.04,DHODH (1723),DHODH,1723,-0.262193272765455,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000094,HPAF-II,DHODH (1723),DHODH,1723,-0.2364216819394636,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000095,D341,DHODH (1723),DHODH,1723,-0.2359791246883495,non_blood,central_nervous_system,Brain Cancer,Medulloblastoma
+ACH-000096,G-401,DHODH (1723),DHODH,1723,-0.2501143962364505,non_blood,kidney,Rhabdoid,Malignant Rhabdoid Tumor
+ACH-000097,ZR-75-1,DHODH (1723),DHODH,1723,-0.7957332307269167,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000098,GAMG,DHODH (1723),DHODH,1723,-0.2015932112997888,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000099,SIMA,DHODH (1723),DHODH,1723,-0.2680727443535994,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-000101,KE-37,DHODH (1723),DHODH,1723,-0.7853112139087484,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), T-cell"
+ACH-000103,Caov-4,DHODH (1723),DHODH,1723,0.0341120467783869,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000108,KP-3,DHODH (1723),DHODH,1723,-0.3982973157746693,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenosquamous Carcinoma, exocrine"
+ACH-000111,HCC1187,DHODH (1723),DHODH,1723,-0.1885659665626428,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000113,OCI-AML2,DHODH (1723),DHODH,1723,-0.6466858581958599,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M4 (Myelomonocytic)"
+ACH-000114,SU.86.86,DHODH (1723),DHODH,1723,-0.173003774983394,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000115,VCaP,DHODH (1723),DHODH,1723,-0.2321938478301393,non_blood,prostate,Prostate Cancer,Adenocarcinoma
+ACH-000116,OAW28,DHODH (1723),DHODH,1723,0.01962314847449,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000118,HUP-T3,DHODH (1723),DHODH,1723,-0.0715483575258329,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000120,CHP-212,DHODH (1723),DHODH,1723,-0.3871757588561378,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-000123,COV434,DHODH (1723),DHODH,1723,-0.1532372395338236,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, endometrioid"
+ACH-000124,OCI-LY-19,DHODH (1723),DHODH,1723,-1.1643121364464042,other_blood,lymphocyte,Lymphoma,Diffuse Large B-cell Lymphoma (DLBCL)
+ACH-000127,SLR 20,DHODH (1723),DHODH,1723,-0.4439009804013936,non_blood,urinary_tract,Bladder Cancer,Carcinoma
+ACH-000128,LN-319,DHODH (1723),DHODH,1723,-0.207128957704219,non_blood,central_nervous_system,Brain Cancer,Astrocytoma
+ACH-000132,JHOS-2,DHODH (1723),DHODH,1723,-0.1523650949254491,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000133,Hs 729,DHODH (1723),DHODH,1723,-0.2084351709582037,excluded,soft_tissue,Unknown,Soft tissue
+ACH-000137,8-MG-BA,DHODH (1723),DHODH,1723,-0.4258243203325476,non_blood,central_nervous_system,Brain Cancer,Astrocytoma
+ACH-000138,CFPAC-1,DHODH (1723),DHODH,1723,-0.3589551696619343,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000139,Panc 03.27,DHODH (1723),DHODH,1723,-0.6437368537011648,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000141,SNU-308,DHODH (1723),DHODH,1723,-0.2620319636458313,non_blood,bile_duct,Gallbladder Cancer,Adenocarcinoma
+ACH-000142,CAL-29,DHODH (1723),DHODH,1723,-0.1969586145967772,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-000143,,DHODH (1723),DHODH,1723,-0.3758173492304124,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), unspecified"
+ACH-000144,RERF-GC-1B,DHODH (1723),DHODH,1723,0.0378096222978069,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000145,SK-LMS-1,DHODH (1723),DHODH,1723,-0.1211130217481425,non_blood,soft_tissue,Sarcoma,Leiomyosarcoma
+ACH-000146,THP-1,DHODH (1723),DHODH,1723,-0.392520938213254,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M5 (Eosinophilic/Monocytic)"
+ACH-000147,T-47D,DHODH (1723),DHODH,1723,-0.3344542415215461,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000148,Hs 578T,DHODH (1723),DHODH,1723,-0.2633030151869212,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000149,SK-N-SH,DHODH (1723),DHODH,1723,0.0433710102553086,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-000150,HCC2935,DHODH (1723),DHODH,1723,-0.1461211814540021,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000151,JM1,DHODH (1723),DHODH,1723,-0.6650264964052661,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), B-cell"
+ACH-000152,M059K,DHODH (1723),DHODH,1723,-0.21139879835529,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000153,NCI-H2052,DHODH (1723),DHODH,1723,-0.215959098130901,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-000155,SW 1990,DHODH (1723),DHODH,1723,-0.5245640123469426,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000159,OS-RC-2,DHODH (1723),DHODH,1723,-0.2684030860688669,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-000160,BT-12,DHODH (1723),DHODH,1723,-0.0855047673879066,non_blood,soft_tissue,Rhabdoid,Atypical Teratoid Rhabdoid Tumor (ATRT)
+ACH-000161,COR-L105,DHODH (1723),DHODH,1723,-0.3625619248972695,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000163,SW579,DHODH (1723),DHODH,1723,-0.0038260027075653,non_blood,thyroid,Thyroid Cancer,Squamous Cell Carcinoma
+ACH-000164,PANC-1,DHODH (1723),DHODH,1723,-0.0321450473263817,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000167,KE-97,DHODH (1723),DHODH,1723,-0.8488675998931747,other_blood,plasma_cell,Myeloma,Myeloma
+ACH-000168,NOMO-1,DHODH (1723),DHODH,1723,-0.7432085944607212,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M5 (Eosinophilic/Monocytic)"
+ACH-000169,RD,DHODH (1723),DHODH,1723,-0.3827612509362453,non_blood,soft_tissue,Sarcoma,"Rhabdomyosarcoma, embryonal"
+ACH-000172,TM-87,DHODH (1723),DHODH,1723,-0.5506401673596104,non_blood,soft_tissue,Rhabdoid,Malignant Rhabdoid Tumor
+ACH-000174,CAL-62,DHODH (1723),DHODH,1723,-0.2989367581964783,non_blood,thyroid,Thyroid Cancer,"Carcinoma, anaplastic"
+ACH-000176,LOU-NH91,DHODH (1723),DHODH,1723,0.0712366425567457,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000178,Hs 766T,DHODH (1723),DHODH,1723,-0.4196210102694531,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000181,SCC-9,DHODH (1723),DHODH,1723,-0.3834932087283134,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-000182,SNU-869,DHODH (1723),DHODH,1723,-0.5142558846968068,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, extrahepatic"
+ACH-000183,L-363,DHODH (1723),DHODH,1723,-1.0734405004129055,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000187,COR-L311,DHODH (1723),DHODH,1723,-0.3228536190276807,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000188,SCC-25,DHODH (1723),DHODH,1723,-0.3129652281931248,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-000189,RCC10RGB,DHODH (1723),DHODH,1723,-0.1839683777714293,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-000190,HD-MY-Z,DHODH (1723),DHODH,1723,-0.1698378590297765,excluded,unknown,Unknown,Acute Myeloid Leukemia
+ACH-000191,BHT-101,DHODH (1723),DHODH,1723,-0.1103516016734465,non_blood,thyroid,Thyroid Cancer,"Carcinoma, papillary"
+ACH-000192,MFE-280,DHODH (1723),DHODH,1723,-0.1782740601813819,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000195,Set-2,DHODH (1723),DHODH,1723,-0.6209039368056508,AML,blood,Leukemia,Acute Myelogenous Leukemia (AML)
+ACH-000198,EOL-1,DHODH (1723),DHODH,1723,-0.8308772050235416,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M5 (Eosinophilic/Monocytic)"
+ACH-000200,NMC-G1,DHODH (1723),DHODH,1723,-0.3473865565246813,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000202,COLO-320,DHODH (1723),DHODH,1723,-0.5007391193943724,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000204,LP-1,DHODH (1723),DHODH,1723,-0.6481340335897392,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000206,,DHODH (1723),DHODH,1723,-0.4630599131873971,other_blood,lymphocyte,Lymphoma,ATL
+ACH-000207,Detroit 562,DHODH (1723),DHODH,1723,-0.3205694478721245,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, pharynx"
+ACH-000209,SNU-1079,DHODH (1723),DHODH,1723,-0.2682082559895543,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-000211,Daoy,DHODH (1723),DHODH,1723,-0.1048048146270366,non_blood,central_nervous_system,Brain Cancer,Medulloblastoma
+ACH-000212,CAL-120,DHODH (1723),DHODH,1723,-0.7082827393514379,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000213,HUP-T4,DHODH (1723),DHODH,1723,-0.2689357309010377,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000215,LN382,DHODH (1723),DHODH,1723,0.0195265841891875,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000216,JH-EsoAd1,DHODH (1723),DHODH,1723,-0.4065045384963873,non_blood,esophagus,Esophageal Cancer,Adenocarcinoma
+ACH-000217,JHH-6,DHODH (1723),DHODH,1723,-1.0458384119910071,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000219,A-375,DHODH (1723),DHODH,1723,-0.8837827200285451,non_blood,skin,Skin Cancer,Melanoma
+ACH-000221,SNU-398,DHODH (1723),DHODH,1723,-0.3889734871341008,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000222,AsPC-1,DHODH (1723),DHODH,1723,-0.2692964106359535,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000223,HCC1937,DHODH (1723),DHODH,1723,-0.2411910166520783,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000226,SUP-M2,DHODH (1723),DHODH,1723,-1.1196657971750017,other_blood,lymphocyte,Lymphoma,"T-cell, Non-Hodgkins, Anaplastic Large Cell (ALCL)"
+ACH-000227,KP-N-YN,DHODH (1723),DHODH,1723,-0.4573190515037364,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-000228,BICR 31,DHODH (1723),DHODH,1723,-0.1618095181818586,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-000231,KALS-1,DHODH (1723),DHODH,1723,-0.0021527976200933,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000232,U-251 MG,DHODH (1723),DHODH,1723,-0.1747463893496458,non_blood,central_nervous_system,Brain Cancer,Astrocytoma
+ACH-000233,DEL,DHODH (1723),DHODH,1723,-0.7612730328933386,other_blood,lymphocyte,Lymphoma,"T-cell, Non-Hodgkins, Anaplastic Large Cell (ALCL)"
+ACH-000234,Caki-2,DHODH (1723),DHODH,1723,-0.1993572649015369,non_blood,kidney,Kidney Cancer,"Renal Carcinoma, clear cell"
+ACH-000235,Panc 04.03,DHODH (1723),DHODH,1723,-0.748552788849978,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000237,JHOM-1,DHODH (1723),DHODH,1723,-0.3573073166086241,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, mucinous"
+ACH-000238,SCC-4,DHODH (1723),DHODH,1723,-0.1108725409283344,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-000243,DAN-G,DHODH (1723),DHODH,1723,-0.1747618814121836,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000244,DK-MG,DHODH (1723),DHODH,1723,-0.1504897301449368,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000246,SLR 23,DHODH (1723),DHODH,1723,-0.027799932059183,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-000247,OCUM-1,DHODH (1723),DHODH,1723,-0.6843321129380393,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000248,AU565,DHODH (1723),DHODH,1723,-0.4729225479267286,non_blood,breast,Breast Cancer,Adenocarcinoma
+ACH-000249,CL-11,DHODH (1723),DHODH,1723,-0.6755943066414508,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000250,KMRC-20,DHODH (1723),DHODH,1723,-0.1638678153473367,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-000251,,DHODH (1723),DHODH,1723,-0.4426968836411454,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), unspecified"
+ACH-000252,LS1034,DHODH (1723),DHODH,1723,-0.4602787435336674,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000253,COLO 201,DHODH (1723),DHODH,1723,-0.7448536484964037,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000255,LMSU,DHODH (1723),DHODH,1723,-0.1166708819537287,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000256,COV318,DHODH (1723),DHODH,1723,-0.3191356587996366,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000257,COR-L279,DHODH (1723),DHODH,1723,-0.4001147884129986,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000258,Du4475,DHODH (1723),DHODH,1723,-0.395109673282751,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000259,KELLY,DHODH (1723),DHODH,1723,-0.0718766202454997,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-000260,SK-N-AS,DHODH (1723),DHODH,1723,-0.2313009098249747,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-000261,RERF-LC-AI,DHODH (1723),DHODH,1723,-0.1150788719208221,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000262,UOK101,DHODH (1723),DHODH,1723,-0.2710672329284457,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-000263,KASUMI-1,DHODH (1723),DHODH,1723,-0.4144769180667057,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M2 (Myeloblastic)"
+ACH-000264,Calu-6,DHODH (1723),DHODH,1723,-0.132461210776541,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), unspecified"
+ACH-000265,KP4,DHODH (1723),DHODH,1723,-0.2439423307529367,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000266,SNU-213,DHODH (1723),DHODH,1723,-0.2482335010905916,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000269,AM-38,DHODH (1723),DHODH,1723,0.04613197751924,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000271,SU-DHL-10,DHODH (1723),DHODH,1723,-1.3760089589486082,other_blood,lymphocyte,Lymphoma,Diffuse Large B-cell Lymphoma (DLBCL)
+ACH-000272,SLR 24,DHODH (1723),DHODH,1723,-0.3191800105329526,non_blood,kidney,Kidney Cancer,"Renal Carcinoma, clear cell"
+ACH-000273,SF539,DHODH (1723),DHODH,1723,-0.4144243201767678,non_blood,central_nervous_system,Brain Cancer,Glioma
+ACH-000274,Hs 852.T,DHODH (1723),DHODH,1723,-0.1305869585880302,non_blood,skin,Skin Cancer,Melanoma
+ACH-000276,HCC38,DHODH (1723),DHODH,1723,0.0283119752695642,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000277,HCC1419,DHODH (1723),DHODH,1723,-0.3999141866539696,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000278,COV362,DHODH (1723),DHODH,1723,-0.1454843183010722,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000279,EWS502,DHODH (1723),DHODH,1723,-0.9086722529513068,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-000280,SNU-840,DHODH (1723),DHODH,1723,-0.4838832492720261,non_blood,ovary,Ovarian Cancer,"Carcinoma, brenner"
+ACH-000281,KP-2,DHODH (1723),DHODH,1723,-0.3898913740214728,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000282,NCI-H1755,DHODH (1723),DHODH,1723,-0.2088933280020866,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000286,SNU-1033,DHODH (1723),DHODH,1723,-0.247718270591945,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000288,BT-549,DHODH (1723),DHODH,1723,-0.1803030860455849,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000290,NCI-H209,DHODH (1723),DHODH,1723,-0.5098746851118152,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000291,OV-90,DHODH (1723),DHODH,1723,-0.1087492175830387,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000292,NCI-H841,DHODH (1723),DHODH,1723,-0.4134558490730535,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000293,KLE,DHODH (1723),DHODH,1723,-0.3106352909647572,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000294,NB-4,DHODH (1723),DHODH,1723,-0.460593827954724,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M3 (Promyelocytic)"
+ACH-000295,EM-2,DHODH (1723),DHODH,1723,-0.7826873265891889,other_blood,blood,Leukemia,"Chronic Myelogenous Leukemia (CML), blast crisis"
+ACH-000296,OUMS-23,DHODH (1723),DHODH,1723,-0.2138051214901292,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000302,SNU-1077,DHODH (1723),DHODH,1723,-0.0095246124201076,non_blood,uterus,Endometrial/Uterine Cancer,Mullerian Carcinoma
+ACH-000303,SNU-5,DHODH (1723),DHODH,1723,-0.3646759788451757,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000304,WM-115,DHODH (1723),DHODH,1723,-0.274556545228144,non_blood,skin,Skin Cancer,Melanoma
+ACH-000305,EC-GI-10,DHODH (1723),DHODH,1723,-0.1512618632635575,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000307,PK-1,DHODH (1723),DHODH,1723,-0.6512712222878376,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000308,EFO-21,DHODH (1723),DHODH,1723,-0.1378703318574853,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, clear cell"
+ACH-000310,IMR-32,DHODH (1723),DHODH,1723,-0.0781182388968838,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-000311,NCI-H2122,DHODH (1723),DHODH,1723,-0.4560923242164922,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000312,SK-N-BE(2),DHODH (1723),DHODH,1723,-0.3484748503128069,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-000313,KMRC-3,DHODH (1723),DHODH,1723,-0.0536126643821531,non_blood,kidney,Kidney Cancer,"Renal Carcinoma, clear cell"
+ACH-000315,KARPAS-422,DHODH (1723),DHODH,1723,-0.949434869811211,other_blood,lymphocyte,Lymphoma,Diffuse Large B-cell Lymphoma (DLBCL)
+ACH-000316,SNU-886,DHODH (1723),DHODH,1723,-0.2174544965557373,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000317,TUHR14TKB,DHODH (1723),DHODH,1723,-0.2405122692327539,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-000318,TE-10,DHODH (1723),DHODH,1723,-0.2523060525893605,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000319,MPP 89,DHODH (1723),DHODH,1723,-0.2568607823006315,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-000320,PSN1,DHODH (1723),DHODH,1723,-0.4117851977752223,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000322,HT-144,DHODH (1723),DHODH,1723,-0.3011568007410111,non_blood,skin,Skin Cancer,Melanoma
+ACH-000323,42-MG-BA,DHODH (1723),DHODH,1723,-0.106393456140925,non_blood,central_nervous_system,Brain Cancer,Astrocytoma
+ACH-000324,JHOC-5,DHODH (1723),DHODH,1723,-0.314892497009796,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, clear cell"
+ACH-000325,SNU-620,DHODH (1723),DHODH,1723,-1.04720450720195,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000326,JURL-MK1,DHODH (1723),DHODH,1723,-0.9238971083504668,other_blood,blood,Leukemia,"Chronic Myelogenous Leukemia (CML), blast crisis"
+ACH-000329,CCF-STTG1,DHODH (1723),DHODH,1723,-0.2203392977004563,non_blood,central_nervous_system,Brain Cancer,Astrocytoma
+ACH-000330,EFM-19,DHODH (1723),DHODH,1723,-0.5135689338854623,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000331,IST-MES2,DHODH (1723),DHODH,1723,-0.1160849125350643,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-000332,YAPC,DHODH (1723),DHODH,1723,-0.0072132697149395,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000334,DB,DHODH (1723),DHODH,1723,-0.3873608227895999,other_blood,lymphocyte,Lymphoma,Diffuse Large B-cell Lymphoma (DLBCL)
+ACH-000335,MSTO-211H,DHODH (1723),DHODH,1723,-0.3732534090481566,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-000336,OCI-AML3,DHODH (1723),DHODH,1723,-0.5092920030742125,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M4 (Myelomonocytic)"
+ACH-000337,NCI-H3122,DHODH (1723),DHODH,1723,-0.6934971873977042,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000339,,DHODH (1723),DHODH,1723,-1.0752387438535629,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000341,SK-N-FI,DHODH (1723),DHODH,1723,-0.3790157918559425,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-000343,NCI-H522,DHODH (1723),DHODH,1723,-0.1587225396530686,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000344,SNU-668,DHODH (1723),DHODH,1723,-0.2194623766269141,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000346,JVM-3,DHODH (1723),DHODH,1723,-0.8937586641020134,other_blood,blood,Leukemia,"Chronic Lymphoblastic Leukemia (CLL), B-cell"
+ACH-000348,RPMI-7951,DHODH (1723),DHODH,1723,-0.1390071686113866,non_blood,skin,Skin Cancer,Melanoma
+ACH-000350,COLO-678,DHODH (1723),DHODH,1723,-0.2955364889901588,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000352,HCC1428,DHODH (1723),DHODH,1723,-0.3379450711145774,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000354,Capan-1,DHODH (1723),DHODH,1723,-0.2447601154293124,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000355,NCI-H82,DHODH (1723),DHODH,1723,-0.1229161080567922,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000356,MKN-45,DHODH (1723),DHODH,1723,-0.649071205528807,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000359,MG-63,DHODH (1723),DHODH,1723,-0.1075900523974814,non_blood,bone,Bone Cancer,Osteosarcoma
+ACH-000361,SK-HEP-1,DHODH (1723),DHODH,1723,-0.2311764641856003,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000362,MOLM-13,DHODH (1723),DHODH,1723,-0.7667405245613911,AML,blood,Leukemia,Acute Myelogenous Leukemia (AML)
+ACH-000363,SK-MM-2,DHODH (1723),DHODH,1723,-0.7748296323650539,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000364,U-2 OS,DHODH (1723),DHODH,1723,0.0352203981211056,non_blood,bone,Bone Cancer,Osteosarcoma
+ACH-000365,SU-DHL-4,DHODH (1723),DHODH,1723,-0.6976963481368279,other_blood,lymphocyte,Lymphoma,Diffuse Large B-cell Lymphoma (DLBCL)
+ACH-000366,SK-N-DZ,DHODH (1723),DHODH,1723,-0.6782935179778213,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-000367,NCI-H226,DHODH (1723),DHODH,1723,-0.2172807475534464,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000368,SNU-1105,DHODH (1723),DHODH,1723,-0.3234236152643806,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000370,SNU-626,DHODH (1723),DHODH,1723,-0.4538936687874327,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000371,RL,DHODH (1723),DHODH,1723,-0.7069830796057037,other_blood,lymphocyte,Lymphoma,"B-cell, Non-Hodgkins"
+ACH-000374,HCC1143,DHODH (1723),DHODH,1723,-0.0839639649339382,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000375,G-402,DHODH (1723),DHODH,1723,-0.7706448833871287,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-000376,SF-295,DHODH (1723),DHODH,1723,-0.1193745573960253,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000377,SNU-478,DHODH (1723),DHODH,1723,-0.6059327013893623,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, extrahepatic"
+ACH-000378,NCI-H647,DHODH (1723),DHODH,1723,-0.3890935853987263,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenosquamous Carcinoma"
+ACH-000381,T84,DHODH (1723),DHODH,1723,-0.6540379504490751,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000383,OE33,DHODH (1723),DHODH,1723,-0.8339152188845793,non_blood,esophagus,Esophageal Cancer,Adenocarcinoma
+ACH-000385,SK-RC-20,DHODH (1723),DHODH,1723,-0.3464356928171273,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-000387,TF-1,DHODH (1723),DHODH,1723,-1.0516457505217538,AML,blood,Leukemia,Acute Myelogenous Leukemia (AML)
+ACH-000389,H4,DHODH (1723),DHODH,1723,-0.2749739802021485,non_blood,central_nervous_system,Brain Cancer,Glioma
+ACH-000390,LUDLU-1,DHODH (1723),DHODH,1723,-0.4455098768774668,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000391,MHH-ES-1,DHODH (1723),DHODH,1723,-0.2258788415318901,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-000393,HLF,DHODH (1723),DHODH,1723,-0.2070378860628405,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000395,NCI-H520,DHODH (1723),DHODH,1723,-0.4351309799326778,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000397,TEN,DHODH (1723),DHODH,1723,-0.0805930824538899,non_blood,uterus,Endometrial/Uterine Cancer,Clear Cell Carcinoma
+ACH-000398,RI-1,DHODH (1723),DHODH,1723,-0.8772402930143491,other_blood,lymphocyte,Lymphoma,"B-cell, Non-Hodgkins"
+ACH-000401,COLO-800,DHODH (1723),DHODH,1723,-0.7696210755438094,non_blood,skin,Skin Cancer,Melanoma
+ACH-000402,BL-70,DHODH (1723),DHODH,1723,-0.6709209376811492,other_blood,lymphocyte,Lymphoma,"B-cell, Non-Hodgkins, Burkitts"
+ACH-000403,NCI-H747,DHODH (1723),DHODH,1723,-0.2401779196683437,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000404,K029AX,DHODH (1723),DHODH,1723,-0.2737487456614755,non_blood,skin,Skin Cancer,Melanoma
+ACH-000405,MEC-1,DHODH (1723),DHODH,1723,-0.4197370243419972,other_blood,blood,Leukemia,"Chronic Lymphoblastic Leukemia (CLL), B-cell"
+ACH-000406,U-937,DHODH (1723),DHODH,1723,-0.9879363699648578,AML,blood,Leukemia,Acute Myelogenous Leukemia (AML)
+ACH-000407,SNU-685,DHODH (1723),DHODH,1723,-0.1632811634724431,non_blood,uterus,Endometrial/Uterine Cancer,Malignant Mixed Mullerian Tumor (MMMT)
+ACH-000408,TE-5,DHODH (1723),DHODH,1723,-0.4576549686806607,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000410,Saos-2,DHODH (1723),DHODH,1723,-0.1408367948244649,non_blood,bone,Bone Cancer,Osteosarcoma
+ACH-000411,769-P,DHODH (1723),DHODH,1723,-0.4149684800776889,non_blood,kidney,Kidney Cancer,"Renal Carcinoma, clear cell"
+ACH-000414,NCI-H1944,DHODH (1723),DHODH,1723,-0.2887228107388052,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000415,BICR 6,DHODH (1723),DHODH,1723,-0.0876104373457566,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-000416,NCI-H838,DHODH (1723),DHODH,1723,-1.000790390562587,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000417,Panc 08.13,DHODH (1723),DHODH,1723,-0.1521025264870588,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000420,SNU-449,DHODH (1723),DHODH,1723,-0.21232721865718,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000421,SW837,DHODH (1723),DHODH,1723,-0.3906146517061471,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000422,SNU-475,DHODH (1723),DHODH,1723,-0.1560795225598676,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000424,TC-71,DHODH (1723),DHODH,1723,-0.3351458745234488,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-000425,UACC-62,DHODH (1723),DHODH,1723,-0.4446393615081965,non_blood,skin,Skin Cancer,Melanoma
+ACH-000426,KMS-20,DHODH (1723),DHODH,1723,-0.4897591847961327,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000427,NCI-N87,DHODH (1723),DHODH,1723,-0.2877224900727076,non_blood,gastric,Gastric Cancer,"Adenocarcinoma, tubular"
+ACH-000430,TYK-nu,DHODH (1723),DHODH,1723,-0.1399145391807273,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000431,NCI-H1694,DHODH (1723),DHODH,1723,-0.435130765765203,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000433,Caki-1,DHODH (1723),DHODH,1723,-0.524346938749052,non_blood,kidney,Kidney Cancer,"Renal Carcinoma, clear cell"
+ACH-000434,NCI-H1915,DHODH (1723),DHODH,1723,-0.2786722817717043,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Large Cell Carcinoma"
+ACH-000435,EFE-184,DHODH (1723),DHODH,1723,-0.6228023285886874,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000436,OCI-My7,DHODH (1723),DHODH,1723,-0.6223473042285297,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000437,SW 1088,DHODH (1723),DHODH,1723,-0.1456387820074204,non_blood,central_nervous_system,Brain Cancer,Astrocytoma
+ACH-000438,,DHODH (1723),DHODH,1723,-0.2220259730508139,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Large Cell Carcinoma"
+ACH-000441,SH-4,DHODH (1723),DHODH,1723,-0.0708198623959087,non_blood,skin,Skin Cancer,Melanoma
+ACH-000442,RERF-LC-Sq1,DHODH (1723),DHODH,1723,-0.1495825634498981,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000444,LU99,DHODH (1723),DHODH,1723,-0.1398050999903946,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Large Cell Carcinoma"
+ACH-000445,KNS-60,DHODH (1723),DHODH,1723,-0.1728622828765383,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000448,NCI-H1666,DHODH (1723),DHODH,1723,-0.4153743916231979,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000450,MEL-HO,DHODH (1723),DHODH,1723,-0.2559222655382531,non_blood,skin,Skin Cancer,Melanoma
+ACH-000452,TE-8,DHODH (1723),DHODH,1723,-0.2834836770700641,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000454,HCC-95,DHODH (1723),DHODH,1723,-0.5465504698723974,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000455,LN-428,DHODH (1723),DHODH,1723,-0.1262699513385684,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000456,B-CPAP,DHODH (1723),DHODH,1723,-0.1598240160922403,non_blood,thyroid,Thyroid Cancer,"Carcinoma, papillary"
+ACH-000458,CJM,DHODH (1723),DHODH,1723,-0.2847048731510707,non_blood,skin,Skin Cancer,Melanoma
+ACH-000459,TUHR10TKB,DHODH (1723),DHODH,1723,-0.3021990749796849,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-000460,SNU-8,DHODH (1723),DHODH,1723,-0.7414534532305372,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000461,SNU-1196,DHODH (1723),DHODH,1723,-0.4774378233406644,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, extrahepatic"
+ACH-000463,NCI-H460,DHODH (1723),DHODH,1723,-0.3988927680940913,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Large Cell Carcinoma"
+ACH-000464,CAS-1,DHODH (1723),DHODH,1723,-0.2652196339505646,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000466,SNU-216,DHODH (1723),DHODH,1723,-0.3211976800506476,non_blood,gastric,Gastric Cancer,"Adenocarcinoma, tubular"
+ACH-000467,HCC-56,DHODH (1723),DHODH,1723,-0.5016605440046777,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000468,PK-45H,DHODH (1723),DHODH,1723,-0.3093372907970214,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000469,YH-13,DHODH (1723),DHODH,1723,-0.1789570104747206,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000470,SW1463,DHODH (1723),DHODH,1723,-0.4678648395486208,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000471,Li-7,DHODH (1723),DHODH,1723,-0.1516248262134046,non_blood,liver,Liver Cancer,
+ACH-000472,HSC-2,DHODH (1723),DHODH,1723,-0.23916855096058,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-000473,RT-112,DHODH (1723),DHODH,1723,-0.314267079184359,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-000475,huH-1,DHODH (1723),DHODH,1723,-0.3212110424090048,non_blood,liver,Liver Cancer,"Hepatocellular Carcinoma, HBs-antigen carrier"
+ACH-000476,JHH-4,DHODH (1723),DHODH,1723,-0.1451476369853829,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000477,Malme-3M,DHODH (1723),DHODH,1723,-0.317709381568926,non_blood,skin,Skin Cancer,Melanoma
+ACH-000478,SNU-387,DHODH (1723),DHODH,1723,-0.0862093667935746,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000480,HuH-7,DHODH (1723),DHODH,1723,-0.2401048454806765,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000481,NCI-H2170,DHODH (1723),DHODH,1723,-0.3769902595152767,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000483,SNU-182,DHODH (1723),DHODH,1723,-0.1931991397960709,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000484,VMRC-RCW,DHODH (1723),DHODH,1723,-0.3409312411207721,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-000485,GSU,DHODH (1723),DHODH,1723,-0.6085298098785501,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000486,KU-19-19,DHODH (1723),DHODH,1723,-0.2515902473033782,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-000487,F-36P,DHODH (1723),DHODH,1723,-1.2396500915187876,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M6 (Erythroleukemia)"
+ACH-000488,TE-11,DHODH (1723),DHODH,1723,-0.0777957939420019,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000489,SW1116,DHODH (1723),DHODH,1723,-0.375573512586958,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000490,SF767,DHODH (1723),DHODH,1723,-0.0509366035531946,non_blood,cervix,Cervical Cancer,Squamous Cell Carcinoma
+ACH-000491,NCI-H716,DHODH (1723),DHODH,1723,-0.3881142079056942,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000493,SNU-423,DHODH (1723),DHODH,1723,-0.2406796806686196,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000495,TUHR4TKB,DHODH (1723),DHODH,1723,-0.2094120994405538,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-000496,NCI-H1792,DHODH (1723),DHODH,1723,-0.3320199320017829,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000498,KO52,DHODH (1723),DHODH,1723,-0.3830172722287191,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M2 (Myeloblastic)"
+ACH-000499,EW8,DHODH (1723),DHODH,1723,-0.1521178329460526,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-000500,SNU-46,DHODH (1723),DHODH,1723,-0.3796401497010337,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, laryngeal"
+ACH-000501,LS123,DHODH (1723),DHODH,1723,-0.5751766491316771,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000502,TCC-PAN2,DHODH (1723),DHODH,1723,-0.3340857311397136,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000503,BICR 16,DHODH (1723),DHODH,1723,-0.0887940847376709,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-000504,SNB75,DHODH (1723),DHODH,1723,-0.2358094771523991,non_blood,central_nervous_system,Brain Cancer,Glioma
+ACH-000505,RKN,DHODH (1723),DHODH,1723,-0.2719646037854426,non_blood,soft_tissue,Sarcoma,Leiomyosarcoma
+ACH-000507,KE-39,DHODH (1723),DHODH,1723,-0.7968031741931646,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000510,NCI-H1299,DHODH (1723),DHODH,1723,-0.2738136929593065,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Large Cell Carcinoma"
+ACH-000511,Calu-1,DHODH (1723),DHODH,1723,-0.0465444547930769,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000512,,DHODH (1723),DHODH,1723,-0.3526384324422656,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000514,NCI-H1092,DHODH (1723),DHODH,1723,-0.5082677996064695,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000516,CAL-78,DHODH (1723),DHODH,1723,-0.1986475439857165,non_blood,bone,Bone Cancer,Chondrosarcoma
+ACH-000517,SNU-410,DHODH (1723),DHODH,1723,-0.3849236300496605,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000518,CAL-33,DHODH (1723),DHODH,1723,-0.3258433478322396,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-000520,59M,DHODH (1723),DHODH,1723,-0.2935843194272239,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000521,NCI-H2030,DHODH (1723),DHODH,1723,-0.3605883279000079,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000522,UM-UC-3,DHODH (1723),DHODH,1723,-0.2483335469934352,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-000524,KURAMOCHI,DHODH (1723),DHODH,1723,-0.1505300575983379,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000525,NCI-H2171,DHODH (1723),DHODH,1723,-1.3930644083993222,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000527,OVISE,DHODH (1723),DHODH,1723,-0.220535808059358,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, clear cell"
+ACH-000528,ABC-1,DHODH (1723),DHODH,1723,0.0124775318111672,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000532,SNU-61,DHODH (1723),DHODH,1723,-0.3914322616958656,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000533,NCI-H2004 RT,DHODH (1723),DHODH,1723,-0.2548364329794492,non_blood,soft_tissue,Rhabdoid,Malignant Rhabdoid Tumor
+ACH-000535,BxPC-3,DHODH (1723),DHODH,1723,-0.1356459920284999,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000537,SNU-761,DHODH (1723),DHODH,1723,-0.291950945812398,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000541,KMS-34,DHODH (1723),DHODH,1723,-0.391054864173284,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000542,Hey-A8,DHODH (1723),DHODH,1723,-0.3699243448972109,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, low grade serous"
+ACH-000544,OE21,DHODH (1723),DHODH,1723,-0.2813230707393674,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000545,VM-CUB1,DHODH (1723),DHODH,1723,-0.465739070913477,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-000546,HSC-4,DHODH (1723),DHODH,1723,-0.18181288408868,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-000547,HT-1197,DHODH (1723),DHODH,1723,-0.0862487617576338,non_blood,urinary_tract,Bladder Cancer,Carcinoma
+ACH-000548,BHY,DHODH (1723),DHODH,1723,-0.3825139295578705,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-000549,SNU-1076,DHODH (1723),DHODH,1723,-0.1337066968372502,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, laryngeal"
+ACH-000550,IGR-39,DHODH (1723),DHODH,1723,-0.544208593441081,non_blood,skin,Skin Cancer,Melanoma
+ACH-000551,K-562,DHODH (1723),DHODH,1723,-0.6101752466342558,other_blood,blood,Leukemia,"Chronic Myelogenous Leukemia (CML), blast crisis"
+ACH-000552,HT-29,DHODH (1723),DHODH,1723,-0.34070039499724,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000554,UACC-893,DHODH (1723),DHODH,1723,-0.3673753649711801,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000556,SIHA,DHODH (1723),DHODH,1723,-0.2946900552284156,non_blood,cervix,Cervical Cancer,Carcinoma
+ACH-000557,AML-193,DHODH (1723),DHODH,1723,-0.6831604856776854,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M5 (Eosinophilic/Monocytic)"
+ACH-000558,A-172,DHODH (1723),DHODH,1723,-0.0564379945505137,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000559,NCI-H1836,DHODH (1723),DHODH,1723,-0.4864991724026588,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000561,T.T,DHODH (1723),DHODH,1723,-0.267995312980906,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000562,HCC-78,DHODH (1723),DHODH,1723,-0.6636628655027967,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000563,EBC-1,DHODH (1723),DHODH,1723,-0.5315195171665698,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000565,RCM-1,DHODH (1723),DHODH,1723,-0.304711308840298,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000567,ST486,DHODH (1723),DHODH,1723,-0.8862550120056805,other_blood,lymphocyte,Lymphoma,"B-cell, Non-Hodgkins, Burkitts"
+ACH-000570,YKG1,DHODH (1723),DHODH,1723,-0.040431861288372,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000571,T98G,DHODH (1723),DHODH,1723,-0.2477843124291729,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000573,MDA-MB-436,DHODH (1723),DHODH,1723,-0.4320946901977458,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000576,KMS-27,DHODH (1723),DHODH,1723,-0.5751497606642179,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000577,JHH-2,DHODH (1723),DHODH,1723,-0.2716235360204992,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000579,UACC-257,DHODH (1723),DHODH,1723,-0.1583494309235564,non_blood,skin,Skin Cancer,Melanoma
+ACH-000580,C32,DHODH (1723),DHODH,1723,-0.1578855295174145,non_blood,skin,Skin Cancer,"Melanoma, amelanotic"
+ACH-000581,SNU-16,DHODH (1723),DHODH,1723,-0.3930279475433325,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000583,MC116,DHODH (1723),DHODH,1723,-0.9554498102407548,other_blood,lymphocyte,Lymphoma,"B-cell, Non-Hodgkins"
+ACH-000584,JHOS-4,DHODH (1723),DHODH,1723,-0.3610384158593385,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000585,EPLC-272H,DHODH (1723),DHODH,1723,-0.2188597166065232,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000587,NCI-H1975,DHODH (1723),DHODH,1723,-0.2284815205982086,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000588,KMS-26,DHODH (1723),DHODH,1723,-1.0593029694721556,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000589,NCI-H1437,DHODH (1723),DHODH,1723,-0.0305531987995716,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000591,,DHODH (1723),DHODH,1723,-0.1332860569547513,non_blood,central_nervous_system,Brain Cancer,Astrocytoma
+ACH-000592,TM-31,DHODH (1723),DHODH,1723,-0.157406017034012,non_blood,central_nervous_system,Brain Cancer,Glioma
+ACH-000593,BC-3C,DHODH (1723),DHODH,1723,-0.1174775249539566,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-000595,LN-229,DHODH (1723),DHODH,1723,-0.1956386110370444,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000596,LCLC-97TM1,DHODH (1723),DHODH,1723,-0.2640253654983657,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Large Cell Carcinoma"
+ACH-000597,TTC-709,DHODH (1723),DHODH,1723,-0.3654619489568914,non_blood,soft_tissue,Rhabdoid,Malignant Rhabdoid Tumor
+ACH-000599,PA-TU-8902,DHODH (1723),DHODH,1723,-0.6622308908593022,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000600,SLR 26,DHODH (1723),DHODH,1723,-0.1520709043013544,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-000601,MIA PaCa-2,DHODH (1723),DHODH,1723,-0.7096103709652217,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000602,M-07e,DHODH (1723),DHODH,1723,-1.0325541236266325,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M7 (Megakaryoblastic)"
+ACH-000604,KYO-1,DHODH (1723),DHODH,1723,-0.618635862081965,other_blood,blood,Leukemia,"Chronic Myelogenous Leukemia (CML), blast crisis"
+ACH-000605,TE-6,DHODH (1723),DHODH,1723,-0.1697210034564129,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000606,PE/CA-PJ34 (clone C12),DHODH (1723),DHODH,1723,-0.1320380058263432,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, basaloid"
+ACH-000607,KYM-1,DHODH (1723),DHODH,1723,-0.1508694629984909,non_blood,soft_tissue,Rhabdoid,Malignant Rhabdoid Tumor
+ACH-000608,COV644,DHODH (1723),DHODH,1723,-0.3035700325339953,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, mucinous"
+ACH-000609,SF126,DHODH (1723),DHODH,1723,-0.1755026627998407,non_blood,central_nervous_system,Brain Cancer,Astrocytoma
+ACH-000614,RVH-421,DHODH (1723),DHODH,1723,-0.5287674285025592,non_blood,skin,Skin Cancer,Melanoma
+ACH-000616,Hs 746T,DHODH (1723),DHODH,1723,-0.3497414823143559,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000618,SNU-1041,DHODH (1723),DHODH,1723,-0.6924663458771945,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, hypopharyngeal"
+ACH-000619,PE/CA-PJ15,DHODH (1723),DHODH,1723,-0.2141238694230913,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-000620,JHH-1,DHODH (1723),DHODH,1723,-0.286006401114512,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000621,MDA-MB-157,DHODH (1723),DHODH,1723,-0.4099540757973895,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000622,KNS-42,DHODH (1723),DHODH,1723,-0.1718581810310613,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000623,SNU-201,DHODH (1723),DHODH,1723,-0.2491913067727539,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000624,HCC1806,DHODH (1723),DHODH,1723,-0.7301343820729999,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000627,LCLC-103H,DHODH (1723),DHODH,1723,-0.1637570649011915,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Large Cell Carcinoma"
+ACH-000630,YD-8,DHODH (1723),DHODH,1723,-0.0302089344207188,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, tongue"
+ACH-000632,Hs 944.T,DHODH (1723),DHODH,1723,-0.103523425047609,non_blood,skin,Skin Cancer,Melanoma
+ACH-000633,FU97,DHODH (1723),DHODH,1723,-0.2885404867913593,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000634,LN-340,DHODH (1723),DHODH,1723,0.1184661976223361,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000637,KYSE-520,DHODH (1723),DHODH,1723,-0.4041255329397337,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000638,NCI-H441,DHODH (1723),DHODH,1723,-0.6337401906989724,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000639,NCI-H211,DHODH (1723),DHODH,1723,-0.4952102471613189,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000645,JL-1,DHODH (1723),DHODH,1723,-0.0955309869027836,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-000646,OVMANA,DHODH (1723),DHODH,1723,-0.5594907845267588,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, clear cell"
+ACH-000647,TE-1,DHODH (1723),DHODH,1723,-0.2728962586515297,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000648,NCI-H28,DHODH (1723),DHODH,1723,-0.2120673698582949,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-000649,786-O,DHODH (1723),DHODH,1723,-0.2971666693538207,non_blood,kidney,Kidney Cancer,"Renal Carcinoma, clear cell"
+ACH-000651,SW 620,DHODH (1723),DHODH,1723,-0.7714599566671432,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000652,SUIT-2,DHODH (1723),DHODH,1723,-0.3300637912934216,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-000653,JJN-3,DHODH (1723),DHODH,1723,-0.8760487271423385,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000654,Raji,DHODH (1723),DHODH,1723,-0.6001078322047378,other_blood,lymphocyte,Lymphoma,"B-cell, Non-Hodgkins, Burkitts"
+ACH-000655,SF268,DHODH (1723),DHODH,1723,0.0518439876308423,non_blood,central_nervous_system,Brain Cancer,Glioma
+ACH-000656,SU-DHL-8,DHODH (1723),DHODH,1723,-1.1422861294203084,other_blood,lymphocyte,Lymphoma,Diffuse Large B-cell Lymphoma (DLBCL)
+ACH-000657,A2780,DHODH (1723),DHODH,1723,-0.4933551739202389,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, endometrioid"
+ACH-000658,KMS-18,DHODH (1723),DHODH,1723,-0.560807562011356,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000660,SU-DHL-5,DHODH (1723),DHODH,1723,-0.8986633349281329,other_blood,lymphocyte,Lymphoma,Diffuse Large B-cell Lymphoma (DLBCL)
+ACH-000661,WM1799,DHODH (1723),DHODH,1723,-0.6822376685517382,non_blood,skin,Skin Cancer,Melanoma
+ACH-000662,COR-L23,DHODH (1723),DHODH,1723,-0.3523501556479471,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Large Cell Carcinoma"
+ACH-000663,OVTOKO,DHODH (1723),DHODH,1723,-0.4134591127782029,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, clear cell"
+ACH-000664,SU-DHL-1,DHODH (1723),DHODH,1723,-1.1625179961606922,other_blood,lymphocyte,Lymphoma,"T-cell, Non-Hodgkins, Anaplastic Large Cell (ALCL)"
+ACH-000665,SK-MES-1,DHODH (1723),DHODH,1723,-0.1991941668645349,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000666,NCI-H1355,DHODH (1723),DHODH,1723,-0.4446210513448949,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000667,HCC-44,DHODH (1723),DHODH,1723,-0.4346079294092968,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000668,HCC70,DHODH (1723),DHODH,1723,-0.2067411437401133,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000671,HuH-6,DHODH (1723),DHODH,1723,-0.1034003378732407,non_blood,liver,Liver Cancer,Hepatoblastoma
+ACH-000673,LN-443,DHODH (1723),DHODH,1723,-0.0819065395876084,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000676,LN-464,DHODH (1723),DHODH,1723,-0.795835241813395,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000677,SW 1573,DHODH (1723),DHODH,1723,-0.1208578421215804,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000680,SW948,DHODH (1723),DHODH,1723,-0.9740988802886076,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000681,A549,DHODH (1723),DHODH,1723,-0.2439813009016119,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000682,SNU-1066,DHODH (1723),DHODH,1723,-0.065480116149018,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-000683,SNU-503,DHODH (1723),DHODH,1723,-0.2719537101693548,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000684,KMRC-1,DHODH (1723),DHODH,1723,-0.2691268660132718,non_blood,kidney,Kidney Cancer,"Renal Carcinoma, clear cell"
+ACH-000685,L3.3,DHODH (1723),DHODH,1723,-0.176774632772053,non_blood,pancreas,Pancreatic Cancer,Ductal Adenosquamous Carcinoma
+ACH-000688,OV7,DHODH (1723),DHODH,1723,-0.5532732934903738,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, mixed"
+ACH-000693,KYSE-180,DHODH (1723),DHODH,1723,-0.2980389563067756,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000694,TE-9,DHODH (1723),DHODH,1723,-0.0910372031649549,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000695,COR-L47,DHODH (1723),DHODH,1723,-0.5359733579891149,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000696,OVCAR-8,DHODH (1723),DHODH,1723,-0.2345007056801505,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000697,A3/KAW,DHODH (1723),DHODH,1723,-0.5800974064292569,other_blood,lymphocyte,Lymphoma,Diffuse Large B-cell Lymphoma (DLBCL)
+ACH-000698,DMS 53,DHODH (1723),DHODH,1723,-0.3939219479501442,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000699,HCC1395,DHODH (1723),DHODH,1723,-0.1845033476945796,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000700,,DHODH (1723),DHODH,1723,-0.288147052182955,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000701,RMUG-S,DHODH (1723),DHODH,1723,-0.4369382836365368,non_blood,ovary,Ovarian Cancer,"Cystadenocarcinoma, mucinous"
+ACH-000702,L-1236,DHODH (1723),DHODH,1723,-0.1106987217810507,other_blood,lymphocyte,Lymphoma,"B-cell, Hodgkins"
+ACH-000704,OAW42,DHODH (1723),DHODH,1723,-0.4353781359363513,non_blood,ovary,Ovarian Cancer,Carcinoma
+ACH-000706,EKVX,DHODH (1723),DHODH,1723,-0.1838905074780052,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000709,KMRC-2,DHODH (1723),DHODH,1723,-0.0995309703787755,non_blood,kidney,Kidney Cancer,"Renal Carcinoma, clear cell"
+ACH-000711,JIMT-1,DHODH (1723),DHODH,1723,-0.3533069748491286,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000713,Caov-3,DHODH (1723),DHODH,1723,-0.4183455699296073,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-000714,KMS-11,DHODH (1723),DHODH,1723,-0.6059183903441561,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000716,TT2609-C02,DHODH (1723),DHODH,1723,-0.1051735529880708,non_blood,thyroid,Thyroid Cancer,"Carcinoma, follicular"
+ACH-000717,COLO-680N,DHODH (1723),DHODH,1723,-0.1453174502830106,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000718,NCI-H2291,DHODH (1723),DHODH,1723,-0.1522421699874648,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000719,RMG-I,DHODH (1723),DHODH,1723,-0.1465561310773939,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, clear cell"
+ACH-000720,TCCSUP,DHODH (1723),DHODH,1723,-0.037361572137978,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-000721,HMC-1-8,DHODH (1723),DHODH,1723,-0.5088839839153977,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000722,SNU-C1,DHODH (1723),DHODH,1723,-0.4836256983633029,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000724,HT-1376,DHODH (1723),DHODH,1723,-0.3189384268005873,non_blood,urinary_tract,Bladder Cancer,Carcinoma
+ACH-000725,HCC202,DHODH (1723),DHODH,1723,-0.3476781704811799,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000732,PE/CA-PJ41 (clone D2),DHODH (1723),DHODH,1723,-0.182976763976534,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-000734,JHH-5,DHODH (1723),DHODH,1723,-0.3206500063630225,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000735,PE/CA-PJ49,DHODH (1723),DHODH,1723,-0.1229971294259139,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-000736,SNU-601,DHODH (1723),DHODH,1723,-0.7535376857313754,non_blood,gastric,Gastric Cancer,"Adenocarcinoma, signet ring cell"
+ACH-000738,GB-1,DHODH (1723),DHODH,1723,-0.2316042946863447,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000739,Hep G2,DHODH (1723),DHODH,1723,-0.2029122453133581,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000740,A-253,DHODH (1723),DHODH,1723,-0.2522282442009745,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, salivary gland"
+ACH-000741,U-BLC1,DHODH (1723),DHODH,1723,-0.0702935740488009,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-000746,GSS,DHODH (1723),DHODH,1723,-0.4297876126003758,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000747,NCI-H1703,DHODH (1723),DHODH,1723,-0.4071189176083536,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000748,SJSA-1,DHODH (1723),DHODH,1723,-0.1481423711990978,non_blood,bone,Bone Cancer,Osteosarcoma
+ACH-000753,JMSU-1,DHODH (1723),DHODH,1723,-0.566237246936803,non_blood,urinary_tract,Bladder Cancer,Carcinoma
+ACH-000754,L-428,DHODH (1723),DHODH,1723,-0.3189772096853079,other_blood,lymphocyte,Lymphoma,"B-cell, Hodgkins"
+ACH-000756,GI-1,DHODH (1723),DHODH,1723,-0.113264969221806,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000757,A427,DHODH (1723),DHODH,1723,-0.3656096679507693,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000758,MKN74,DHODH (1723),DHODH,1723,-0.4291488140367655,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000760,LNZ308,DHODH (1723),DHODH,1723,-0.264659818156348,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000762,YD-38,DHODH (1723),DHODH,1723,-0.0630594984336013,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-000763,MM1-S,DHODH (1723),DHODH,1723,-0.3453100962323719,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000764,SH-10-TC,DHODH (1723),DHODH,1723,-0.6047606678222199,non_blood,gastric,Gastric Cancer,"Adenocarcinoma, mucinous"
+ACH-000765,WM-983B,DHODH (1723),DHODH,1723,-0.2578998856228457,non_blood,skin,Skin Cancer,Melanoma
+ACH-000766,NCI-H1648,DHODH (1723),DHODH,1723,-0.2459382352111644,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000767,NCI-H526,DHODH (1723),DHODH,1723,-0.2083967098303704,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000768,MDA-MB-231,DHODH (1723),DHODH,1723,-0.7297699536641575,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000769,LK-2,DHODH (1723),DHODH,1723,-0.1649873403256709,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000770,P31/FUJ,DHODH (1723),DHODH,1723,-0.986090180774045,AML,blood,Leukemia,"Acute Myelogenous Leukemia (AML), M5 (Eosinophilic/Monocytic)"
+ACH-000771,BICR 56,DHODH (1723),DHODH,1723,-0.1555177171412009,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-000773,Ki-JK,DHODH (1723),DHODH,1723,-0.8324428523577521,other_blood,lymphocyte,Lymphoma,"T-cell, Non-Hodgkins, Anaplastic Large Cell (ALCL)"
+ACH-000774,RERF-LC-Ad2,DHODH (1723),DHODH,1723,-0.1939856845119474,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000775,NCI-H727,DHODH (1723),DHODH,1723,-0.2967131339896209,non_blood,lung,Lung Cancer,Carcinoid
+ACH-000776,ONS-76,DHODH (1723),DHODH,1723,-0.3552726153231778,non_blood,central_nervous_system,Brain Cancer,Medulloblastoma
+ACH-000777,KYSE-30,DHODH (1723),DHODH,1723,-0.8596910791394142,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000778,HSC-3,DHODH (1723),DHODH,1723,-0.4592373467568269,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-000781,NCI-H2023,DHODH (1723),DHODH,1723,-0.284545709731161,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000782,SEM,DHODH (1723),DHODH,1723,-0.9904177016342386,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), B-cell"
+ACH-000783,CAMA-1,DHODH (1723),DHODH,1723,-0.4091989443335847,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000784,KYSE-70,DHODH (1723),DHODH,1723,-0.3057797559683164,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000785,NCI-H2126,DHODH (1723),DHODH,1723,-0.2763629025531539,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000787,LXF-289,DHODH (1723),DHODH,1723,-0.3649185576457796,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000788,A2058,DHODH (1723),DHODH,1723,-0.1875689499401204,non_blood,skin,Skin Cancer,Melanoma
+ACH-000790,SHP-77,DHODH (1723),DHODH,1723,-0.3310383049858689,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000791,RERF-LC-Ad1,DHODH (1723),DHODH,1723,-0.3044409380481065,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000792,BFTC-909,DHODH (1723),DHODH,1723,-0.1796928660029969,non_blood,kidney,Kidney Cancer,"Renal Carcinoma, transitional cell"
+ACH-000793,KATO III,DHODH (1723),DHODH,1723,-0.5054797588225448,non_blood,gastric,Gastric Cancer,"Adenocarcinoma, signet ring cell"
+ACH-000794,BICR 22,DHODH (1723),DHODH,1723,-0.1483776619366923,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-000796,MCAS,DHODH (1723),DHODH,1723,-0.1768185739032619,non_blood,ovary,Ovarian Cancer,"Cystadenocarcinoma, mucinous"
+ACH-000799,Hs 695T,DHODH (1723),DHODH,1723,-0.208221958467375,non_blood,skin,Skin Cancer,"Melanoma, amelanotic"
+ACH-000800,NCI-H446,DHODH (1723),DHODH,1723,-0.217707901427236,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000801,Hs 936.T,DHODH (1723),DHODH,1723,-0.3983719477165673,non_blood,skin,Skin Cancer,Melanoma
+ACH-000802,BFTC-905,DHODH (1723),DHODH,1723,-0.274045570338685,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-000804,NB-1,DHODH (1723),DHODH,1723,-0.7724079760407114,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-000805,COLO-679,DHODH (1723),DHODH,1723,-0.3014692459761338,non_blood,skin,Skin Cancer,Melanoma
+ACH-000807,SNU-738,DHODH (1723),DHODH,1723,-0.2181428045623096,non_blood,central_nervous_system,Brain Cancer,Oligodendroglioma
+ACH-000809,KYSE-410,DHODH (1723),DHODH,1723,-0.2963614224511467,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000810,SK-MEL-30,DHODH (1723),DHODH,1723,-0.1382865599893039,non_blood,skin,Skin Cancer,Melanoma
+ACH-000811,SK-OV-3,DHODH (1723),DHODH,1723,-0.2691490952339726,non_blood,ovary,Ovarian Cancer,"Cystadenocarcinoma, endometrioid"
+ACH-000814,Hs 939.T,DHODH (1723),DHODH,1723,-0.5036622371580537,non_blood,skin,Skin Cancer,Melanoma
+ACH-000817,RPMI 8226,DHODH (1723),DHODH,1723,-1.000810800054778,other_blood,plasma_cell,Myeloma,"Multiple Myeloma, plasmacytoma"
+ACH-000819,LN-18,DHODH (1723),DHODH,1723,-0.3250282140111776,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000820,SW403,DHODH (1723),DHODH,1723,-0.7105558498124664,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000821,EJM,DHODH (1723),DHODH,1723,-0.3815243176168879,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000822,SK-MEL-24,DHODH (1723),DHODH,1723,-0.0151637560786001,non_blood,skin,Skin Cancer,Melanoma
+ACH-000823,KYSE-140,DHODH (1723),DHODH,1723,-0.1661723888158197,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000824,KYSE-510,DHODH (1723),DHODH,1723,-0.3042215353731754,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000826,CAL-12T,DHODH (1723),DHODH,1723,-0.3022398441602452,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), unspecified"
+ACH-000827,WM-793,DHODH (1723),DHODH,1723,-0.5365808386990025,non_blood,skin,Skin Cancer,Melanoma
+ACH-000829,HuNS1,DHODH (1723),DHODH,1723,-1.3213292906353795,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000831,HEC-50B,DHODH (1723),DHODH,1723,-0.2938737798894376,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000832,CAL 27,DHODH (1723),DHODH,1723,-0.2697393978357668,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-000833,RH-30,DHODH (1723),DHODH,1723,-0.2142154227959858,non_blood,soft_tissue,Sarcoma,"Rhabdomyosarcoma, alveolar"
+ACH-000834,UM-UC-1,DHODH (1723),DHODH,1723,-0.0364622624553659,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-000835,GCT,DHODH (1723),DHODH,1723,-0.2136295053788268,non_blood,soft_tissue,Sarcoma,Pleomorphic Sarcoma
+ACH-000836,YD-15,DHODH (1723),DHODH,1723,-0.4422676725914672,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, tongue"
+ACH-000837,NCI-H322,DHODH (1723),DHODH,1723,-0.480727885953052,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000838,AMO-1,DHODH (1723),DHODH,1723,-0.8920947306777767,other_blood,plasma_cell,Myeloma,"Multiple Myeloma, plasmacytoma"
+ACH-000839,SCaBER,DHODH (1723),DHODH,1723,-0.1125774220113017,non_blood,urinary_tract,Bladder Cancer,Squamous Cell Carcinoma
+ACH-000840,HCC-366,DHODH (1723),DHODH,1723,-0.337157436662859,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenosquamous Carcinoma"
+ACH-000841,NCI-H2087,DHODH (1723),DHODH,1723,-0.4132313304106851,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000843,HARA,DHODH (1723),DHODH,1723,-0.4351668463486082,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000845,NCI-H1373,DHODH (1723),DHODH,1723,-0.3722086040807212,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000846,FaDu,DHODH (1723),DHODH,1723,-0.1674098761844004,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-000847,HGC-27,DHODH (1723),DHODH,1723,-0.3224328466583228,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000848,JHH-7,DHODH (1723),DHODH,1723,-0.3443505387269582,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-000849,MDA-MB-468,DHODH (1723),DHODH,1723,-0.2970199755599656,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000851,MOR/CPR,DHODH (1723),DHODH,1723,-0.7252116233101913,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000853,NCI-H661,DHODH (1723),DHODH,1723,-0.3701381923492709,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Large Cell Carcinoma"
+ACH-000854,OCI-MY5,DHODH (1723),DHODH,1723,-0.6541137672425281,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000855,KYSE-150,DHODH (1723),DHODH,1723,-0.0970697813974248,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000856,CAL-51,DHODH (1723),DHODH,1723,-0.5357764869863347,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000858,KNS-62,DHODH (1723),DHODH,1723,-0.0167589570049068,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000859,HCC1954,DHODH (1723),DHODH,1723,-0.6850939948937351,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-000860,NCI-H358,DHODH (1723),DHODH,1723,-0.8826245161936216,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000861,HOP-62,DHODH (1723),DHODH,1723,-0.2617798128872033,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000862,KMBC-2,DHODH (1723),DHODH,1723,-0.2690862667438872,non_blood,urinary_tract,Bladder Cancer,Carcinoma
+ACH-000863,DBTRG-05MG,DHODH (1723),DHODH,1723,-0.3140065330480204,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000864,COLO 684,DHODH (1723),DHODH,1723,-0.3042232606931311,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000865,KYSE-450,DHODH (1723),DHODH,1723,-0.2677392848153585,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000866,NCI-H1048,DHODH (1723),DHODH,1723,-0.2937567027968189,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000867,ChaGo-K-1,DHODH (1723),DHODH,1723,-0.5046887460452928,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), unspecified"
+ACH-000869,NCI-H1568,DHODH (1723),DHODH,1723,-0.1745303673148927,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000872,HCC515,DHODH (1723),DHODH,1723,-0.3450171219063554,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000873,KYSE-270,DHODH (1723),DHODH,1723,-0.7931002425902637,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000876,MDA-MB-415,DHODH (1723),DHODH,1723,-0.4545549660111319,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000878,HCC-15,DHODH (1723),DHODH,1723,-0.2613887733667505,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000879,MFE-296,DHODH (1723),DHODH,1723,-0.4036198297037311,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000880,AGS,DHODH (1723),DHODH,1723,-1.0960858769827726,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000881,MEL-JUSO,DHODH (1723),DHODH,1723,-0.3785985884724209,non_blood,skin,Skin Cancer,Melanoma
+ACH-000882,IGR-1,DHODH (1723),DHODH,1723,-0.308007743896538,non_blood,skin,Skin Cancer,Melanoma
+ACH-000884,MDA-MB-435S,DHODH (1723),DHODH,1723,-0.0952896637973552,non_blood,skin,Skin Cancer,"Melanoma, amelanotic"
+ACH-000885,TOV-21G,DHODH (1723),DHODH,1723,-0.4722268017178096,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, clear cell"
+ACH-000886,NCI-H2009,DHODH (1723),DHODH,1723,-0.6376675159572334,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000887,SF-172,DHODH (1723),DHODH,1723,-0.1259576046124116,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-000888,NCI-H1793,DHODH (1723),DHODH,1723,-0.5022968540646336,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000889,KMM-1,DHODH (1723),DHODH,1723,-0.8997967572339476,other_blood,plasma_cell,Myeloma,Multiple Myeloma
+ACH-000890,SW 1271,DHODH (1723),DHODH,1723,-0.3455272529548525,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000894,NCI-H1869,DHODH (1723),DHODH,1723,-0.2800858625839182,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000896,647-V,DHODH (1723),DHODH,1723,-0.5326327481805853,non_blood,urinary_tract,Bladder Cancer,Carcinoma
+ACH-000898,SNU-719,DHODH (1723),DHODH,1723,-0.8466759425207014,non_blood,gastric,Gastric Cancer,"Adenocarcinoma, tubular"
+ACH-000899,WM-88,DHODH (1723),DHODH,1723,-0.3267331908816917,non_blood,skin,Skin Cancer,Melanoma
+ACH-000900,NCI-H23,DHODH (1723),DHODH,1723,-0.1602471437800775,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000901,HCC-1359,DHODH (1723),DHODH,1723,-0.2274915333357739,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Large Cell Carcinoma"
+ACH-000903,FTC-133,DHODH (1723),DHODH,1723,-0.1501886779789725,non_blood,thyroid,Thyroid Cancer,"Carcinoma, anaplastic"
+ACH-000905,5637,DHODH (1723),DHODH,1723,-0.1678429923816632,non_blood,urinary_tract,Bladder Cancer,
+ACH-000906,ES-2,DHODH (1723),DHODH,1723,-0.2970618789152586,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, clear cell"
+ACH-000907,SNU-349,DHODH (1723),DHODH,1723,-0.4367502516607489,non_blood,kidney,Kidney Cancer,"Renal Carcinoma, clear cell"
+ACH-000910,MDA-MB-453,DHODH (1723),DHODH,1723,-0.7854923360244657,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000911,NUGC-3,DHODH (1723),DHODH,1723,-0.4405414757636328,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000912,NCI-H2286,DHODH (1723),DHODH,1723,-0.5897114779592748,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-000913,ESS-1,DHODH (1723),DHODH,1723,-0.1320191867918708,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Stromal Sarcoma
+ACH-000914,HT,DHODH (1723),DHODH,1723,-0.2345744288445898,other_blood,lymphocyte,Lymphoma,"B-cell, Non-Hodgkins"
+ACH-000915,IPC-298,DHODH (1723),DHODH,1723,-0.2611744387236122,non_blood,skin,Skin Cancer,Melanoma
+ACH-000916,NCI-H1573,DHODH (1723),DHODH,1723,-0.4983742084667871,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000917,TE-4,DHODH (1723),DHODH,1723,-0.1441478579176452,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-000919,IM95,DHODH (1723),DHODH,1723,-0.2303699993383077,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000921,NCI-H157-DM,DHODH (1723),DHODH,1723,-0.6929309113977827,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000922,RCH-ACV,DHODH (1723),DHODH,1723,-1.3398290550520906,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), B-cell"
+ACH-000924,NCI-H2172,DHODH (1723),DHODH,1723,-0.1534770937956006,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), unspecified"
+ACH-000926,HT55,DHODH (1723),DHODH,1723,-0.5109890644184241,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000928,JHUEM-1,DHODH (1723),DHODH,1723,-0.4910654512387453,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000929,NCI-H2110,DHODH (1723),DHODH,1723,-0.4358364984081824,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), unspecified"
+ACH-000932,SNU-1,DHODH (1723),DHODH,1723,-0.8265604216009467,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000934,MDA-MB-361,DHODH (1723),DHODH,1723,-0.2109343974382079,non_blood,breast,Breast Cancer,Carcinoma
+ACH-000935,MDST8,DHODH (1723),DHODH,1723,-0.2382076612547091,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000936,EFO-27,DHODH (1723),DHODH,1723,-0.4157004631146996,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, endometrioid"
+ACH-000937,PF-382,DHODH (1723),DHODH,1723,-1.5605312204769373,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), T-cell"
+ACH-000938,NALM-6,DHODH (1723),DHODH,1723,-1.210122672279719,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), B-cell"
+ACH-000939,SK-UT-1,DHODH (1723),DHODH,1723,-0.2023716809550537,non_blood,soft_tissue,Sarcoma,Leiomyosarcoma
+ACH-000941,HEC-1-B,DHODH (1723),DHODH,1723,-0.2804430519529141,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000943,RKO,DHODH (1723),DHODH,1723,-1.0076354927158817,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000944,NAMALWA,DHODH (1723),DHODH,1723,-0.9271980079740928,other_blood,lymphocyte,Lymphoma,"B-cell, Non-Hodgkins, Burkitts"
+ACH-000945,NCI-H650,DHODH (1723),DHODH,1723,-0.1686768586430872,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-000946,HEC-265,DHODH (1723),DHODH,1723,-0.4568009560455379,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000947,OVK18,DHODH (1723),DHODH,1723,-0.4655411255826876,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, endometrioid"
+ACH-000948,23132/87,DHODH (1723),DHODH,1723,-0.4506398343738325,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-000950,LoVo,DHODH (1723),DHODH,1723,-0.5985797914167412,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000953,SUP-T1,DHODH (1723),DHODH,1723,-1.037866582979332,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), T-cell"
+ACH-000956,22Rv1,DHODH (1723),DHODH,1723,-0.3258879943354068,non_blood,prostate,Prostate Cancer,Adenocarcinoma
+ACH-000957,LS 180,DHODH (1723),DHODH,1723,-0.6265465846446643,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000958,SW48,DHODH (1723),DHODH,1723,-0.5344464428146025,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000959,SNU-C4,DHODH (1723),DHODH,1723,-0.6409770278464076,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000960,Reh,DHODH (1723),DHODH,1723,-1.2028294082125406,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), B-cell"
+ACH-000961,Ishikawa (Heraklio) 02 ER-,DHODH (1723),DHODH,1723,-0.2254216387855308,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000962,OC 314,DHODH (1723),DHODH,1723,-0.2525697184933111,non_blood,ovary,Ovarian Cancer,"Cystadenocarcinoma, clear cell"
+ACH-000963,CCK-81,DHODH (1723),DHODH,1723,-0.598613062828282,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000965,RL95-2,DHODH (1723),DHODH,1723,-0.2452106486590081,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenosquamous Carcinoma
+ACH-000966,IGROV1,DHODH (1723),DHODH,1723,0.0574407909287699,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, mixed"
+ACH-000968,COLO 792,DHODH (1723),DHODH,1723,-0.1200394038808191,non_blood,skin,Skin Cancer,Melanoma
+ACH-000969,KM12,DHODH (1723),DHODH,1723,-0.368699101713297,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000970,SNU-C5,DHODH (1723),DHODH,1723,-0.3681155892980368,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000971,HCT 116,DHODH (1723),DHODH,1723,-0.4891876078351301,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000973,639-V,DHODH (1723),DHODH,1723,-0.953012803975845,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-000974,SNG-M,DHODH (1723),DHODH,1723,-0.9156696353214692,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000975,,DHODH (1723),DHODH,1723,-0.323257460049042,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-000976,HuCCT1,DHODH (1723),DHODH,1723,-0.3892952967705369,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-000977,LNCaP clone FGC,DHODH (1723),DHODH,1723,-0.4877761265569113,non_blood,prostate,Prostate Cancer,Adenocarcinoma
+ACH-000978,EN,DHODH (1723),DHODH,1723,-0.5337233061004005,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000979,DU 145,DHODH (1723),DHODH,1723,-0.3693578353275794,non_blood,prostate,Prostate Cancer,Adenocarcinoma
+ACH-000980,NCI-H1155,DHODH (1723),DHODH,1723,-0.2765517080503771,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Large Cell Carcinoma"
+ACH-000983,KCL-22,DHODH (1723),DHODH,1723,-1.2043378811842724,other_blood,blood,Leukemia,"Chronic Myelogenous Leukemia (CML), blast crisis"
+ACH-000984,HEC-6,DHODH (1723),DHODH,1723,-0.3434056506708004,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000985,LS411N,DHODH (1723),DHODH,1723,-0.1989542144558564,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000986,HT115,DHODH (1723),DHODH,1723,-0.944551580357342,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000988,MFE-319,DHODH (1723),DHODH,1723,-0.3099626225339919,non_blood,uterus,Endometrial/Uterine Cancer,
+ACH-000991,SNU-81,DHODH (1723),DHODH,1723,-0.1316088504542128,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-000993,JHUEM-7,DHODH (1723),DHODH,1723,-0.1910776210929866,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000994,HEC-59,DHODH (1723),DHODH,1723,-0.982993979645187,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000995,JURKAT,DHODH (1723),DHODH,1723,-1.0187204342028535,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), T-cell"
+ACH-000996,HEC-251,DHODH (1723),DHODH,1723,-0.2622084291669066,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-000997,HCT-15,DHODH (1723),DHODH,1723,-0.8605527760877201,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-001001,143B,DHODH (1723),DHODH,1723,0.0664107988292022,non_blood,bone,Bone Cancer,Osteosarcoma
+ACH-001016,Becker,DHODH (1723),DHODH,1723,-0.1956963555739868,non_blood,central_nervous_system,Brain Cancer,Glioma
+ACH-001020,BT-16,DHODH (1723),DHODH,1723,-0.335847559212838,non_blood,soft_tissue,Rhabdoid,Atypical Teratoid Rhabdoid Tumor (ATRT)
+ACH-001028,CHLA-06,DHODH (1723),DHODH,1723,-0.173977231614117,non_blood,soft_tissue,Rhabdoid,Atypical Teratoid Rhabdoid Tumor (ATRT)
+ACH-001029,CHLA-10,DHODH (1723),DHODH,1723,-0.0444212551808481,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-001031,CHLA-266,DHODH (1723),DHODH,1723,-0.0031235123525237,non_blood,soft_tissue,Rhabdoid,Atypical Teratoid Rhabdoid Tumor (ATRT)
+ACH-001033,CHLA-57,DHODH (1723),DHODH,1723,-0.1317059117072438,excluded,central_nervous_system,Unknown,Primitive Neuroectodermal Tumor (PNET)
+ACH-001036,CMK-11-5,DHODH (1723),DHODH,1723,-0.7787724518341371,AML,blood,Leukemia,Acute Myelogenous Leukemia (AML)
+ACH-001038,,DHODH (1723),DHODH,1723,-0.4190611826429757,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-001039,COLO 205,DHODH (1723),DHODH,1723,-1.3899329822068995,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-001041,CHL-1-DM,DHODH (1723),DHODH,1723,-0.0069069526684825,non_blood,skin,Skin Cancer,Melanoma
+ACH-001048,COV504,DHODH (1723),DHODH,1723,-0.4265927106639221,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-001050,CW9019,DHODH (1723),DHODH,1723,-0.0545225338717202,non_blood,soft_tissue,Sarcoma,"Rhabdomyosarcoma, alveolar"
+ACH-001053,D425,DHODH (1723),DHODH,1723,-0.6076037245627027,non_blood,central_nervous_system,Brain Cancer,Medulloblastoma
+ACH-001054,D458,DHODH (1723),DHODH,1723,-0.5948446922539818,non_blood,central_nervous_system,Brain Cancer,Medulloblastoma
+ACH-001061,DLD-1,DHODH (1723),DHODH,1723,-1.3756948894509349,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-001063,DOV13,DHODH (1723),DHODH,1723,-0.1632256954747621,non_blood,ovary,Ovarian Cancer,Adenocarcinoma
+ACH-001065,,DHODH (1723),DHODH,1723,-0.6679300511574741,non_blood,breast,Breast Cancer,Carcinoma
+ACH-001067,F5,DHODH (1723),DHODH,1723,-0.2031252841619783,non_blood,central_nervous_system,Brain Cancer,Meningioma
+ACH-001075,NCI-H292,DHODH (1723),DHODH,1723,-0.1082401099952792,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Mucoepidermoid Carcinoma"
+ACH-001081,,DHODH (1723),DHODH,1723,-0.5705684943498723,non_blood,colorectal,Colon/Colorectal Cancer,
+ACH-001096,JR,DHODH (1723),DHODH,1723,-0.1967044709638679,non_blood,soft_tissue,Sarcoma,Rhabdomyosarcoma
+ACH-001098,KCI-MOH1,DHODH (1723),DHODH,1723,-1.088882301205596,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-001099,KD,DHODH (1723),DHODH,1723,-0.3810700844021511,non_blood,soft_tissue,Rhabdoid,Malignant Rhabdoid Tumor
+ACH-001107,,DHODH (1723),DHODH,1723,-0.1433359251462119,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-001126,,DHODH (1723),DHODH,1723,-0.2633951435544952,non_blood,central_nervous_system,Brain Cancer,Glioma
+ACH-001128,MON,DHODH (1723),DHODH,1723,-0.3196111862977841,non_blood,soft_tissue,Rhabdoid,Malignant Rhabdoid Tumor
+ACH-001129,MONO-MAC-1,DHODH (1723),DHODH,1723,-0.4260417670182701,AML,blood,Leukemia,Acute Myelogenous Leukemia (AML)
+ACH-001134,MYLA,DHODH (1723),DHODH,1723,-1.060307897939013,other_blood,lymphocyte,Lymphoma,T-cell
+ACH-001137,NCI-H1993,DHODH (1723),DHODH,1723,-0.0539560011458321,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-001145,OC 316,DHODH (1723),DHODH,1723,-0.078781129012534,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, serous"
+ACH-001151,OVCAR-5,DHODH (1723),DHODH,1723,-0.7563197773997222,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-001163,Peds005T Susp,DHODH (1723),DHODH,1723,-0.494212895622585,non_blood,kidney,Kidney Cancer,Renal Medullary Carcinoma
+ACH-001164,CCLF_PEDS_0003_T,DHODH (1723),DHODH,1723,-0.4123726097683614,non_blood,soft_tissue,Sarcoma,Undifferentiated
+ACH-001172,U-251 MG,DHODH (1723),DHODH,1723,-0.2170870925270702,non_blood,central_nervous_system,Brain Cancer,Astrocytoma
+ACH-001183,,DHODH (1723),DHODH,1723,-0.1628334986263554,non_blood,urinary_tract,Bladder Cancer,Carcinoma
+ACH-001184,SCMC-RM2,DHODH (1723),DHODH,1723,-0.4794411683040972,non_blood,soft_tissue,Sarcoma,Rhabdomyosarcoma
+ACH-001188,SH-SY5Y,DHODH (1723),DHODH,1723,-0.3183746899806264,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-001190,SK-MEL-2,DHODH (1723),DHODH,1723,-0.1894257505739693,non_blood,skin,Skin Cancer,Melanoma
+ACH-001192,SK-NEP-1,DHODH (1723),DHODH,1723,-0.2571379377180318,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-001193,SK-PN-DW,DHODH (1723),DHODH,1723,-0.3136528258758865,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-001194,SK-RC 31,DHODH (1723),DHODH,1723,-0.2545331957960497,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-001196,SMS-CTR,DHODH (1723),DHODH,1723,-0.5262833663026394,non_blood,soft_tissue,Sarcoma,"Rhabdomyosarcoma, embryonal"
+ACH-001197,,DHODH (1723),DHODH,1723,-0.9001992535005021,other_blood,lymphocyte,Lymphoma,
+ACH-001205,TC-32,DHODH (1723),DHODH,1723,-0.4693037128570253,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-001211,TTC-549,DHODH (1723),DHODH,1723,-0.8065384520085046,non_blood,soft_tissue,Rhabdoid,Malignant Rhabdoid Tumor
+ACH-001212,TTC-642,DHODH (1723),DHODH,1723,-0.5963038684510735,non_blood,soft_tissue,Rhabdoid,Malignant Rhabdoid Tumor
+ACH-001227,UPCI-SCC-090,DHODH (1723),DHODH,1723,-0.1841659161966889,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-001228,,DHODH (1723),DHODH,1723,-0.1846121612841005,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-001229,UPCI-SCC-154,DHODH (1723),DHODH,1723,-0.0301845669541186,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-001232,,DHODH (1723),DHODH,1723,-0.1463385635863756,non_blood,central_nervous_system,Brain Cancer,Medulloblastoma
+ACH-001233,VMRC-LCD,DHODH (1723),DHODH,1723,-0.358066617230275,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Adenocarcinoma"
+ACH-001239,WM-266-4,DHODH (1723),DHODH,1723,-0.0318765382890546,non_blood,skin,Skin Cancer,Melanoma
+ACH-001274,SW982,DHODH (1723),DHODH,1723,-0.6142262392120293,non_blood,soft_tissue,Sarcoma,Synovial
+ACH-001275,SYO1,DHODH (1723),DHODH,1723,-0.4205915273759462,non_blood,soft_tissue,Sarcoma,Synovial
+ACH-001277,Yamato,DHODH (1723),DHODH,1723,-0.1816172777751695,non_blood,soft_tissue,Sarcoma,Synovial
+ACH-001278,BIN-67,DHODH (1723),DHODH,1723,-0.467087440270353,non_blood,ovary,Ovarian Cancer,Small Cell Carcinoma of the Ovary Hypercalcemic Type (SCCOHT)
+ACH-001279,SCCOHT-1,DHODH (1723),DHODH,1723,-0.1718908889343048,non_blood,ovary,Ovarian Cancer,Small Cell Carcinoma of the Ovary Hypercalcemic Type (SCCOHT)
+ACH-001280,SCS-214,DHODH (1723),DHODH,1723,-0.2683070939239061,non_blood,soft_tissue,Sarcoma,Synovial
+ACH-001283,TC-106,DHODH (1723),DHODH,1723,-0.0558544699949272,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-001289,COG-AR-359,DHODH (1723),DHODH,1723,-0.3287843245539141,non_blood,soft_tissue,Rhabdoid,Atypical Teratoid Rhabdoid Tumor (ATRT)
+ACH-001295,Y-79,DHODH (1723),DHODH,1723,-0.2252701661718772,non_blood,eye,Eye Cancer,Retinoblastoma
+ACH-001300,CHLA15,DHODH (1723),DHODH,1723,-0.286172391488077,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-001301,COGN278,DHODH (1723),DHODH,1723,-0.2507009353841686,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-001302,COG-N-305,DHODH (1723),DHODH,1723,-0.2418456716812853,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-001303,NB1643,DHODH (1723),DHODH,1723,-0.3420027528828434,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-001306,8305C,DHODH (1723),DHODH,1723,-0.1474572565148224,non_blood,thyroid,Thyroid Cancer,Carcinoma
+ACH-001307,8505C,DHODH (1723),DHODH,1723,-0.2248685687422564,non_blood,thyroid,Thyroid Cancer,Carcinoma
+ACH-001310,HA1E,DHODH (1723),DHODH,1723,-0.1871875903909376,excluded,kidney,Non-Cancerous,
+ACH-001318,PLC/PRF/5,DHODH (1723),DHODH,1723,-0.1599458576743083,non_blood,liver,Liver Cancer,Hepatocellular Carcinoma
+ACH-001322,CME-1,DHODH (1723),DHODH,1723,-0.0830715502233154,non_blood,soft_tissue,Sarcoma,Synovial
+ACH-001328,A-431,DHODH (1723),DHODH,1723,-0.0971641317212452,non_blood,skin,Skin Cancer,Squamous Cell Carcinoma
+ACH-001329,ANGM-CSS,DHODH (1723),DHODH,1723,-0.0932774082364401,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-001331,BICR 10,DHODH (1723),DHODH,1723,-0.1680349094051134,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-001332,BICR 78,DHODH (1723),DHODH,1723,-0.1942175401984514,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-001333,C-33 A,DHODH (1723),DHODH,1723,-0.1615920917125146,non_blood,cervix,Cervical Cancer,Carcinoma
+ACH-001334,C-4 I,DHODH (1723),DHODH,1723,-0.5138139704807446,non_blood,cervix,Cervical Cancer,Carcinoma
+ACH-001335,C-4 II,DHODH (1723),DHODH,1723,-0.2558012671028748,non_blood,cervix,Cervical Cancer,Carcinoma
+ACH-001336,Ca Ski,DHODH (1723),DHODH,1723,-0.1430885845167217,non_blood,cervix,Cervical Cancer,Squamous Cell Carcinoma
+ACH-001338,CHP-134,DHODH (1723),DHODH,1723,-0.4710223815483572,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-001340,COV413A,DHODH (1723),DHODH,1723,0.0629845879658328,non_blood,ovary,Ovarian Cancer,Carcinoma
+ACH-001341,DoTc2 4510,DHODH (1723),DHODH,1723,-0.3063924013077237,non_blood,cervix,Cervical Cancer,Cervical Adenocarcinoma
+ACH-001344,GI-ME-N,DHODH (1723),DHODH,1723,-0.4800242865862212,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-001345,GP5d,DHODH (1723),DHODH,1723,-0.2760924514415103,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-001346,H103,DHODH (1723),DHODH,1723,-0.1463006041267647,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, buccal mucosa"
+ACH-001347,H157,DHODH (1723),DHODH,1723,-0.2038866621761146,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, buccal mucosa"
+ACH-001353,JOPACA-1,DHODH (1723),DHODH,1723,-0.1789320616518175,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-001354,LAN-2,DHODH (1723),DHODH,1723,-0.4228291706577021,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-001356,MB-1,DHODH (1723),DHODH,1723,-0.1429258620197484,non_blood,thyroid,Thyroid Cancer,"Carcinoma, anaplastic"
+ACH-001360,MS751,DHODH (1723),DHODH,1723,-0.2707626555623567,non_blood,cervix,Cervical Cancer,Squamous Cell Carcinoma
+ACH-001366,NGP,DHODH (1723),DHODH,1723,-0.7340777804469591,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-001368,OAC-M5.1,DHODH (1723),DHODH,1723,-0.5784567811824428,non_blood,esophagus,Esophageal Cancer,Adenocarcinoma
+ACH-001370,OCI-P5x,DHODH (1723),DHODH,1723,-0.3707097581596957,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, serous"
+ACH-001374,PA-1 [PA1],DHODH (1723),DHODH,1723,-0.6093584269431078,non_blood,ovary,Ovarian Cancer,
+ACH-001375,PACADD-119,DHODH (1723),DHODH,1723,-0.4364740556258182,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-001377,PACADD-137,DHODH (1723),DHODH,1723,-0.1271509641337433,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-001379,PACADD-161,DHODH (1723),DHODH,1723,-0.4843041775623246,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-001380,PACADD-165,DHODH (1723),DHODH,1723,-0.7061277217101785,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-001382,PACADD-188,DHODH (1723),DHODH,1723,-0.6467995793042349,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-001385,RPMI 2650,DHODH (1723),DHODH,1723,0.0445117535981502,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-001386,SCLC-22H,DHODH (1723),DHODH,1723,-0.5669465891612524,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-001388,SUM-102PT,DHODH (1723),DHODH,1723,-0.2184780058456633,non_blood,breast,Breast Cancer,Carcinoma
+ACH-001389,SUM-1315MO2,DHODH (1723),DHODH,1723,-0.2433103794522819,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-001390,SUM-149PT,DHODH (1723),DHODH,1723,-0.0180532821896565,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-001391,SUM-159PT,DHODH (1723),DHODH,1723,-0.3181918077862078,non_blood,breast,Breast Cancer,Carcinoma
+ACH-001393,SUM-190PT,DHODH (1723),DHODH,1723,-1.030159324684348,non_blood,breast,Breast Cancer,Carcinoma
+ACH-001394,SUM-229PE,DHODH (1723),DHODH,1723,-0.4881660203046331,non_blood,breast,Breast Cancer,Carcinoma
+ACH-001396,"SUM-52PE, SUM52",DHODH (1723),DHODH,1723,-0.2926348239589771,non_blood,breast,Breast Cancer,Carcinoma
+ACH-001398,SW 156,DHODH (1723),DHODH,1723,-0.3714668029935995,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-001399,SW 626,DHODH (1723),DHODH,1723,-0.400596797520662,non_blood,colorectal,Colon/Colorectal Cancer,
+ACH-001400,SW 954,DHODH (1723),DHODH,1723,-0.485429745720995,non_blood,cervix,Cervical Cancer,Squamous Cell Carcinoma
+ACH-001402,SW756,DHODH (1723),DHODH,1723,-0.1851923675908656,non_blood,cervix,Cervical Cancer,Squamous Cell Carcinoma
+ACH-001403,TO14,DHODH (1723),DHODH,1723,-0.1588422272339077,non_blood,ovary,Ovarian Cancer,Cystadenocarcinoma
+ACH-001407,UM-UC-13,DHODH (1723),DHODH,1723,-0.4624249072908172,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-001408,UM-UC-14,DHODH (1723),DHODH,1723,-0.0628977229775792,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-001409,UM-UC-16,DHODH (1723),DHODH,1723,-0.3159027169333957,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-001411,UM-UC-5,DHODH (1723),DHODH,1723,-0.4405829696698956,non_blood,urinary_tract,Bladder Cancer,Squamous Cell Carcinoma
+ACH-001412,UM-UC-10,DHODH (1723),DHODH,1723,-0.4490914697764205,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-001413,UM-UC-11,DHODH (1723),DHODH,1723,-0.0875719522519661,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-001414,UM-UC-6,DHODH (1723),DHODH,1723,-0.2505065123517677,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-001415,UM-UC7,DHODH (1723),DHODH,1723,-0.3287273451234817,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-001416,UM-UC9,DHODH (1723),DHODH,1723,-0.1355879646679509,non_blood,urinary_tract,Bladder Cancer,Transitional Cell Carcinoma
+ACH-001418,UWB1.289,DHODH (1723),DHODH,1723,-0.2096719270757033,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, serous"
+ACH-001419,VP229,DHODH (1723),DHODH,1723,-0.2893122561211824,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-001421,WERI-Rb-1,DHODH (1723),DHODH,1723,-0.2761545525371796,non_blood,eye,Eye Cancer,Retinoblastoma
+ACH-001422,WPE1-NA22,DHODH (1723),DHODH,1723,-0.5619360194352093,non_blood,prostate,Prostate Cancer,Adenocarcinoma
+ACH-001430,TC138,DHODH (1723),DHODH,1723,-0.4023264182160865,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-001431,TC205,DHODH (1723),DHODH,1723,-0.9784004650559196,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-001433,CCLF_PEDS_0008_T,DHODH (1723),DHODH,1723,-0.3683545825902209,non_blood,soft_tissue,Sarcoma,Epithelioid
+ACH-001442,A388,DHODH (1723),DHODH,1723,-0.2426684282744745,non_blood,epidermoid_carcinoma,Skin Cancer,Squamous Cell Carcinoma
+ACH-001443,ASH-3,DHODH (1723),DHODH,1723,-0.1336935037310227,non_blood,thyroid,Thyroid Cancer,Carcinoma
+ACH-001450,BLUE-1,DHODH (1723),DHODH,1723,-0.6815344742316775,other_blood,lymphocyte,Lymphoma,"B-cell, Non-Hodgkins, Burkitts"
+ACH-001451,BOKU,DHODH (1723),DHODH,1723,-0.3260681707860312,non_blood,cervix,Cervical Cancer,Squamous Cell Carcinoma
+ACH-001453,BPH-1,DHODH (1723),DHODH,1723,-0.1858611189129284,non_blood,prostate,Prostate Cancer,Prostate Hyperplasia
+ACH-001454,C10,DHODH (1723),DHODH,1723,-0.3881355866141229,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-001458,C75,DHODH (1723),DHODH,1723,-0.4141087076593429,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-001459,C80,DHODH (1723),DHODH,1723,-0.3515258541461737,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-001460,C84,DHODH (1723),DHODH,1723,-0.7649259632964645,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-001461,C99,DHODH (1723),DHODH,1723,-0.3113985790067537,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-001484,CI,DHODH (1723),DHODH,1723,-0.964452337615258,other_blood,blood,Leukemia,"B-cell, unspecified"
+ACH-001485,CII,DHODH (1723),DHODH,1723,-0.7487616409257565,other_blood,blood,Leukemia,"B-cell, unspecified"
+ACH-001494,EGI-1,DHODH (1723),DHODH,1723,-0.4635860876386417,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, extrahepatic"
+ACH-001495,EMTOKA,DHODH (1723),DHODH,1723,0.0063592590928258,non_blood,uterus,Endometrial/Uterine Cancer,Uterine Carcinosarcoma
+ACH-001496,ESO26,DHODH (1723),DHODH,1723,-0.7654868307228756,non_blood,esophagus,Esophageal Cancer,Adenocarcinoma
+ACH-001497,ESO51,DHODH (1723),DHODH,1723,-0.2916504627860113,non_blood,esophagus,Esophageal Cancer,Adenocarcinoma
+ACH-001498,Farage,DHODH (1723),DHODH,1723,-0.8173837990403888,other_blood,lymphocyte,Lymphoma,"B-cell, Non-Hodgkins"
+ACH-001500,FLO-1,DHODH (1723),DHODH,1723,-0.1563200906150209,non_blood,esophagus,Esophageal Cancer,Adenocarcinoma
+ACH-001509,H357,DHODH (1723),DHODH,1723,-0.2866903897897209,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, tongue"
+ACH-001510,H376,DHODH (1723),DHODH,1723,-0.1496673370663326,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-001511,H413,DHODH (1723),DHODH,1723,-0.068053742988202,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, buccal mucosa"
+ACH-001513,HCA-1,DHODH (1723),DHODH,1723,-0.1343082100546938,non_blood,cervix,Cervical Cancer,Endocervical Adenocarcinoma
+ACH-001515,HCS-2,DHODH (1723),DHODH,1723,-0.0196151579647196,non_blood,cervix,Cervical Cancer,Squamous Cell Carcinoma
+ACH-001517,HEC-1,DHODH (1723),DHODH,1723,-0.2627732009612095,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-001518,HEC-116,DHODH (1723),DHODH,1723,-0.2686319076058831,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-001520,HG-3,DHODH (1723),DHODH,1723,-0.4992387741809676,other_blood,blood,Leukemia,"B-cell, unspecified"
+ACH-001521,HKA-1,DHODH (1723),DHODH,1723,-0.2405832404064465,non_blood,skin,Skin Cancer,Squamous Cell Carcinoma
+ACH-001522,HMY-1,DHODH (1723),DHODH,1723,-0.1413942554637804,non_blood,skin,Skin Cancer,Melanoma
+ACH-001523,HSC-1,DHODH (1723),DHODH,1723,-0.1359659231229473,non_blood,skin,Skin Cancer,Squamous Cell Carcinoma
+ACH-001524,HSC-5,DHODH (1723),DHODH,1723,-0.2340038131511656,non_blood,skin,Skin Cancer,Squamous Cell Carcinoma
+ACH-001525,HT-3,DHODH (1723),DHODH,1723,-0.1244797350978952,non_blood,cervix,Cervical Cancer,Carcinoma
+ACH-001526,HuO9,DHODH (1723),DHODH,1723,-0.3082249058764392,non_blood,bone,Bone Cancer,Osteosarcoma
+ACH-001528,IHH-4,DHODH (1723),DHODH,1723,-0.7768251838741138,non_blood,thyroid,Thyroid Cancer,"Carcinoma, papillary"
+ACH-001529,JAR,DHODH (1723),DHODH,1723,-0.1059625072441814,non_blood,uterus,Endometrial/Uterine Cancer,Choriocarcinoma
+ACH-001530,JEG-3,DHODH (1723),DHODH,1723,-0.2018331606615928,non_blood,uterus,Endometrial/Uterine Cancer,Choriocarcinoma
+ACH-001532,JMU-RTK-2,DHODH (1723),DHODH,1723,-0.2575944258615264,non_blood,kidney,Rhabdoid,Malignant Rhabdoid Tumor
+ACH-001533,KARPAS 1718,DHODH (1723),DHODH,1723,-0.836892257571365,other_blood,lymphocyte,Lymphoma,Splenic
+ACH-001536,KKU-100,DHODH (1723),DHODH,1723,-0.1682790605063056,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, extrahepatic"
+ACH-001538,KKU-213,DHODH (1723),DHODH,1723,-0.0696045612988121,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001539,KML-1,DHODH (1723),DHODH,1723,-0.2842976764217273,other_blood,lymphocyte,Lymphoma,"B-cell, Non-Hodgkins"
+ACH-001542,KON,DHODH (1723),DHODH,1723,-0.3832309824689615,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-001543,KOSC-2,DHODH (1723),DHODH,1723,-0.0803683413908722,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-001544,KYAE-1,DHODH (1723),DHODH,1723,-0.356891915527075,non_blood,esophagus,Esophageal Cancer,Adenocarcinoma
+ACH-001547,LO68,DHODH (1723),DHODH,1723,-0.3085513169822418,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-001548,LS,DHODH (1723),DHODH,1723,-0.1559172440686481,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-001549,Lu-135,DHODH (1723),DHODH,1723,-0.2723616891585805,non_blood,lung,Lung Cancer,Small Cell Lung Cancer (SCLC)
+ACH-001550,MCC13,DHODH (1723),DHODH,1723,-0.2590146850657993,non_blood,skin,Skin Cancer,Merkel Cell Carcinoma
+ACH-001551,MCC14/2,DHODH (1723),DHODH,1723,0.0166285629487149,non_blood,skin,Skin Cancer,Merkel Cell Carcinoma
+ACH-001552,MCC26,DHODH (1723),DHODH,1723,-0.5251754154970446,non_blood,skin,Skin Cancer,Merkel Cell Carcinoma
+ACH-001554,mel-202,DHODH (1723),DHODH,1723,-0.2776331822825356,non_blood,eye,Eye Cancer,Uveal Melanoma
+ACH-001555,Mero-14,DHODH (1723),DHODH,1723,-0.0271624840193642,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-001556,Mero-25,DHODH (1723),DHODH,1723,-0.1759900538319256,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-001557,Mero-41,DHODH (1723),DHODH,1723,-0.2636949002912271,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-001558,Mero-48a,DHODH (1723),DHODH,1723,-0.3137717578792761,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-001559,Mero-82,DHODH (1723),DHODH,1723,-0.3288624811609025,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-001560,Mero-83,DHODH (1723),DHODH,1723,0.1047535550253023,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-001562,Mero-95,DHODH (1723),DHODH,1723,-0.2135999112591233,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-001563,MM127,DHODH (1723),DHODH,1723,-0.1814286732033215,non_blood,skin,Skin Cancer,"Melanoma, amelanotic"
+ACH-001566,MM370,DHODH (1723),DHODH,1723,-0.2776562760061186,non_blood,skin,Skin Cancer,Melanoma
+ACH-001567,MM383,DHODH (1723),DHODH,1723,-0.1787461578972649,non_blood,skin,Skin Cancer,Melanoma
+ACH-001568,MM386,DHODH (1723),DHODH,1723,-0.1541742244806714,non_blood,skin,Skin Cancer,Melanoma
+ACH-001570,MM426,DHODH (1723),DHODH,1723,-0.0152667213103408,non_blood,skin,Skin Cancer,Melanoma
+ACH-001574,MOLM-14,DHODH (1723),DHODH,1723,-0.7917553238182786,AML,blood,Leukemia,Acute Myelogenous Leukemia (AML)
+ACH-001577,MUTZ-8,DHODH (1723),DHODH,1723,-0.0125527571520561,AML,blood,Leukemia,Acute Myelogenous Leukemia (AML)
+ACH-001603,NH-12,DHODH (1723),DHODH,1723,-0.2896267818310202,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-001605,no.10,DHODH (1723),DHODH,1723,-0.2029200566808293,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-001606,no.11,DHODH (1723),DHODH,1723,-0.2762302757824781,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-001607,NOZ,DHODH (1723),DHODH,1723,-0.5201387778329376,non_blood,bile_duct,Gallbladder Cancer,Adenocarcinoma
+ACH-001608,NP 2,DHODH (1723),DHODH,1723,-0.1128773299852672,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-001609,NP 3,DHODH (1723),DHODH,1723,-0.0575648859667689,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-001610,NP 5,DHODH (1723),DHODH,1723,-0.1042212423085611,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-001611,NP 8,DHODH (1723),DHODH,1723,-0.0532322402593649,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-001616,OCI-LY18,DHODH (1723),DHODH,1723,-1.0586935357256442,other_blood,lymphocyte,Lymphoma,Diffuse Large B-cell Lymphoma (DLBCL)
+ACH-001618,OCI-M2,DHODH (1723),DHODH,1723,-0.7059684378311695,AML,blood,Leukemia,Acute Myelogenous Leukemia (AML)
+ACH-001619,OCUG-1,DHODH (1723),DHODH,1723,-0.2164359762063241,non_blood,bile_duct,Gallbladder Cancer,Adenocarcinoma
+ACH-001622,Onda 7,DHODH (1723),DHODH,1723,0.0643221630829494,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-001623,Onda 8,DHODH (1723),DHODH,1723,-0.2559776294518068,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-001624,Onda 9,DHODH (1723),DHODH,1723,-0.3193410447805224,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-001625,OSC-19,DHODH (1723),DHODH,1723,-0.4079860520602825,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-001626,OSC-20,DHODH (1723),DHODH,1723,-0.0497818628629033,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-001627,P4E6,DHODH (1723),DHODH,1723,-0.4826347261104383,non_blood,prostate,Prostate Cancer,Adenocarcinoma
+ACH-001628,PEA1,DHODH (1723),DHODH,1723,-0.2344086588510061,non_blood,ovary,Ovarian Cancer,Cystadenocarcinoma
+ACH-001630,PEO1,DHODH (1723),DHODH,1723,-0.1571148848563783,non_blood,ovary,Ovarian Cancer,Cystadenocarcinoma
+ACH-001632,PEO4,DHODH (1723),DHODH,1723,-0.1416608531928988,non_blood,ovary,Ovarian Cancer,Cystadenocarcinoma
+ACH-001634,PGA-1,DHODH (1723),DHODH,1723,-0.5524296309440299,other_blood,blood,Leukemia,"Chronic Lymphoblastic Leukemia (CLL), B-cell"
+ACH-001639,ROS-50,DHODH (1723),DHODH,1723,-0.6844445319157464,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), B-cell"
+ACH-001641,SAT,DHODH (1723),DHODH,1723,-0.118194883593823,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-001645,SEKI,DHODH (1723),DHODH,1723,-0.1331589399598892,non_blood,skin,Skin Cancer,Melanoma
+ACH-001647,SHI-1,DHODH (1723),DHODH,1723,-0.7119241585424683,AML,blood,Leukemia,Acute Myelogenous Leukemia (AML)
+ACH-001648,Shmac 4,DHODH (1723),DHODH,1723,-0.2426159987883486,non_blood,prostate,Prostate Cancer,Adenocarcinoma
+ACH-001649,Shmac 5,DHODH (1723),DHODH,1723,-0.4721437194958687,non_blood,prostate,Prostate Cancer,Adenocarcinoma
+ACH-001650,SISO,DHODH (1723),DHODH,1723,-0.1594945762733401,non_blood,cervix,Cervical Cancer,Cervical Adenocarcinoma
+ACH-001651,SKG-I,DHODH (1723),DHODH,1723,-0.2450233354053131,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Squamous Cell Carcinoma
+ACH-001652,SKG-II,DHODH (1723),DHODH,1723,-0.223241952055851,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Squamous Cell Carcinoma
+ACH-001653,SK-GT-2,DHODH (1723),DHODH,1723,-0.7013834354723932,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-001654,SK-GT-4,DHODH (1723),DHODH,1723,-0.1449917982477182,non_blood,esophagus,Esophageal Cancer,Adenocarcinoma
+ACH-001655,SKN,DHODH (1723),DHODH,1723,-0.5030779463898462,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Squamous Cell Carcinoma
+ACH-001656,SKNO-1,DHODH (1723),DHODH,1723,-0.7351802373040964,AML,blood,Leukemia,Acute Myelogenous Leukemia (AML)
+ACH-001664,SNU-638,DHODH (1723),DHODH,1723,-0.6397578201748062,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-001668,SUSA,DHODH (1723),DHODH,1723,-0.2004689754380528,non_blood,embryo,Teratoma,Testicular
+ACH-001669,TANOUE,DHODH (1723),DHODH,1723,-0.8992378849170681,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), B-cell"
+ACH-001670,TASK1,DHODH (1723),DHODH,1723,-0.3695291354928109,non_blood,peripheral_nervous_system,Brain Cancer,Primitive Neuroectodermal Tumor (PNET)
+ACH-001673,TFK-1,DHODH (1723),DHODH,1723,-0.923509744310437,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, extrahepatic"
+ACH-001674,TGW,DHODH (1723),DHODH,1723,-0.5710155269474032,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-001675,TR146,DHODH (1723),DHODH,1723,-0.3004769327534857,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-001677,U-2904,DHODH (1723),DHODH,1723,-0.4869939019606313,other_blood,lymphocyte,Lymphoma,B-cell
+ACH-001685,U-HO1,DHODH (1723),DHODH,1723,-0.159396526734596,other_blood,lymphocyte,Lymphoma,Hodgkins
+ACH-001687,UM-RC-3,DHODH (1723),DHODH,1723,-0.0334962368065652,non_blood,kidney,Kidney Cancer,Carcinoma
+ACH-001688,UM-RC-7,DHODH (1723),DHODH,1723,-0.1569631936515758,non_blood,kidney,Kidney Cancer,Carcinoma
+ACH-001690,UPCI-SCC-026,DHODH (1723),DHODH,1723,-0.0688045635533077,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-001692,UPCI-SCC-040,DHODH (1723),DHODH,1723,-0.1550651665982832,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-001694,UPCI-SCC-074,DHODH (1723),DHODH,1723,-0.0766518294707541,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-001696,UPCI-SCC-111,DHODH (1723),DHODH,1723,-0.3205708245568008,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-001698,UPCI-SCC-116,DHODH (1723),DHODH,1723,-0.007256970578571,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-001699,UPCI-SCC-131,DHODH (1723),DHODH,1723,-0.090159296206131,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-001701,UPCI-SCC-200,DHODH (1723),DHODH,1723,-0.2256808657262264,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-001702,VA-ES-BJ,DHODH (1723),DHODH,1723,-0.1887722164665889,non_blood,soft_tissue,Sarcoma,Epithelioid
+ACH-001707,WA-OSEL,DHODH (1723),DHODH,1723,-1.0228553577900246,other_blood,blood,Leukemia,"Chronic Lymphoblastic Leukemia (CLL), B-cell"
+ACH-001709,WSU-NHL,DHODH (1723),DHODH,1723,-0.6656035925760355,other_blood,lymphocyte,Lymphoma,B-cell
+ACH-001711,PFSK-1,DHODH (1723),DHODH,1723,-0.1026183292580427,non_blood,central_nervous_system,Brain Cancer,Primitive Neuroectodermal Tumor (PNET)
+ACH-001715,CAL-72,DHODH (1723),DHODH,1723,-0.2141024407417084,non_blood,bone,Bone Cancer,Osteosarcoma
+ACH-001719,OCI-C4P,DHODH (1723),DHODH,1723,-0.1582232761462454,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, clear cell"
+ACH-001735,SEMK2,DHODH (1723),DHODH,1723,-1.2365565854981333,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), B-cell"
+ACH-001736,HB1119,DHODH (1723),DHODH,1723,-1.2753634128685831,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), B-cell"
+ACH-001737,CTV-1-DM,DHODH (1723),DHODH,1723,-0.6779483314964859,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), T-cell"
+ACH-001740,RH28,DHODH (1723),DHODH,1723,-0.2373898590893733,non_blood,soft_tissue,Sarcoma,"Rhabdomyosarcoma, alveolar"
+ACH-001745,RhJT,DHODH (1723),DHODH,1723,-0.4374596319818832,non_blood,soft_tissue,Sarcoma,"Rhabdomyosarcoma, alveolar"
+ACH-001750,TTC442,DHODH (1723),DHODH,1723,0.0291879258316227,non_blood,soft_tissue,Sarcoma,"Rhabdomyosarcoma, embryonal"
+ACH-001765,Rh4,DHODH (1723),DHODH,1723,-0.3877442802531246,non_blood,soft_tissue,Sarcoma,"Rhabdomyosarcoma, alveolar"
+ACH-001786,SNU-1544,DHODH (1723),DHODH,1723,-0.364654028926773,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-001791,LPS6,DHODH (1723),DHODH,1723,-0.2995039674159113,non_blood,soft_tissue,Liposarcoma,
+ACH-001793,LPS27,DHODH (1723),DHODH,1723,-0.2501805788472553,non_blood,soft_tissue,Liposarcoma,
+ACH-001794,93T449,DHODH (1723),DHODH,1723,-0.1993459854689669,non_blood,soft_tissue,Liposarcoma,WDLPS
+ACH-001795,94T778,DHODH (1723),DHODH,1723,-0.1019299990983815,non_blood,soft_tissue,Liposarcoma,WDLPS
+ACH-001796,95T1000,DHODH (1723),DHODH,1723,-0.2390390253428729,non_blood,soft_tissue,Liposarcoma,WDLPS
+ACH-001799,LPS141,DHODH (1723),DHODH,1723,-0.0951166642107874,non_blood,soft_tissue,Liposarcoma,DDLPS
+ACH-001802,LPS853,DHODH (1723),DHODH,1723,-0.1522603420809445,non_blood,soft_tissue,Liposarcoma,DDLPS
+ACH-001804,LPS510,DHODH (1723),DHODH,1723,-0.3114178971736201,non_blood,soft_tissue,Liposarcoma,WD/DDLPS
+ACH-001814,OS252,DHODH (1723),DHODH,1723,-0.369378797434506,non_blood,bone,Bone Cancer,Osteosarcoma
+ACH-001819,MFM-223,DHODH (1723),DHODH,1723,-0.5059574633602525,non_blood,breast,Breast Cancer,Breast Ductal Carcinoma
+ACH-001820,COLO-824,DHODH (1723),DHODH,1723,-0.3957866584732355,non_blood,breast,Breast Cancer,
+ACH-001834,ICC10,DHODH (1723),DHODH,1723,-0.1142939193283286,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001835,ICC10-6,DHODH (1723),DHODH,1723,-0.7567851293975796,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001836,ICC10-8,DHODH (1723),DHODH,1723,-0.355326997336544,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001838,ICC12,DHODH (1723),DHODH,1723,-0.2811904570405713,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001839,ICC13-7,DHODH (1723),DHODH,1723,-0.2645992322956328,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001841,ICC15,DHODH (1723),DHODH,1723,-0.0904744313330698,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, extrahepatic"
+ACH-001842,ICC2,DHODH (1723),DHODH,1723,-0.4914820377250157,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001843,ICC3,DHODH (1723),DHODH,1723,-0.1531477084052299,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001844,ICC4,DHODH (1723),DHODH,1723,-0.5386070603389441,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001848,ICC8,DHODH (1723),DHODH,1723,-0.2273569331899462,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001849,ICC9,DHODH (1723),DHODH,1723,-0.1456838228333387,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001850,G415,DHODH (1723),DHODH,1723,-0.8983830931469952,non_blood,bile_duct,Gallbladder Cancer,Adenocarcinoma
+ACH-001852,HKGZ-CC,DHODH (1723),DHODH,1723,-0.0388871969477954,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001853,KMCH-1,DHODH (1723),DHODH,1723,-0.7619552062184023,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001856,RBE,DHODH (1723),DHODH,1723,-0.0466198842454415,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001857,SG231,DHODH (1723),DHODH,1723,-0.4914909126642137,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001858,SSP-25,DHODH (1723),DHODH,1723,-1.2297558439752725,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001861,TGBC1TKB,DHODH (1723),DHODH,1723,-1.0580246398266129,non_blood,bile_duct,Gallbladder Cancer,Adenocarcinoma
+ACH-001862,TGBC52TKB,DHODH (1723),DHODH,1723,-0.500522737459395,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, extrahepatic"
+ACH-001863,TKKK,DHODH (1723),DHODH,1723,-0.1733782675753019,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001864,YSCCC,DHODH (1723),DHODH,1723,-0.1811703995902914,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001955,Jhc-7,DHODH (1723),DHODH,1723,-0.117154902007534,non_blood,bone,Bone Cancer,Chordoma
+ACH-001956,Mug-Chor-1,DHODH (1723),DHODH,1723,-0.18503975249217,non_blood,bone,Bone Cancer,Chordoma
+ACH-001957,Um-Chor1,DHODH (1723),DHODH,1723,-0.3628686716403077,non_blood,bone,Bone Cancer,Chordoma
+ACH-001959,CC-LP-1,DHODH (1723),DHODH,1723,-0.1644082435392928,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001960,CC-SW-1,DHODH (1723),DHODH,1723,-0.0699129945312793,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, intrahepatic"
+ACH-001961,GB2,DHODH (1723),DHODH,1723,-0.2335935105980898,non_blood,bile_duct,Gallbladder Cancer,Adenocarcinoma
+ACH-001970,MM253,DHODH (1723),DHODH,1723,-0.3793188270406375,non_blood,skin,Skin Cancer,Melanoma
+ACH-001973,MM485,DHODH (1723),DHODH,1723,-0.7259838074243232,non_blood,skin,Skin Cancer,Melanoma
+ACH-001977,NO36,DHODH (1723),DHODH,1723,-1.020664641357592,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-001982,NZM3,DHODH (1723),DHODH,1723,-0.0979721706327623,non_blood,skin,Skin Cancer,Melanoma
+ACH-001991,NZOV9,DHODH (1723),DHODH,1723,-0.3163080535545292,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, endometrioid"
+ACH-001992,ONE58,DHODH (1723),DHODH,1723,-0.253250380699805,non_blood,lung,Lung Cancer,Mesothelioma
+ACH-001993,NALM-16,DHODH (1723),DHODH,1723,-1.048617690217973,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), B-cell"
+ACH-001997,ECC2,DHODH (1723),DHODH,1723,-0.1126145765537283,non_blood,bile_duct,Bile Duct Cancer,"Cholangiocarcinoma, extrahepatic"
+ACH-001999,950-5-BIK,DHODH (1723),DHODH,1723,-0.3817677288412091,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-002001,A375 SKIN CJ1,DHODH (1723),DHODH,1723,-0.5425945844449687,non_blood,skin,Skin Cancer,Melanoma
+ACH-002002,A375 SKIN CJ2,DHODH (1723),DHODH,1723,-0.6877030752116373,non_blood,skin,Skin Cancer,Melanoma
+ACH-002003,A375 SKIN CJ3,DHODH (1723),DHODH,1723,-0.4193009940447725,non_blood,skin,Skin Cancer,Melanoma
+ACH-002004,UACC62 SKIN CJ1,DHODH (1723),DHODH,1723,-0.360279530322479,non_blood,skin,Skin Cancer,Melanoma
+ACH-002005,SK-MEL-19,DHODH (1723),DHODH,1723,-0.730743054033022,non_blood,skin,Skin Cancer,Melanoma
+ACH-002014,Mel270,DHODH (1723),DHODH,1723,-0.3966425268141473,non_blood,eye,Eye Cancer,Uveal Melanoma
+ACH-002015,Mel285,DHODH (1723),DHODH,1723,-0.1534671234439068,non_blood,eye,Eye Cancer,Uveal Melanoma
+ACH-002016,Mel290,DHODH (1723),DHODH,1723,-0.2240315494812476,non_blood,eye,Eye Cancer,Uveal Melanoma
+ACH-002017,Omm1,DHODH (1723),DHODH,1723,-0.5116412336455475,non_blood,eye,Eye Cancer,Uveal Melanoma
+ACH-002018,Omm2.5,DHODH (1723),DHODH,1723,-0.1228454517665404,non_blood,eye,Eye Cancer,Uveal Melanoma
+ACH-002019,HOKUG,DHODH (1723),DHODH,1723,-0.3924342806121876,non_blood,cervix,Cervical Cancer,Glassy Cell Carcinoma
+ACH-002021,T3M-3,DHODH (1723),DHODH,1723,-0.4271636976787206,non_blood,uterus,Endometrial/Uterine Cancer,Choriocarcinoma
+ACH-002023,TGBC18TKB,DHODH (1723),DHODH,1723,-0.7345905645453491,non_blood,colorectal,Colon/Colorectal Cancer,"Adenocarcinoma, papillotubular"
+ACH-002024,ECC4,DHODH (1723),DHODH,1723,-0.5074570134894224,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-002025,TT1TKB,DHODH (1723),DHODH,1723,-0.8398705556370912,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-002026,HHUA,DHODH (1723),DHODH,1723,-1.0445600026570183,non_blood,uterus,Endometrial/Uterine Cancer,
+ACH-002027,HOUA-I,DHODH (1723),DHODH,1723,-0.2842989234426028,non_blood,uterus,Endometrial/Uterine Cancer,Endometrial Adenocarcinoma
+ACH-002029,SAS,DHODH (1723),DHODH,1723,-0.2491348184836238,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, tongue"
+ACH-002039,PK-8,DHODH (1723),DHODH,1723,-0.4353201913497087,non_blood,pancreas,Pancreatic Cancer,"Ductal Adenocarcinoma, exocrine"
+ACH-002041,HOTHC,DHODH (1723),DHODH,1723,-0.1964190859916574,non_blood,thyroid,Thyroid Cancer,Carcinoma
+ACH-002042,T3M-5,DHODH (1723),DHODH,1723,-0.2815138909158004,non_blood,thyroid,Thyroid Cancer,Squamous Cell Carcinoma
+ACH-002043,Ca9-22,DHODH (1723),DHODH,1723,-0.2013944485630041,non_blood,upper_aerodigestive,Head and Neck Cancer,"Carcinoma, gingival"
+ACH-002044,HSQ-89,DHODH (1723),DHODH,1723,-0.9975429352355774,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, sinus"
+ACH-002045,HO-1-u-1,DHODH (1723),DHODH,1723,-0.413354518298802,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-002046,HTMMT,DHODH (1723),DHODH,1723,-0.3420865323498134,non_blood,uterus,Endometrial/Uterine Cancer,Malignant Mixed Mullerian Tumor (MMMT)
+ACH-002048,RMS-YM,DHODH (1723),DHODH,1723,-0.2155138863992241,non_blood,soft_tissue,Sarcoma,"Rhabdomyosarcoma, embryonal"
+ACH-002055,TL-1,DHODH (1723),DHODH,1723,-0.7697120316720756,other_blood,lymphocyte,Lymphoma,"B-cell, Non-Hodgkins, Burkitts"
+ACH-002059,P30/OHK,DHODH (1723),DHODH,1723,-0.7377174477845759,other_blood,blood,Leukemia,"Acute Lymphoblastic Leukemia (ALL), B-cell"
+ACH-002061,P2UR/K-562,DHODH (1723),DHODH,1723,-1.5370376616795285,other_blood,blood,Leukemia,Chronic Myelogenous Leukemia (CML)
+ACH-002062,SLVL,DHODH (1723),DHODH,1723,-0.4571343006215619,other_blood,lymphocyte,Lymphoma,B-cell
+ACH-002066,HS-Sch-2,DHODH (1723),DHODH,1723,-0.1263817417689604,non_blood,central_nervous_system,Sarcoma,MPNST
+ACH-002067,NOS-1,DHODH (1723),DHODH,1723,-0.105206726560223,non_blood,bone,Bone Cancer,Osteosarcoma
+ACH-002069,HS-Os-1,DHODH (1723),DHODH,1723,-0.2701893057306854,non_blood,bone,Bone Cancer,Osteosarcoma
+ACH-002080,TN-2,DHODH (1723),DHODH,1723,-0.2946087107535627,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-002083,NB69,DHODH (1723),DHODH,1723,-0.1322001257368037,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-002084,MMAc,DHODH (1723),DHODH,1723,0.0132192316801867,non_blood,skin,Skin Cancer,Melanoma
+ACH-002105,ES4,DHODH (1723),DHODH,1723,-0.0636642862788065,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-002106,ES5,DHODH (1723),DHODH,1723,-0.5849063345202081,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-002109,ES8,DHODH (1723),DHODH,1723,-0.0312392620958691,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-002110,EW-1,DHODH (1723),DHODH,1723,-0.3489280131986607,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-002114,EW-16,DHODH (1723),DHODH,1723,-0.240192838527548,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-002116,EW-22,DHODH (1723),DHODH,1723,-0.3021086068070862,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-002119,EW-7,DHODH (1723),DHODH,1723,-0.2359054034051157,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-002140,Hey,DHODH (1723),DHODH,1723,-0.1586159590426648,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-002141,HSC-39,DHODH (1723),DHODH,1723,-0.7620372242722846,non_blood,gastric,Gastric Cancer,"Adenocarcinoma, signet ring cell"
+ACH-002143,IST-MEL1,DHODH (1723),DHODH,1723,-0.1261169210835223,non_blood,skin,Skin Cancer,Melanoma
+ACH-002150,LB1047-RCC,DHODH (1723),DHODH,1723,-0.2597713750602817,non_blood,kidney,Kidney Cancer,Renal Cell Carcinoma
+ACH-002156,LC-1-sq,DHODH (1723),DHODH,1723,-0.3293025646593241,non_blood,lung,Lung Cancer,"Non-Small Cell Lung Cancer (NSCLC), Squamous Cell Carcinoma"
+ACH-002160,MC-IXC,DHODH (1723),DHODH,1723,-0.3451990201537182,non_blood,bone,Bone Cancer,Ewings Sarcoma
+ACH-002161,MKN28,DHODH (1723),DHODH,1723,-0.5578905479998888,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-002179,OCUB-M,DHODH (1723),DHODH,1723,-0.4854503335030872,non_blood,breast,Breast Cancer,Carcinoma
+ACH-002181,OVCA420,DHODH (1723),DHODH,1723,-0.2652079036627837,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, serous"
+ACH-002183,OVMIU,DHODH (1723),DHODH,1723,-0.4060159867813665,non_blood,ovary,Ovarian Cancer,"Adenocarcinoma, high grade serous"
+ACH-002186,PL4,DHODH (1723),DHODH,1723,-0.163511596307524,non_blood,pancreas,Pancreatic Cancer,Ductal Adenocarcinoma
+ACH-002189,RCC-FG2,DHODH (1723),DHODH,1723,-0.0709886665240507,non_blood,kidney,Kidney Cancer,"Renal Carcinoma, clear cell"
+ACH-002198,SCH,DHODH (1723),DHODH,1723,-0.7196983057672174,non_blood,gastric,Gastric Cancer,Choriocarcinoma
+ACH-002202,TMK-1,DHODH (1723),DHODH,1723,-0.5185812743528212,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-002210,ARH-77,DHODH (1723),DHODH,1723,-0.6932823400265575,excluded,blood,Non-Cancerous,
+ACH-002212,BB30-HNC,DHODH (1723),DHODH,1723,-0.167063949486773,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-002217,BE2-M17,DHODH (1723),DHODH,1723,-0.3147104445150974,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-002228,D-423MG,DHODH (1723),DHODH,1723,-0.5276783672342416,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-002229,D-502MG,DHODH (1723),DHODH,1723,-0.1114955796427051,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-002230,D-542MG,DHODH (1723),DHODH,1723,-0.2134695205922885,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-002233,DIFI,DHODH (1723),DHODH,1723,-0.8814017742337126,non_blood,colorectal,Colon/Colorectal Cancer,Colorectal Carcinoma
+ACH-002234,DOK,DHODH (1723),DHODH,1723,-0.2901358409836105,non_blood,upper_aerodigestive,Head and Neck Cancer,Oral Dysplasia
+ACH-002239,H3118,DHODH (1723),DHODH,1723,-0.2046598634422613,non_blood,upper_aerodigestive,Head and Neck Cancer,"Carcinoma, mucoepidermoid"
+ACH-002243,HCE-4,DHODH (1723),DHODH,1723,-0.0546824105560401,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-002247,IM-9,DHODH (1723),DHODH,1723,-1.205577318003231,excluded,blood,Non-Cancerous,
+ACH-002249,JHU-011,DHODH (1723),DHODH,1723,-0.2991897194625502,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, laryngeal"
+ACH-002250,JHU-022,DHODH (1723),DHODH,1723,-0.2070469158928472,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, oral"
+ACH-002251,JHU-029,DHODH (1723),DHODH,1723,-0.0977506939138401,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, laryngeal"
+ACH-002257,KINGS-1,DHODH (1723),DHODH,1723,-0.0910018088343143,non_blood,central_nervous_system,Brain Cancer,"Astrocytoma, anaplastic"
+ACH-002261,KP-N-YS,DHODH (1723),DHODH,1723,-0.3030217352430197,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-002263,KYSE-220,DHODH (1723),DHODH,1723,-0.7942622524424501,non_blood,esophagus,Esophageal Cancer,Squamous Cell Carcinoma
+ACH-002265,LB771-HNC,DHODH (1723),DHODH,1723,-0.2111384578003186,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-002269,LNZTA3WT4,DHODH (1723),DHODH,1723,-0.5071072874818083,non_blood,central_nervous_system,Brain Cancer,Astrocytoma
+ACH-002278,NB10,DHODH (1723),DHODH,1723,-0.2637330527158276,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-002280,NB13,DHODH (1723),DHODH,1723,-0.5713861344294049,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-002282,NB17,DHODH (1723),DHODH,1723,-0.1836255847817995,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-002283,NB5,DHODH (1723),DHODH,1723,-0.1758883579696657,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-002284,NB6,DHODH (1723),DHODH,1723,-0.2533978657379508,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-002285,NB7,DHODH (1723),DHODH,1723,-0.3132139178392895,non_blood,peripheral_nervous_system,Neuroblastoma,
+ACH-002294,PCI-15A,DHODH (1723),DHODH,1723,-0.3617528079286882,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-002295,PCI-30,DHODH (1723),DHODH,1723,-0.4996713025053283,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-002296,PCI-38,DHODH (1723),DHODH,1723,-0.157707683536118,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-002297,PCI-4B,DHODH (1723),DHODH,1723,-0.2696321933890016,non_blood,upper_aerodigestive,Head and Neck Cancer,"Squamous Cell Carcinoma, laryngeal"
+ACH-002298,PCI-6A,DHODH (1723),DHODH,1723,-0.6993809642555784,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-002304,SK-MG-1,DHODH (1723),DHODH,1723,-0.2196059488285549,non_blood,central_nervous_system,Brain Cancer,Glioma
+ACH-002305,SKN-3,DHODH (1723),DHODH,1723,-0.1908261311137868,non_blood,upper_aerodigestive,Head and Neck Cancer,Squamous Cell Carcinoma
+ACH-002399,21NT,DHODH (1723),DHODH,1723,-0.4960778362332144,non_blood,breast,Breast Cancer,Carcinoma
+ACH-002446,CCLF_UPGI_0005_T,DHODH (1723),DHODH,1723,-0.2132826362841106,non_blood,gastric,Gastric Cancer,Adenocarcinoma
+ACH-002458,HT144 SKIN FV1,DHODH (1723),DHODH,1723,-0.2385009950960261,non_blood,skin,Skin Cancer,Melanoma
+ACH-002459,HT144 SKIN FV3,DHODH (1723),DHODH,1723,-0.2450313355781157,non_blood,skin,Skin Cancer,Melanoma
+ACH-002460,HT144 SKIN FV2,DHODH (1723),DHODH,1723,-0.3582110969972869,non_blood,skin,Skin Cancer,Melanoma
+ACH-002461,RVH421 SKIN FV1,DHODH (1723),DHODH,1723,-0.3818451286528658,non_blood,skin,Skin Cancer,Melanoma
+ACH-002462,RPE1-ss48,DHODH (1723),DHODH,1723,-0.0922584681801611,excluded,eye,Non-Cancerous,
+ACH-002463,RPE1-ss77,DHODH (1723),DHODH,1723,-0.1785516822758018,excluded,eye,Non-Cancerous,
+ACH-002464,RPE1-ss6,DHODH (1723),DHODH,1723,-0.3046923313610004,excluded,eye,Non-Cancerous,
+ACH-002465,RPE1-ss119,DHODH (1723),DHODH,1723,-0.1826359141129572,excluded,eye,Non-Cancerous,
+ACH-002467,RPE1-ss51,DHODH (1723),DHODH,1723,-0.1122009686488288,excluded,eye,Non-Cancerous,
+ACH-002471,PSS008,DHODH (1723),DHODH,1723,-0.5123309724249818,non_blood,bone,Bone Cancer,Osteosarcoma
+ACH-002508,WM3211,DHODH (1723),DHODH,1723,-0.0530269285480167,non_blood,skin,Skin Cancer,"Melanoma, acral"
+ACH-002510,M040416,DHODH (1723),DHODH,1723,-0.6930939287485351,non_blood,skin,Skin Cancer,"Melanoma, acral"
+ACH-002511,M140325,DHODH (1723),DHODH,1723,-0.1331946410683288,non_blood,skin,Skin Cancer,"Melanoma, mucosal"
+ACH-002647,CCC-5,DHODH (1723),DHODH,1723,-0.6975669269055658,non_blood,gastric,Gastric Cancer,
+ACH-002659,JVE-127,DHODH (1723),DHODH,1723,-1.1250603558003105,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-002664,JVE-253,DHODH (1723),DHODH,1723,-0.1801681007560328,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-002669,KP-363T,DHODH (1723),DHODH,1723,-0.6138389612739712,non_blood,colorectal,Colon/Colorectal Cancer,Adenocarcinoma
+ACH-002672,MAPAC-HS-77,DHODH (1723),DHODH,1723,-0.4468625143244057,non_blood,pancreas,Pancreatic Cancer,Carcinoma
+ACH-002680,170-MG-BA,DHODH (1723),DHODH,1723,-0.022018154810559,non_blood,central_nervous_system,Brain Cancer,Glioblastoma
+ACH-002687,WM3772F,DHODH (1723),DHODH,1723,-0.1746110603758271,non_blood,eye,Eye Cancer,Uveal Melanoma
+ACH-002693,S462,DHODH (1723),DHODH,1723,-0.2311888224440769,non_blood,peripheral_nervous_system,Sarcoma,MPNST
+ACH-002710,MPNST-724,DHODH (1723),DHODH,1723,-0.1467245882005058,non_blood,peripheral_nervous_system,Sarcoma,MPNST
+ACH-002785,NCC-LMS1-C1,DHODH (1723),DHODH,1723,-0.6076016901515853,excluded,soft_tissue,Unknown,Leiomyosarcoma
+ACH-002800,NCC-MPNST2-C1,DHODH (1723),DHODH,1723,-0.1574035814594538,excluded,peripheral_nervous_system,Unknown,MPNST
+ACH-002834,PSS131R,DHODH (1723),DHODH,1723,-0.1850870275126411,non_blood,bone,Bone Cancer,Osteosarcoma
+ACH-002847,YUHOIN 06-50,DHODH (1723),DHODH,1723,-0.0968728174493714,excluded,unknown,Unknown,"Melanoma, mucosal"
+ACH-002874,A375_RPMI,DHODH (1723),DHODH,1723,-0.8077149300058741,excluded,skin,Unknown,Melanoma
+ACH-002875,RVH421_RPMI,DHODH (1723),DHODH,1723,-0.4756254034335631,excluded,skin,Unknown,Melanoma
+ACH-002926,UPMD1,DHODH (1723),DHODH,1723,-1.2016374773535126,excluded,unknown,Unknown,"Melanoma, uveal"

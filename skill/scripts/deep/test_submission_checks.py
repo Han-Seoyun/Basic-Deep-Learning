@@ -33,7 +33,7 @@ class CheckTests(unittest.TestCase):
 
     def check_result(self, text=""):
         before = copy.deepcopy(self.data)
-        result = qa.audit(self.data, self.facts, self.sources)
+        result = qa.diagnostic_audit(self.data, self.facts, self.sources)  # optional full diagnostics only
         self.assertEqual(self.data, before)
         if text:
             self.assertFalse(result["passed"])

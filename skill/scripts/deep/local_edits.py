@@ -48,6 +48,14 @@ def _registered_support(bundle, findings):
         registered = {}
     errors = ' '.join(findings.get('errors', []))
     support = {'science_contract': bundle['facts']['science_contract']}
+    if 'posthoc' in bundle['facts']:
+        support['priority'] = bundle['facts']['final_candidate']
+        for key, pattern in [('candidate_context',r'결론|후속|유사체|CNN|B5O|접촉|CHEMBL|비교|M2M|GNINA|11개'),
+                             ('aml_public',r'세포|AML|DepMap|CRISPR'),
+                             ('selectivity',r'선택성|표적|MEN1|KDM1A|ENPP1|WEE1'),
+                             ('stereo_sensitivity',r'입체|stereo')]:
+            if re.search(pattern,errors,re.I) and key in bundle['facts']['posthoc']:
+                support[key] = bundle['facts']['posthoc'][key]
     course = 'experiment/source_review/course_evidence.json'
     if course in registered:
         support['course_evidence'] = registered[course]

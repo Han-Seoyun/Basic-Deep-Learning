@@ -58,8 +58,8 @@ class SemanticRetryTests(unittest.TestCase):
             with self.assertRaises(gate.SemanticModelError):
                 gate.review(self.bundle,self.data,'key',Path(folder),timeout=10)
             self.assertEqual(api.call_count,1)
-        rejected=json.dumps({'checks':{**dict.fromkeys(gate.TOPICS,True),'writing':False},'issues':[
-            {'topic':'writing','where':'overview','error':'모호함','evidence':'overview'}]},ensure_ascii=False)
+        rejected=json.dumps({'checks':{**dict.fromkeys(gate.TOPICS,True),'numbers':False},'issues':[
+            {'topic':'numbers','where':'overview','error':'모호함','evidence':'overview'}]},ensure_ascii=False)
         with tempfile.TemporaryDirectory() as folder, patch.object(
                 gate.urllib.request,'urlopen',return_value=response(rejected)) as api:
             self.assertFalse(gate.review(self.bundle,self.data,'key',Path(folder),timeout=10)['passed'])

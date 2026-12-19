@@ -425,6 +425,9 @@ def package(run_id):
                            ('04_visual_selection.json', 'visual_selection')]:
         add(f'report/orchestration/{run_id}/{filename}', role, f'Validated output from {filename}')
     import course_evidence as course
+    from posthoc import STUDIES
+    for name,path in STUDIES.items():
+        add(path, 'posthoc', 'Post-selection evidence only: ' + name)
     add(course.PACKET, 'analysis', 'Course audit: target crosswalk, ID trace, model provenance and held-out ranking')
     add('experiment/validation_figures/evidence.json', 'analysis', 'Additional validation from frozen predictions, cross validation, assay separation, benchmarking, matched generation and docking controls')
     add('experiment/validation_figures/index.json', 'chart_data', 'Chart meanings, input definitions and verification hashes')

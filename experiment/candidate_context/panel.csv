@@ -1,0 +1,12 @@
+id,smiles
+CHEMBL38434,Cc1c(-c2ccc(-c3ccccc3F)cc2)nc2ccc(F)cc2c1C(=O)O
+CHEMBL4931814,C[C@H](Oc1ccccc1F)c1nnc2n1CCCC2
+CHEMBL5952135,COc1ncccc1-c1cc(F)c(N(C)CCCC(=O)O)c(F)c1
+CHEMBL973,C/C(O)=C(\C#N)C(=O)Nc1ccc(C(F)(F)F)cc1
+M2M_0001,CC(Oc1ccccc1F)c1nnc2n1CCCCC2
+M2M_0009,CC(Oc1ccccc1F)c1nnc2n1CCCC2
+M2M_0023,CCOC(=O)c1c(F)cccc1O[C@H](C)c1nnc2n1CCCC2
+M2M_0026,C[C@H](Oc1ccccc1F)c1nnc2n1CCCCC2
+M2M_0030,C[C@@H](Oc1ccccc1F)c1nnc2n1CCCCC2
+M2M_0155,C[C@@H](Oc1ccccc1F)c1cnc2n1CCCC2
+M2M_0233,C[C@@H](Oc1cccc(F)c1O)c1nnc2n1CCCC2

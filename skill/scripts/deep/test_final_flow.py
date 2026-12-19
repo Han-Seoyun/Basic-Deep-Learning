@@ -51,8 +51,8 @@ class FinalFlow(unittest.TestCase):
         self.assertEqual(result['errors'],[])
         gate=r._module('semantic_gate')
         def verdict(ok):
-            return answer(json.dumps(dict(checks={k:ok or k!='writing' for k in gate.TOPICS},
-                issues=[] if ok else [dict(topic='writing',where='sections[0]',error='fixture',evidence='test')])))
+            return answer(json.dumps(dict(checks={k:ok or k!='numbers' for k in gate.TOPICS},
+                issues=[] if ok else [dict(topic='numbers',where='sections[0]',error='fixture',evidence='test')])))
         fixed=dict(data,title='교정 검증 시험')
         with tempfile.TemporaryDirectory() as f, patch('urllib.request.urlopen',side_effect=[
                 answer(json.dumps(data)),verdict(False),answer(json.dumps(fixed)),verdict(True)]) as api:

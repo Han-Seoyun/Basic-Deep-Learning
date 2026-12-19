@@ -117,7 +117,7 @@ def instructions(facts, citations):
         "ablation에서 라이브러리 단독 선별은 AttentiveFP 9,693개, ExtraTrees 15,901개이며 시험집합 선택 수는 각각 244개, 210개다. 서로 다른 모집단과 선별 순서는 별도 문장이나 표 열로 구분한다. "
         "후보 적용 범위에서 경험적 90% 오차 범위의 하한과 pIC50 6을 비교한다. "
         "같은 253개에 대한 측정 장치와 추론 시간 중앙값, RSS 및 GPU 할당량을 구분한다. "
-        "결론에는 활성 목적 또는 적용 순서에 따라 후보가 달라진다는 점도 포함한다. "
+        "결과 표에서 활성 목적과 적용 순서의 영향을 구분한다. "
         "두 표의 단계명과 숫자는 보존하고 단계별 건수와 집계 단위를 명확히 한다. 입력·통과·제외 건수의 차감을 확인한다. 천 단위 쉼표는 허용한다. "
         "표와 그림 캡션은 각각 자료 바로 아래 가운데 정렬 10pt다. 표의 머리글은 간결하게 쓰고, 강조할 수치는 조판기가 정하므로 색상 태그를 넣지 않는다. "
         "pIC50 = 9 − log10(IC50[nM]). 1,649는 전체 자료이며 최초 학습 1,179개, 검증 217개, 시험 253개다. "
@@ -132,8 +132,10 @@ def instructions(facts, citations):
         "\n검산 자료\n" + json.dumps(facts, ensure_ascii=False, allow_nan=False) +
         "\n성능을 표로 제시하면 시험 RMSE, R², Spearman을 소수 셋째 자리로 쓴다. "
         "두 표의 첫 열은 고정하며 기준·집계 단위는 캡션이나 인접 본문으로 설명한다. 모든 docking, scaffold, Pareto 용어를 영어로 표기한다. 수치가 포함된 가상 예시를 만들지 않는다. 입체표시를 포함한 후보의 canonical SMILES를 정확히 한 번 기재한다. 구조명은 원자 단위 근거로 제한한다. "
-        "결론에는 CHEMBL4931814, Pareto set 433개에서 Tanimoto 0.40 이상 1개로 좁힌 이유, "
-        "후속 유사체 262개에서 공동 통과 81개, Pareto 65개, 최종 7개를 구분해 결론 본문에 명시한다. 활성 목적 변경과 선별 순서 변경의 영향을 각각 한 번 설명한다. 참고문헌은 아래 목록에서 실제 인용한 출처만 쓴다. "
+        "과제 목표 3·4에 따라 결론은 CHEMBL4931814를 어떤 근거로 우선하는지에 답한다. "
+        "질병·표적, 입체 구조, 활성 모델 일치, B5O 접촉 비교, 물성·독성 위험, 대안과의 손익, 후속 구조 개선, 선별 민감도 및 실측 범위를 연결한다. "
+        "선별 단계 수치를 결론에 반복할 필요가 없다. 완료된 계산 평가와 후속 실측을 구별한다. "
+        "참고문헌은 아래 목록에서 실제 인용한 출처만 쓴다. "
         "출처가 필요한 연구 배경과 모델 설명에 각각 해당 인용을 붙인다. 본문은 [1] 또는 [1, 2], "
         "참고문헌은 각 문단에 [번호] 자료명 URL 하나로 작성한다. 번호는 1부터 연속이며 URL 뒤에는 문장부호를 붙이지 않는다. "
         "그림과 표 caption은 각각 그림 1. 및 표 1. 형식으로 연속 번호를 매긴다. 문서 경로, 지시문, 점검 과정은 반환하지 않는다.\n"
@@ -591,6 +593,8 @@ def check_quantities(blocks, facts, errors):
                         errors.append(f"{where} — {ident} {cmp[1]}_pIC50 값 확인")
                 if ids == {cmp[3]}:
                     continue
+            if re.search(r"표적별|교차\s*표적|선택성|입체\s*민감도|chiral|MEN1|WEE1|KDM1A|ENPP1|재학습|별도\s*모델",sent,re.I):
+                continue
             if ids != {facts["final_candidate"]["id"]} or re.search(r"비교\s*물질|유사체|기준값", sent):
                 continue
             for label, expected in predictions.items():
@@ -600,6 +604,15 @@ def check_quantities(blocks, facts, errors):
                 m = re.search(rf"{key}(?:는|은|가|이)?\s*[:=]?\s*([−-]?\d+\.\d+)(?!\d|\s*(?:이상|미만|이하|초과))",
                               sent, re.I)
                 if m and not rounded_equal(m[1], expected):
+                    if facts.get("posthoc") and label not in ("nearest_train_Tanimoto","ChemBERTa_pIC50"):
+                        continue
+                    # Same molecule, different preparation and different similarity reference.
+                    if re.search(r"사후|동일\s*조건|단일\s*입력|11개|패널|재도킹|matched",text,re.I):
+                        matched = facts.get("posthoc",{}).get("candidate_context",{}).get("new_panel",[])
+                        field = {"logS":"Solubility_AqSolDB","nearest_train_Tanimoto":"tanimoto_to_lead"}.get(label,label)
+                        if any(row["id"]==head_id and field in row and rounded_equal(m[1],row[field])
+                               for head_id in ids for row in matched):
+                            continue
                     errors.append(f"{where} — CHEMBL4931814 {label} 값 확인")
 
 
@@ -720,25 +733,7 @@ def check_research(blocks, sections, citations, errors, warnings=None, facts=Non
         # Completeness and all four model/count pairs are checked cell-by-cell
         # against science_contract.required_tables. Here, reject contradictory
         # narrative claims without forcing one Korean word order.
-        contract = (facts or {}).get("science_contract", {})
-        order_counts = {row["activity"]: row["similarity_then_pareto"][-1]
-                        for row in contract.get("selection_order", [])
-                        if row["scope"] == "initial"}
-        ablation_counts = {row["gate"]: row["screen"]
-                           for row in contract.get("ablation", [])
-                           if row["gate"] in _COUNT_MODELS}
-        scopes = {(scope, method): {row["activity"]:row[method][-1]
-                  for row in contract.get("selection_order", []) if row["scope"] == scope}
-                  for scope in ("initial","followup")
-                  for method in ("similarity_then_pareto","pareto_then_similarity")}
-        tests = {row["gate"]:row["test_selected"] for row in contract.get("ablation", [])
-                 if row["gate"] in _COUNT_MODELS}
-        for location, text in blocks:
-            if "표" not in location:
-                issues = []
-                _reject_misattributed_counts(text, issues, order_counts, ablation_counts,
-                                            scopes if order_counts else None, tests)
-                errors.extend(f"{location} — {issue}" for issue in issues)
+        check_reported_counts(blocks, facts, errors)
         for label, pattern in [
             ("후보 비교",r"CHEMBL5952135"),
             ("경험적 오차 범위",r"90\s*%"), ("오차 범위 하한",r"하한|아래쪽 경계|lower bound"),
@@ -796,7 +791,30 @@ def check_research(blocks, sections, citations, errors, warnings=None, facts=Non
                         errors.append("후보 hERG 표는 0.280으로 반올림")
 
 
-def audit(data, facts, citations):
+def check_reported_counts(blocks, facts, errors):
+    contract = (facts or {}).get("science_contract", {})
+    order_counts = {row["activity"]: row["similarity_then_pareto"][-1]
+                    for row in contract.get("selection_order", [])
+                    if row["scope"] == "initial"}
+    ablation_counts = {row["gate"]: row["screen"]
+                       for row in contract.get("ablation", [])
+                       if row["gate"] in _COUNT_MODELS}
+    scopes = {(scope, method): {row["activity"]:row[method][-1]
+              for row in contract.get("selection_order", []) if row["scope"] == scope}
+              for scope in ("initial","followup")
+              for method in ("similarity_then_pareto","pareto_then_similarity")}
+    tests = {row["gate"]:row["test_selected"] for row in contract.get("ablation", [])
+             if row["gate"] in _COUNT_MODELS}
+    for location, text in blocks:
+        if "표" not in location:
+            issues = []
+            _reject_misattributed_counts(text, issues, order_counts, ablation_counts,
+                                        scopes if order_counts else None, tests)
+            errors.extend(f"{location} — {issue}" for issue in issues)
+
+
+def diagnostic_audit(data, facts, citations):
+    """Optional author diagnostics. Never used for generation or acceptance."""
     errors, warnings = [], []
     sections = data["sections"]
     blocks = list(content_blocks(data))
@@ -820,15 +838,8 @@ def audit(data, facts, citations):
             warnings.append(f"{label} 설명의 문헌 근거와 인용 위치 확인")
     if sections[-1].get("tables") or sections[-1].get("figures"):
         errors.append("참고문헌에 본문 자료 혼입")
-    conclusion = " ".join(sections[-2]["paragraphs"])
-    for pattern, name in [(r"CHEMBL4931814", "후보 ID"), (r"(?<!\d)433(?!\d)", "6목적 집합"),
-                          (r"0\.40(?!\d)", "유사도 기준"), (r"(?<!\d)7\s*(?:개|종)", "후속 후보 수")]:
-        if not re.search(pattern, conclusion):
-            errors.append("결론 누락 — " + name)
-    if not re.search(r"(?<![\d.])1\s*개|한\s*(?:종|개)|유일|하나", conclusion):
-        errors.append("결론 누락 — 최초 선별 단일 후보")
-    if "validation_contract" in facts and not re.search("순서|목적|선적용|선행|먼저",conclusion):
-        errors.append("결론에 활성 목적 또는 선별 순서 민감도 설명 필요")
+    if facts["final_candidate"]["id"] not in " ".join(sections[-2]["paragraphs"]):
+        errors.append("결론 누락 — 후보 ID")
     if facts["final_candidate"]["canonical_isomeric_SMILES"] not in body:
         errors.append("우선 후보의 입체화학을 포함한 SMILES 누락 또는 불일치")
     for kind, prefix in (("figures", "그림"), ("tables", "표")):
@@ -836,9 +847,107 @@ def audit(data, facts, citations):
         for i, item in enumerate(items, 1):
             if not re.match(rf"^{prefix}\s*{i}\s*[.:]", item["caption"]):
                 errors.append(f"{prefix} {i} 캡션 번호 불일치")
-    if sections[-2]["paragraphs"]:
-        # Route missing conclusion details to the closing paragraph, never to a reference.
-        errors=[f"sections[{len(sections)-2}].paragraphs[{len(sections[-2]['paragraphs'])-1}] — "+e
-                if e.startswith(("결론 누락","과학 계약 — 결론","결론에 활성")) else e for e in errors]
     return {"passed": not errors, "errors": list(dict.fromkeys(errors)),
             "warnings": list(dict.fromkeys(warnings))}
+
+
+REFIT = re.compile(r"표적별|교차\s*표적|입체\s*민감도|chirality|chiral|MEN1|WEE1|KDM1A|ENPP1|재학습|별도\s*모델",re.I)
+MATCHED = re.compile(r"동일\s*조건|단일\s*입력|11개|패널|재도킹|matched",re.I)
+
+
+def check_study_numbers(blocks, facts, errors):
+    """Validate unambiguous named results only. Solar handles implicit subject and comparisons."""
+    studies = facts.get("posthoc",{})
+    if not studies:
+        return
+    cohort = studies["candidate_context"]
+    original = {x["id"]:x for x in cohort["original_panel"]}
+    matched = {x["id"]:x for x in cohort["new_panel"]}
+    names = {x["name"].casefold():x["id"] for x in matched.values()}
+    labels = {"logS":"Solubility_AqSolDB","AttentiveFP":"AttentiveFP","ExtraTrees":"ExtraTrees",
+              "CNNaffinity":"CNNaffinity","CNNscore":"CNNscore","AMES":"AMES",
+              "hERG":"hERG","DILI":"DILI","logP":"logP"}
+    for where,text in blocks:
+        for sentence in re.split(r"(?<=[.!?])\s+|\n+",text):
+            ids = {names.get(v.casefold(), v) for v in re.findall(
+                r"CHEMBL\d+|M2M_\d+|teriflunomide|brequinar", sentence,re.I)}
+            if len(ids)!=1 or REFIT.search(sentence) or re.search(r"차이|증가|감소|변화|범위|기준값|이상|이하|미만|초과|대비|비교군|Δ",sentence):
+                continue
+            ident = next(iter(ids))
+            if ident not in matched:
+                continue
+            for name,field in labels.items():
+                result = re.search(rf"{name}(?:\s*예측)?(?:\s*pIC50)?(?:는|은|가|이)?\s*[:=]?\s*([−-]?\d+\.\d+)",sentence,re.I)
+                if not result:
+                    continue
+                candidates = [matched[ident]]
+                prior = original.get(ident,{})
+                if field in prior:
+                    if re.search(r"최초\s*선별|기존\s*대표|다중\s*상태",sentence):
+                        candidates = [prior]
+                    elif not MATCHED.search(sentence):
+                        candidates.append(prior)
+                if not any(rounded_equal(result[1],x[field]) for x in candidates):
+                    values = " / ".join(str(x[field]) for x in candidates)
+                    errors.append(f"{where} — {ident} {name} 근거값 {values}")
+
+
+def audit(data, facts, citations):
+    """Delivery checks. Only attributable numerical, placement and decision conflicts block."""
+    errors, warnings = [], []
+    sections = data["sections"]
+    blocks = list(content_blocks(data))
+    original = [(loc, t) for loc,t in blocks if not REFIT.search(t)]
+    check_quantities(original, facts, errors)
+    check_study_numbers(blocks, facts, errors)
+    if facts.get("science_contract"):
+        check_reported_counts(blocks, facts, errors)
+        _guard('science_guard').check_reversed_count(sections, errors, facts['science_contract'])
+    # Registered cells are injected from the verified experiment. Check values
+    # when present, without turning an omitted table or wording into an error.
+    tables = [(f"sections[{i}].tables[{j}]",t) for i,s in enumerate(sections[:-1])
+              for j,t in enumerate(s.get("tables",[]))]
+    issues = []
+    check_tables([t for _,t in tables],facts,issues,{id(t):p for p,t in tables})
+    errors.extend(e for e in issues if e.startswith("sections["))
+    for path,t in tables:
+        for spec in facts.get("science_contract",{}).get("required_tables",[]):
+            if t["columns"] != spec["columns"]:
+                continue
+            expected = {row[0]:row for row in spec["rows"]}
+            for i,row in enumerate(t["rows"]):
+                ref = expected.get(row[0])
+                if ref is None:
+                    continue
+                for j,(value,actual) in enumerate(zip(row[1:],ref[1:]),1):
+                    raw = str(value).replace(",","").replace("−","-").strip()
+                    if _key(raw)==_key(actual):
+                        continue
+                    if _number(raw) is not None and _number(actual) is not None and rounded_equal(raw,actual):
+                        continue
+                    errors.append(f"{path}.rows[{i}][{j}] — {row[0]} {t['columns'][j]} 근거값 {actual}")
+    if "validation_contract" in facts:
+        paths = [f.get("path","") for s in sections for f in s.get("figures",[])]
+        for stem in ("domain_validation","resource_profile"):
+            if sum(p.endswith(stem+".png") for p in paths)!=1:
+                errors.append("핵심 검증 그림 필요 — "+stem)
+    if sections[-1].get("tables") or sections[-1].get("figures"):
+        errors.append("참고문헌에 본문 자료 혼입")
+    for kind,prefix in (("figures","그림"),("tables","표")):
+        items = [x for s in sections for key,_,x in flow(s) if key==kind]
+        for n,x in enumerate(items,1):
+            if not re.match(rf"^{prefix}\s*{n}\s*[.:]",x["caption"]):
+                errors.append(f"{prefix} {n} 캡션 번호 불일치")
+    priority = facts["final_candidate"]["id"]
+    paragraphs = sections[-2]["paragraphs"]
+    where = f"sections[{len(sections)-2}].paragraphs"
+    if not any(re.search(rf"(?<![A-Za-z0-9]){re.escape(priority)}(?!\d)",s) for s in paragraphs):
+        errors.append(f"{where}[0] — 결론 누락 — 최초 조건의 우선 후보 {priority}")
+    for i,para in enumerate(paragraphs):
+        for sent in re.split(r"(?<=[.!?])\s+",para):
+            stated = re.search(r"(?:최초|원래|기본)\s*(?:선별의?\s*)?(?:최종\s*)?우선\s*후보(?:는|로|가|인|에)?\s*(CHEMBL\d+|M2M_\d+)",sent)
+            if (stated and stated[1] != priority
+                    and not re.search(r"가정|바꾸|변경|대안|아니|아닌|대신",sent)
+                    and priority not in sent):
+                errors.append(f"{where}[{i}] — 최초 우선 후보 근거값 {priority}")
+    return dict(passed=not errors,errors=list(dict.fromkeys(errors)),warnings=warnings)

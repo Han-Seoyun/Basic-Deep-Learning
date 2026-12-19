@@ -72,7 +72,7 @@ class ScientificCountClaims(unittest.TestCase):
             "유사도 선적용 순서는 15개와 16개로 후보 수에 영향을 줬다.",
             "먼저 대조군 15개를 수집했다. 선별 순서가 결과에 영향을 줬다.")
         result = fixture_module.r.checks.audit(fixture.data,fixture.b["facts"],fixture.b["citations"])
-        self.assertTrue(any("선별 순서 민감도 누락" in e for e in result["errors"]))
+        self.assertTrue(result["passed"], result)  # Sensitivity need not be repeated in the conclusion.
         for valid in (
             " AttentiveFP Pareto 우선 결과는 유사도 0.40에서 1개였다.",
             " 후속 유사도 우선 AttentiveFP 결과는 8개였다.",

@@ -58,9 +58,9 @@ class CompactSemanticPacketTests(unittest.TestCase):
             gate.validate_support(self.bundle)
 
     def test_rejection_requires_exact_location_and_bounded_text(self):
-        checks={key:key!='writing' for key in gate.TOPICS}
+        checks={key:key!='numbers' for key in gate.TOPICS}
         def response(where,error='구체 오류'):
-            verdict={'checks':checks,'issues':[{'topic':'writing','where':where,
+            verdict={'checks':checks,'issues':[{'topic':'numbers','where':where,
                        'error':error,'evidence':'sections[0] 근거'}]}
             return {'model':gate.MODEL,'choices':[{'finish_reason':'stop',
                     'message':{'content':json.dumps(verdict,ensure_ascii=False)}}]}

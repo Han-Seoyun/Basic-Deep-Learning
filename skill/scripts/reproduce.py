@@ -64,7 +64,7 @@ def prepare():
     if request["messages"][0]["content"].count("FILE: SKILL.md\n"+policy+"\n")!=1:
         raise ValueError("Missing project skill in Solar instructions")
     payload = request["messages"][-1]["content"]
-    for token in ("holdout_enrichment.png", "candidate_trace", "model_registry", "claim_scopes", "shared_by_three_seeds", "CHEMBL5952135", "domain_validation.png", "resource_profile.png", "samplings_mean_3_seeds", "DataSAIL", "0.280", "JNJ-74856665", "독립 검증"):
+    for token in ("matched_comparison.png","cross_target_predictions.png","candidate_context","aml_public","stereo_sensitivity","original_ProLIF","selectivity","holdout_enrichment.png", "candidate_trace", "model_registry", "claim_scopes", "shared_by_three_seeds", "CHEMBL5952135", "domain_validation.png", "resource_profile.png", "samplings_mean_3_seeds", "DataSAIL", "0.280", "JNJ-74856665", "독립 검증"):
         if token not in payload:
             raise ValueError("Missing evidence in Solar input: " + token)
     work = ROOT / "report/orchestration" / run_id

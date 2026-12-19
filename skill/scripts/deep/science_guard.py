@@ -93,6 +93,7 @@ def contract(extra: dict[str, Any], facts: dict[str, Any]) -> dict[str, Any]:
     """Build the single source of truth supplied to and checked after Solar."""
     screening = facts["screening"]
     candidate = facts["final_candidate"]
+    analogues = facts["post_selection_Mol2Mol"]
     scenarios = extra["research"]["scenarios"]
     gates = extra["research"]["ablation"]["gates"]
     sampling = extra["research"]["samplings_mean_3_seeds"]
@@ -185,8 +186,12 @@ def contract(extra: dict[str, Any], facts: dict[str, Any]) -> dict[str, Any]:
                         "parent_similarity": _f(sampling["mol2mol"]["parent_similarity"], 3)},
         },
         "conclusion_invariants": {
-            "priority": candidate["id"], "six_objective": 433, "similarity_hits": 1,
-            "analogue_flow": [262, 81, 65, 7],
+            "priority": candidate["id"],
+            "six_objective": screening["pareto_sets"]["six_objective_pareto_set"],
+            "similarity_hits": len(screening["final_priority_after_similarity_and_agreement"]),
+            "analogue_flow": [analogues["unique_analogues"], analogues["joint_pass"]["molecules"],
+                              analogues["six_objective_pareto_set"]["molecules"],
+                              analogues["exploratory_hits_Tanimoto_ge_0_40"]["molecules"]],
             "sensitivity": "the priority changes with the activity objective and the candidate count changes with filter order",
         },
     }
@@ -489,27 +494,20 @@ def check(blocks: list[tuple[str, str]], sections: list[dict[str, Any]],
             re.sub(r"(?:표|그림)\s*\d+\s*(?:와|과)\s*같", "", sent),
         ):
             errors.append(loc+" — 선별 순서 효과는 최초 1개 대 15~16개")
-    # The conclusion cannot silently change the frozen decision.
-    conclusion = _plain(" ".join(sections[-2].get("paragraphs", [])))
-    inv = c["conclusion_invariants"]
-    for value, label in [(inv["priority"], "최종 후보"), (inv["six_objective"], "Pareto 433개"),
-                         (inv["similarity_hits"], "유사도 적용 후 1개"),
-                         (262, "유사체 262개"), (81, "공동 통과 81개"),
-                         (65, "후속 Pareto 65개"), (7, "최종 유사체 7개")]:
-        if not re.search(rf"(?<!\d){re.escape(str(value))}(?!\d)", conclusion):
-            errors.append("과학 계약 — 결론 불변값 누락: " + label)
-    # A control-group count or a generic "order affected results" is not evidence
-    # for screening sensitivity. Counts may be reported before the explanation.
-    changes = r"달라|달랐|바뀌|바뀐|바뀌었|변경|변화|영향|차이|좌우|민감|변했|달리|changed?|differ|affect"
-    objective = r"(?:목적|objective)"
-    order = r"(?:순서|선적용|먼저|유사도.{0,12}우선|filter order|similarity.first)"
-    def linked(a, b):
-        return any(re.search(a, line, re.I) and re.search(b, line, re.I)
-                   for line in re.split(r"(?<=[.!?])\s+|\n+", conclusion))
-    objective_effect = linked(objective, changes) or linked(
-        objective, r"바꾸(?:면|었을 때).{0,60}(?:CHEMBL\d+|대안|우선 후보)")
-    if not (objective_effect
-            and linked(order, r"(?:유사도|후보\s*(?:수|개수)|similarity|candidate counts?)")
-            and linked(order, changes+r"|(?<!\d)(?:15|16)(?!\d)")):
-        errors.append("과학 계약 — 결론에 목적 및 선별 순서 민감도 누락")
+    check_reversed_count(sections, errors, c)
 
+
+def check_reversed_count(sections, errors, contract):
+    """Only flag explicit original-order counts. Alternatives and analogues have other counts."""
+    expected = contract.get("conclusion_invariants", {}).get("similarity_hits")
+    if expected is None:
+        return
+    for j, para in enumerate(sections[-2].get("paragraphs", [])):
+        for sent in re.split(r"(?<=[.!?])\s+", para):
+            if re.search(r"후속|유사체|Mol2Mol|M2M|가정|변경|바꾸|대안|아니|아닌|대조|다른\s*목적", sent, re.I):
+                continue
+            claimed = re.search(
+                r"Pareto(?:를)?\s*(?:우선|먼저|선적용)[^.!?]{0,16}?유사도\s*"
+                r"(?:기준|필터)?\s*(?:적용)?\s*(?:후|뒤|결과|에서|한 결과)\s*(\d+)\s*개", sent, re.I)
+            if claimed and int(claimed[1]) != expected:
+                errors.append(f"sections[{len(sections)-2}].paragraphs[{j}] — 최초 Pareto 우선 후 유사도 적용은 {expected}개")

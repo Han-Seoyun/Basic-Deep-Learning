@@ -1,0 +1,185 @@
+{
+  "scope": "Five independent target-specific ECFP ExtraTrees regressors. This is a computational cross-target activity hypothesis, not experimental target selectivity.",
+  "method": {
+    "endpoint": "Target-specific curated pIC50; source assays and experimental conditions differ by target.",
+    "fingerprint": "Morgan/ECFP radius 2, 2048 bits",
+    "regressor": "ExtraTrees: 300 trees, min_samples_leaf 2, max_features 0.5",
+    "validation": "5-fold GroupKFold by nonchiral Murcko scaffold",
+    "seed": 20261219,
+    "structural_support": "Nearest Tanimoto to each target's complete curated training set; >=0.40 is a descriptor, not a validated cross-target applicability threshold."
+  },
+  "models": [
+    {
+      "target": "DHODH",
+      "n_compounds": 1649,
+      "n_scaffolds": 462,
+      "n": 1649,
+      "MAE": 0.6965328273127951,
+      "RMSE": 0.9010366757088969,
+      "R2": 0.5072123566973399,
+      "Spearman": 0.7108499067760026
+    },
+    {
+      "target": "MEN1",
+      "n_compounds": 193,
+      "n_scaffolds": 88,
+      "n": 193,
+      "MAE": 0.641560736717736,
+      "RMSE": 0.9389498039082634,
+      "R2": 0.37891166684694133,
+      "Spearman": 0.7383255909434046
+    },
+    {
+      "target": "ENPP1",
+      "n_compounds": 325,
+      "n_scaffolds": 134,
+      "n": 325,
+      "MAE": 0.6498814730847008,
+      "RMSE": 0.8338666952212607,
+      "R2": 0.5350242666027893,
+      "Spearman": 0.7172793761789357
+    },
+    {
+      "target": "WEE1",
+      "n_compounds": 936,
+      "n_scaffolds": 344,
+      "n": 936,
+      "MAE": 0.45646352498628173,
+      "RMSE": 0.6450485629106898,
+      "R2": 0.6363547085706985,
+      "Spearman": 0.8049183462991638
+    },
+    {
+      "target": "KDM1A",
+      "n_compounds": 3267,
+      "n_scaffolds": 1436,
+      "n": 3267,
+      "MAE": 0.46000538693782667,
+      "RMSE": 0.64011086816521,
+      "R2": 0.752166402986786,
+      "Spearman": 0.854896797565381
+    }
+  ],
+  "queries": {
+    "count": 9,
+    "primary": "CHEMBL4931814",
+    "alternative": "CHEMBL5952135",
+    "generated_priority_ids": [
+      "M2M_0001",
+      "M2M_0009",
+      "M2M_0023",
+      "M2M_0026",
+      "M2M_0030",
+      "M2M_0155",
+      "M2M_0233"
+    ]
+  },
+  "primary_predictions": [
+    {
+      "target": "DHODH",
+      "predicted_pIC50": 6.514624702228048,
+      "nearest_target_training_tanimoto": 0.40540540540540543,
+      "structural_support_ge_0_40": true
+    },
+    {
+      "target": "MEN1",
+      "predicted_pIC50": 7.323550032478673,
+      "nearest_target_training_tanimoto": 0.17105263157894737,
+      "structural_support_ge_0_40": false
+    },
+    {
+      "target": "ENPP1",
+      "predicted_pIC50": 5.566202025554901,
+      "nearest_target_training_tanimoto": 0.19736842105263158,
+      "structural_support_ge_0_40": false
+    },
+    {
+      "target": "WEE1",
+      "predicted_pIC50": 6.576104250065262,
+      "nearest_target_training_tanimoto": 0.1728395061728395,
+      "structural_support_ge_0_40": false
+    },
+    {
+      "target": "KDM1A",
+      "predicted_pIC50": 5.550606089425553,
+      "nearest_target_training_tanimoto": 0.24096385542168675,
+      "structural_support_ge_0_40": false
+    }
+  ],
+  "alternative_predictions": [
+    {
+      "target": "DHODH",
+      "predicted_pIC50": 7.576854644872684,
+      "nearest_target_training_tanimoto": 0.40625,
+      "structural_support_ge_0_40": true
+    },
+    {
+      "target": "MEN1",
+      "predicted_pIC50": 5.584403980006188,
+      "nearest_target_training_tanimoto": 0.17582417582417584,
+      "structural_support_ge_0_40": false
+    },
+    {
+      "target": "ENPP1",
+      "predicted_pIC50": 5.608766653989255,
+      "nearest_target_training_tanimoto": 0.23076923076923078,
+      "structural_support_ge_0_40": false
+    },
+    {
+      "target": "WEE1",
+      "predicted_pIC50": 5.787479583540384,
+      "nearest_target_training_tanimoto": 0.2289156626506024,
+      "structural_support_ge_0_40": false
+    },
+    {
+      "target": "KDM1A",
+      "predicted_pIC50": 5.297693877132552,
+      "nearest_target_training_tanimoto": 0.26865671641791045,
+      "structural_support_ge_0_40": false
+    }
+  ],
+  "interpretation_contract": [
+    "Compare each prediction with that target model's scaffold-holdout error and structural support.",
+    "Do not subtract pIC50 predictions across target models as an experimental selectivity margin because assay composition and model calibration differ.",
+    "Use the results to prioritize direct biochemical counter-screening against DHODH and the four alternative proteins.",
+    "A low off-target prediction is insufficient to claim selectivity, safety, or absence of polypharmacology."
+  ],
+  "sources": [
+    {
+      "path": "experiment/training/DHODH_curated.csv",
+      "sha256": "a953dd85e96177ed15074eb9429ddb7de92477fa19d918fb07d760bc03258e8e",
+      "rows": 1649
+    },
+    {
+      "path": "experiment/training/MEN1_curated.csv",
+      "sha256": "5909fb80eb1191371eb2f1c101bd0e5c483451dbd38144ed4b6dd412b1c6f91e",
+      "rows": 193
+    },
+    {
+      "path": "experiment/training/ENPP1_curated.csv",
+      "sha256": "f2581c25cc9fba6113e71ffb46b9b9d340b258e37d2859a2c91e29e5401fd9de",
+      "rows": 325
+    },
+    {
+      "path": "experiment/training/WEE1_curated.csv",
+      "sha256": "ce94e55a1d4b925db4147e9ecd2d31e2e18bb29a5d92d7b39a13cc1929ea5284",
+      "rows": 936
+    },
+    {
+      "path": "experiment/training/KDM1A_curated.csv",
+      "sha256": "0ffb2d07936c973d3749dce6be440fdacb4e101254b88fc01180937b592eef6b",
+      "rows": 3267
+    }
+  ],
+  "software": {
+    "python": "3.12.1",
+    "rdkit": "2026.03.6",
+    "scikit_learn": "1.8.0"
+  },
+  "outputs": [
+    "candidate_cross_target_predictions.csv",
+    "scaffold_5fold_metrics.csv",
+    "cross_target_predictions.png",
+    "summary.json"
+  ]
+}

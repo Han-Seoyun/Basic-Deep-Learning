@@ -88,6 +88,15 @@ def run():
                 or any(t not in full for t in ('512K','population_audit','B5O','0.723161','논증과 교정의 공통 기준'))
                 or 'solar-pro4-260806' in full or 'Solar Pro 4' in full):
             raise ValueError('Inconsistent Mini MAX prompt, population or model policy')
+        from posthoc import STUDIES, CHARTS
+        for k,path in STUDIES.items():
+            record=json.loads((work/path).read_bytes())
+            if b['facts']['posthoc'][k]!=record or b['hashes'][path]!=digest(work/path):
+                raise ValueError('Unlinked study: '+k)
+        if not set(CHARTS)<=set(b['figures']) or any(x not in full for x in (
+                '과제 목표 3·4','결론의 연구 논리','완료된 계산 평가와 후속 실측','original_ProLIF',
+                'DHODH gene effect','M2M_0023','AttentiveFP_enumerated_isomers')):
+            raise ValueError('Missing study or decision guidance')
         if not audit['gate_final_report'] or b['missing_roles']:
             raise ValueError('Failed audit')
         assert len(before)==len(list((ROOT/'report').glob('*.docx')))

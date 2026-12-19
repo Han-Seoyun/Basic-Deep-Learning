@@ -1,0 +1,87 @@
+{
+  "scope": "Post-selection computational sensitivity analysis of the 262 Mol2Mol analogues; it does not alter the frozen screen or establish experimental stereoselectivity.",
+  "analogue_population": 262,
+  "analogues_with_unspecified_stereo": 129,
+  "enumerated_stereoisomers": 300,
+  "enumeration_cap_per_compound": 64,
+  "compounds_truncated_at_cap": 0,
+  "maximum_theoretical_upper_bound": 8,
+  "frozen_model_stereo_test": {
+    "AttentiveFP_observed_same_connectivity_groups": 22,
+    "AttentiveFP_observed_groups_with_nonzero_range_gt_1e-8": 22,
+    "AttentiveFP_observed_median_range_pIC50": 0.1846667292295865,
+    "AttentiveFP_observed_maximum_range_pIC50": 0.2716197460916012,
+    "achiral_ExtraTrees_compounds_with_nonzero_range_gt_1e-8": 0,
+    "interpretation": "Frozen AttentiveFP was re-run on all 300 enumerated isomers and responded to represented stereochemistry. Frozen achiral ExtraTrees remained invariant because every isomer of a compound had the same achiral fingerprint.",
+    "AttentiveFP_enumerated_compounds": 129,
+    "AttentiveFP_enumerated_isomers": 300,
+    "AttentiveFP_compounds_with_nonzero_range_gt_1e-8": 128,
+    "AttentiveFP_median_range_pIC50": 0.15360084053641554,
+    "AttentiveFP_maximum_range_pIC50": 0.6907007003542445,
+    "AttentiveFP_compounds_with_range_gt_0_1_pIC50": 102,
+    "AttentiveFP_compounds_crossing_pIC50_6": 6,
+    "AttentiveFP_ids_crossing_pIC50_6": [
+      "M2M_0101",
+      "M2M_0189",
+      "M2M_0214",
+      "M2M_0388",
+      "M2M_0483",
+      "M2M_0508"
+    ],
+    "AttentiveFP_priority_7_with_unspecified_stereo": 2,
+    "AttentiveFP_priority_7_crossing_pIC50_6": 0
+  },
+  "chirality_aware_ExtraTrees": {
+    "training_rows": 1179,
+    "validation": {
+      "n": 217,
+      "MAE": 0.7254950953704976,
+      "RMSE": 0.8884698256009415,
+      "R2": 0.6300286066968392
+    },
+    "test": {
+      "n": 253,
+      "MAE": 0.7599718605314756,
+      "RMSE": 0.9748013249233913,
+      "R2": 0.31454008675767653
+    },
+    "compounds_with_range_gt_0_1_pIC50": 14,
+    "compounds_crossing_pIC50_6": 2,
+    "compound_ids_crossing_pIC50_6": [
+      "M2M_0200",
+      "M2M_0432"
+    ],
+    "median_within_compound_range_pIC50": 0.0108483624662421,
+    "maximum_within_compound_range_pIC50": 0.6130754465475032,
+    "priority_7_with_unspecified_stereo": 2,
+    "priority_7_crossing_pIC50_6": 0
+  },
+  "interpretation": [
+    "Unspecified stereochemistry was quantified in 129 of 262 analogues and explicitly enumerated before rescoring.",
+    "The chirality-aware model is a diagnostic refit on the same scaffold split, not an independently validated replacement for the frozen screening models.",
+    "Predicted isomer ranges identify compounds for stereochemical follow-up; no enzymatic, cellular, or clinical stereoselectivity was measured."
+  ],
+  "input_sha256": {
+    "experiment/analogue_evaluation/analogue_results.csv": "3f8d993a1a3b1f5846ea03fe02d8196a204e66957a4596952189d04c2c9c0c71",
+    "experiment/training/DHODH_split.csv": "de2db96b34a38ca49f353093e9ad069eacc63a94fdf418f405a9966014720847"
+  },
+  "model_sha256": {
+    "experiment/models/ecfp_extratrees.joblib": "7fbd5a6c68af2da1196c6ad3ffd6a1a0d9f4246043db4193516a6b0c84c6d1e6",
+    "experiment/models/attentivefp_seed17.pt": "7cff5274dddf998adc877df72bf2a47c1417fc63e343a5d8dbb96865481abbb5",
+    "experiment/models/attentivefp_seed29.pt": "023ee5e574f95e51352d4171df8a6086aa5313edf5ce58b1e84c596c953b0a8e",
+    "experiment/models/attentivefp_seed43.pt": "d85ae74c1ccd2b3b4b121874867f4e4b6c6ec26d5a6145eed0f56b5fd47afa6b"
+  },
+  "output_sha256": {
+    "stereoisomer_predictions.csv": "60f10b00efadcd24f811c342b4671b51ff7f4d32f5f9ef0d6e9209912287a9d2",
+    "compound_sensitivity.csv": "cd01e9a9d92387f146bf478dc55a2b187deb0909516883ad431f53e3ea44d838"
+  },
+  "attentivefp_reinference": {
+    "complete": true,
+    "docker_image": "dhodh-validation:20261216",
+    "docker_image_sha256": "b481f13f91bb499d9935a2bf6552789294a0cb00e8e4c76da3e703cde50ffb89",
+    "python": "3.11.18",
+    "torch": "2.2.2+cpu",
+    "dgl": "1.1.3",
+    "command": "docker run --rm -v ${pwd}:/project -w /project dhodh-validation:20261216 python -B skill/scripts/experiment/stereo_sensitivity/score_attentivefp.py"
+  }
+}

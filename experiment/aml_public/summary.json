@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "analysis": "DepMap 22Q2 DHODH CRISPR gene-effect comparison",
+  "endpoint": "DepMap 22Q2 CRISPR gene effect as distributed by the Bioconductor depmap resource; lower values indicate greater loss-of-fitness after DHODH knockout",
+  "group_definition": "AML: Leukemia with subtype containing Acute Myelogenous Leukemia. Other blood cancers: remaining Leukemia, Lymphoma and Myeloma. Non-blood: other known cancers. Unknown and Non-Cancerous excluded.",
+  "screened": 1086,
+  "excluded": 17,
+  "methods": "Per cell line, two-sided Mann-Whitney U with Holm correction across two comparisons. Median difference 95% percentile bootstrap (10000 resamples, seed 20261219) is a separate estimand. -0.5 is descriptive.",
+  "group_statistics": [
+    {
+      "group": "AML",
+      "n": 26,
+      "mean": -0.7206114048216173,
+      "median": -0.7235521979232824,
+      "min": -1.4095421409769746,
+      "max": -0.0125527571520561,
+      "n_below_minus_0_5": 20,
+      "fraction_below_minus_0_5": 0.7692307692307693,
+      "n_at_or_below_minus_1": 4
+    },
+    {
+      "group": "other_blood",
+      "n": 90,
+      "mean": -0.7937593224829028,
+      "median": -0.7787584794771214,
+      "min": -1.5605312204769373,
+      "max": -0.1106987217810507,
+      "n_below_minus_0_5": 72,
+      "fraction_below_minus_0_5": 0.8,
+      "n_at_or_below_minus_1": 24
+    },
+    {
+      "group": "non_blood",
+      "n": 953,
+      "mean": -0.3217037083469458,
+      "median": -0.2723616891585805,
+      "min": -1.3930644083993222,
+      "max": 0.1184661976223361,
+      "n_below_minus_0_5": 165,
+      "fraction_below_minus_0_5": 0.1731374606505771,
+      "n_at_or_below_minus_1": 16
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison": "AML vs other_blood",
+      "n_aml": 26,
+      "n_comparator": 90,
+      "median_difference_aml_minus_comparator": 0.055206281553839,
+      "median_difference_bootstrap_95ci": [
+        -0.07229250905115014,
+        0.20684670178237521
+      ],
+      "mann_whitney_u": 1320.0,
+      "two_sided_p": 0.3222902617452401,
+      "rank_biserial_positive_means_aml_more_dependent": -0.1282051282051282,
+      "holm_p": 0.3222902617452401
+    },
+    {
+      "comparison": "AML vs non_blood",
+      "n_aml": 26,
+      "n_comparator": 953,
+      "median_difference_aml_minus_comparator": -0.4511905087647019,
+      "median_difference_bootstrap_95ci": [
+        -0.5257308269628624,
+        -0.3443522287552737
+      ],
+      "mann_whitney_u": 3211.0,
+      "two_sided_p": 1.1065996554530894e-10,
+      "rank_biserial_positive_means_aml_more_dependent": 0.7408184679958028,
+      "holm_p": 2.2131993109061788e-10
+    }
+  ],
+  "interpretation": {
+    "supported": "AML models had more negative DHODH gene-effect scores than non-blood models, while the other hematologic cancers had a slightly more negative median with no clear rank difference vs AML after Holm correction.",
+    "not_supported": "This genetic dependency analysis does not measure inhibitor potency, compound selectivity, AML differentiation, toxicity, or clinical efficacy and does not establish AML-specific dependence.",
+    "report_use": "Use as independent public-data support for the DHODH/AML target rationale, not as validation of CHEMBL4931814 or its docking pose."
+  },
+  "source": {
+    "release": "DepMap 22Q2",
+    "experimenthub_resources": [
+      "EH7554 crispr_22Q2",
+      "EH7558 metadata_22Q2"
+    ],
+    "experimenthub_urls": [
+      "https://mghp.osn.xsede.org/bir190004-bucket01/ExperimentHub/depmap/crispr_22Q2.rda",
+      "https://mghp.osn.xsede.org/bir190004-bucket01/ExperimentHub/depmap/metadata_22Q2.rda"
+    ],
+    "source_urls": [
+      "https://ndownloader.figshare.com/files/34990036",
+      "https://ndownloader.figshare.com/files/35020903"
+    ],
+    "downloaded_rda_md5": {
+      "crispr_22Q2.rda": "77d0fae2512e705d6153221429eda397",
+      "metadata_22Q2.rda": "200e3db6d96a88e9daed51bf45e6586c"
+    },
+    "citation_urls": [
+      "https://doi.org/10.18129/B9.bioc.depmap",
+      "https://depmap.org/portal/"
+    ]
+  },
+  "artifacts": {
+    "source_slice": "experiment/aml_public/dhodh_depmap22q2.csv",
+    "source_slice_sha256": "4d6e45a5df34d402cba3ee9c211cc109802419c6c97e33a59229cdf75b1dbf49",
+    "group_statistics": "experiment/aml_public/group_statistics.csv",
+    "figure": "experiment/aml_public/dhodh_dependency.png"
+  }
+}

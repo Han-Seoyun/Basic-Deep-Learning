@@ -19,6 +19,11 @@ import orchestrator
 ROOT = Path(__file__).resolve().parents[2]
 CANDIDATE_ID = "CHEMBL4931814"
 CITATIONS = {
+    "Bioconductor depmap, DepMap 22Q2 CRISPR gene effect and metadata": "https://doi.org/10.18129/B9.bioc.depmap",
+    "DepMap 22Q2, Achilles gene effect and metadata documentation": "https://bioconductor.org/packages/release/data/experiment/manuals/depmap/man/depmap.pdf",
+    "ChEMBL human DHODH activity records, CHEMBL1966": "https://www.ebi.ac.uk/chembl/explore/target/CHEMBL1966",
+    "ChEMBL brequinar": "https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL38434",
+    "ChEMBL teriflunomide": "https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL973",
     "ChEMBL 37 release — 2,921,148 distinct compounds": "https://www.ebi.ac.uk/chembl/",
     "ChEMBL pChEMBL and pIC50 molar definition": "https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/chembl-data-questions",
     "Sykes et al. (2016), DHODH inhibition overcomes differentiation blockade in AML": "https://pubmed.ncbi.nlm.nih.gov/27641501/",
@@ -339,7 +344,11 @@ def visuals_payload(run_id: str, index: dict) -> dict:
     ef_sources = [*read_json("experiment/ranking_study/summary.json")["source_files"],
                   "experiment/ranking_study/enrichment_metrics.csv","experiment/ranking_study/summary.json"]
     input_paths.extend([*ef_sources, "skill/scripts/ranking_study.py"])
-    data = common(run_id, "screening-figure-curation", input_paths)
+    from posthoc import CHARTS, STUDIES
+    input_paths.extend(STUDIES.values())
+    for chart, (script, inputs, _) in CHARTS.items():
+        input_paths.extend([chart, script, *inputs])
+    data = common(run_id, "screening-figure-curation", list(dict.fromkeys(input_paths)))
     selected = []
     for number, item in enumerate(index["selected_figures"], start=1):
         selected.append({
@@ -374,7 +383,11 @@ def visuals_payload(run_id: str, index: dict) -> dict:
         "review_status": "hash-verified",
     })
     data.update({
-        "selected_figures": selected,
+        "selected_figures": selected + [
+            {**evidence(chart), "description":desc, "question_id":"candidate_structure",
+             "code_path":script, "evidence":[evidence(v) for v in inputs],
+             "caption_facts":[desc], "review_status":"hash-verified"}
+            for chart,(script,inputs,desc) in CHARTS.items()],
         "selected_tables": [{
             "table_id": "coverage", "question_id": "expanded_search",
             "columns": ["Source", "Stage", "Input", "Retained", "Unit", "Selection rule"],
@@ -423,7 +436,8 @@ def report_payload(run_id: str, index: dict) -> dict:
                            "experiment/generated/generation_plan.json"])
     visuals = read_json(f"{run_prefix}/04_visual_selection.json")["selected_figures"]
     import course_evidence as course
-    approved_paths.extend([course.PACKET, *course.INPUTS])
+    from posthoc import STUDIES
+    approved_paths.extend([course.PACKET, *course.INPUTS, *STUDIES.values()])
     approved_paths.extend(item["path"] for item in visuals)
     approved_paths.extend(["experiment/validation_figures/index.json", "experiment/validation_figures/evidence.json"])
     data = common(run_id, "screening-report-author-qa", [
@@ -438,7 +452,7 @@ def report_payload(run_id: str, index: dict) -> dict:
                                                                   "experiment/research_analysis/baseline_metrics.json",
                                                                   "experiment/research_analysis/chemberta_metrics.json",
                                                                   "experiment/research_analysis/chemprop_metrics.json"]},
-            "candidate_structure": {"answered": True, "evidence": ["experiment/figures/dhodh/index.json",
+            "candidate_structure": {"answered": True, "evidence": [*STUDIES.values(), "experiment/figures/dhodh/index.json",
                                                                       "experiment/research_analysis/pareto_scenarios.csv",
                                                                        "experiment/research_analysis/posebusters_representatives.csv"]},
             "expanded_search": {"answered": True, "evidence": ["experiment/generated/seeded/summary.json",
