@@ -29,6 +29,15 @@ class RepairHarnessTests(unittest.TestCase):
             'citations': {'Fixture': 'https://example.test/source'},
         }
 
+    def test_malformed_json_does_not_trigger_a_second_full_scientific_review(self):
+        bundle = dict(self.bundle, table_registry={'initial':{}}, solar_policy='POLICY')
+        raw = '{"sections":[{"paragraphs":["가나다"],, "tables":[]}]}'
+        request = r.repair_request(bundle, raw, {'errors':['구문 오류']}, 2)
+        self.assertTrue(request['messages'][1]['content'].endswith(raw))
+        self.assertNotIn('verified_facts', str(request))
+        self.assertEqual(request['messages'][0]['content'].count('POLICY'), 1)
+        self.assertEqual(request['reasoning_effort'], 'max')
+
     def test_repair_packet_is_compact_and_evidence_complete(self):
         finding = {'passed': False, 'errors': ['수치 오류', '수치 오류'], 'warnings': ['용어']}
         with patch.object(r.checks, 'evidence_tables', return_value=[['표', ['값'], [[7]]]]):
@@ -123,10 +132,11 @@ class RepairHarnessTests(unittest.TestCase):
             self.assertEqual([x['outcome'] for x in history], ['transport_error', 'passed'])
             self.assertNotIn('response.json', history[0]['hashes'])
 
-    def test_semantic_gate_runs_after_deterministic_checks(self):
+    def test_render_ready_without_a_paid_pre_layout_verdict(self):
         bundle = {**self.bundle, 'facts': {'science_contract': {'fixture': True}}}
         gate = Mock()
-        gate.review.return_value = {'passed': True, 'errors': [], 'warnings': []}
+        gate.draft_sources.return_value = bundle['evidence']
+        gate.review_scope.return_value = {'stage':'ready_for_layout'}
         with tempfile.TemporaryDirectory() as folder, \
                 patch.object(r.urllib.request, 'urlopen', return_value=answer(json.dumps({'fixture': 4}))), \
                 patch.object(r, 'validate_submission'), \
@@ -135,27 +145,8 @@ class RepairHarnessTests(unittest.TestCase):
                 patch.object(r, '_module', return_value=gate):
             run = Path(folder)
             r.validated_response(bundle, 'key', run)
-            gate.review.assert_called_once()
+            gate.review.assert_not_called()
             self.assertTrue(json.loads((run/'submission_checks.json').read_bytes())['passed'])
-
-    def test_malformed_semantic_verdict_never_publishes(self):
-        bundle = {**self.bundle, 'facts': {'science_contract': {'fixture': True}}}
-        gate = Mock()
-        gate.review.return_value = {}
-        with tempfile.TemporaryDirectory() as folder, \
-                patch.object(r, 'SOLAR_MAX_ATTEMPTS', 1), \
-                patch.object(r.urllib.request, 'urlopen', return_value=answer(json.dumps({'fixture': 5}))), \
-                patch.object(r, 'validate_submission'), \
-                patch.object(r.checks, 'instructions', return_value='fixture'), \
-                patch.object(r.checks, 'audit', return_value={'passed': True, 'errors': [], 'warnings': []}), \
-                patch.object(r, '_module', return_value=gate):
-            run = Path(folder)
-            with self.assertRaises(ValueError):
-                r.validated_response(bundle, 'key', run)
-            history = json.loads((run/'attempt_history.json').read_bytes())
-            self.assertEqual(history[-1]['outcome'], 'invalid_semantic_verdict')
-            self.assertFalse(history[-1]['passed'])
-
 
 if __name__ == '__main__':
     unittest.main()

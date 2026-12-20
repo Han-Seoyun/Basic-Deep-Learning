@@ -21,30 +21,19 @@ class Corrections(unittest.TestCase):
         with self.assertRaises(ValueError):
             r.edits.apply(dict(self.data,title='other'),req,dict(edits=[self.edit]))
 
-    def flow(self, verdict):
+    def test_replay_without_extra_requests(self):
         ok = dict(passed=True,errors=[],warnings=[])
-        semantic = [verdict, verdict] if isinstance(verdict,Exception) else [verdict]
         with tempfile.TemporaryDirectory() as folder, patch.object(r.checks,'instructions',return_value=''), \
                 patch.object(r,'validate_submission'),patch.object(r.checks,'audit',side_effect=[self.bad,ok]), \
                 patch('urllib.request.urlopen',side_effect=[answer(json.dumps(self.data)),
-                       answer(json.dumps(dict(edits=[self.edit]))),*semantic]) as api:
+                       answer(json.dumps(dict(edits=[self.edit])))]) as api:
             run=Path(folder)
-            if isinstance(verdict,Exception):
-                with self.assertRaisesRegex(ValueError,'after 2 attempts'):
-                    r.validated_response(self.b,'fixture',run)
-            else:
-                _,raw,accepted=r.validated_response(self.b,'fixture',run)
-                self.assertIn('edits',raw['choices'][0]['message']['content'])
-                self.assertEqual(accepted,r.edits.replay(run/'attempts/2',r.solar_document))
-                self.assertEqual(accepted['sections'][0]['tables'][0]['caption'],'표 1. T')
-                self.assertEqual(self.data['sections'][0]['tables'][0]['caption'],'표 2. T')
-            self.assertEqual(api.call_count,4 if isinstance(verdict,Exception) else 3)
-
-    def test_replay(self):
-        self.flow(answer(json.dumps(dict(checks=dict.fromkeys(r._module('semantic_gate').TOPICS,True),issues=[]))))
-
-    def test_timeout_gets_one_verdict_retry_without_reauthoring(self):
-        self.flow(TimeoutError())
+            _,raw,accepted=r.validated_response(self.b,'fixture',run)
+            self.assertIn('edits',raw['choices'][0]['message']['content'])
+            self.assertEqual(accepted,r.edits.replay(run/'attempts/2',r.solar_document))
+            self.assertEqual(accepted['sections'][0]['tables'][0]['caption'],'표 1. T')
+            self.assertEqual(self.data['sections'][0]['tables'][0]['caption'],'표 2. T')
+            self.assertEqual(api.call_count,2)
 
     def test_comparator(self):
         facts=dict(model_evaluation=dict(models={}),final_candidate=dict(id='CHEMBL4931814',

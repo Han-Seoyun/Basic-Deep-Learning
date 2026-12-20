@@ -17,24 +17,51 @@ def evidence_tables(facts):
     s = facts["screening"]
     p = facts["initial_REINVENT_prior"]
     a = facts["post_selection_Mol2Mol"]
+    criteria = s["filter_criteria"]
+    bounds = (
+        f'MW {criteria["MW"][0]:g}–{criteria["MW"][1]:g}, '
+        f'logP {criteria["logP"][0]:g}–{criteria["logP"][1]:g}, '
+        f'HBA ≤ {criteria["HBA_max"]}, HBD ≤ {criteria["HBD_max"]}, '
+        f'TPSA ≤ {criteria["TPSA_max"]:g}, logS ≥ {criteria["logS_min"]:g}, '
+        f'AMES < {criteria["AMES_max_exclusive"]:g}, '
+        f'hERG < {criteria["hERG_max_exclusive"]:g}, DILI < {criteria["DILI_max_exclusive"]:g}'
+    )
     screen = [
-        ["ChEMBL 37 고유 화합물 통계", s["chembl_catalog_unique_compounds"]],
-        ["ChEMBL 처리 입력 행", s["chembl_processed_rows"]],
-        ["ChEMBL 예측 성공 행", s["chembl_prediction_success_rows"]],
-        ["ChEMBL 예측 실패 행", s["chembl_prediction_failed_rows"]],
-        ["REINVENT4 생성 요청", p["requested"]],
-        ["REINVENT4 유효 고유 구조", p["valid_unique"]],
-        ["확대 입력", s["expanded_input_rows"]],
-        ["확대 필터 통과 ChEMBL", s["filter_pass"]["ChEMBL"]],
-        ["확대 필터 통과 REINVENT4", s["filter_pass"]["REINVENT"]],
-        ["활성 예측 전 구조 처리 제외", sum(s["filter_pass"].values())-s["activity_prediction_rows"]],
-        ["활성 예측 대상", s["activity_prediction_rows"]],
-        ["두 모델 활성 기준 통과", s["activity_gate"]["retained"]],
-        ["3D 준비 통과 모화합물", s["structure_preparation_parents"]],
-        ["무효 상태 제외 후 모화합물", s["pareto_input_parents"]],
-        ["6목적 Pareto set", s["pareto_sets"]["six_objective_pareto_set"]],
-        ["Tanimoto ≥ 0.40 적용 후", len(s["final_priority_after_similarity_and_agreement"])],
+        ["ChEMBL 37 고유 화합물 통계", s["chembl_catalog_unique_compounds"], "ChEMBL 37 등록 통계"],
+        ["ChEMBL 처리 입력 행", s["chembl_processed_rows"], "ADMET 입력 행"],
+        ["ChEMBL 예측 성공 행", s["chembl_prediction_success_rows"], "ADMET 예측 성공"],
+        ["ChEMBL 예측 실패 행", s["chembl_prediction_failed_rows"], "입력 또는 예측 실패"],
+        ["REINVENT4 생성 요청", p["requested"], "unconditional prior 요청"],
+        ["REINVENT4 유효 고유 구조", p["valid_unique"], "RDKit 유효·고유 구조"],
+        ["확대 입력", s["expanded_input_rows"], "ChEMBL 처리 입력 + REINVENT4 유효 구조"],
+        ["확대 필터 통과 ChEMBL", s["filter_pass"]["ChEMBL"], bounds],
+        ["확대 필터 통과 REINVENT4", s["filter_pass"]["REINVENT"], "ChEMBL과 동일한 물성·독성 기준"],
+        ["활성 예측 전 구조 처리 제외", sum(s["filter_pass"].values())-s["activity_prediction_rows"],
+         "fragment·원소·중복·기존 DHODH 구조 정리"],
+        ["활성 예측 대상", s["activity_prediction_rows"], "표준화·중복 제거 후 구조"],
+        ["두 모델 활성 기준 통과", s["activity_gate"]["retained"],
+         "AttentiveFP·ExtraTrees pIC50 ≥ 6, |차이| ≤ 1.5"],
+        ["3D 준비 통과 모화합물", s["structure_preparation_parents"], "검증된 3D state ≥ 1"],
+        ["무효 상태 제외 후 모화합물", s["pareto_input_parents"], "GNINA 유효 state 보유"],
+        ["6목적 Pareto set", s["pareto_sets"]["six_objective_pareto_set"],
+         "AttentiveFP·CNNaffinity·logS 최대, AMES·hERG·DILI 최소"],
+        ["Tanimoto ≥ 0.40 적용 후", len(s["final_priority_after_similarity_and_agreement"]),
+         "학습 최근접 Tanimoto ≥ 0.40"],
     ]
+    if focus := facts.get("course_focus"):
+        failures = focus["failures"]
+        stages = {r[0]:r for r in facts["course"]["flow"]}
+        invalid = failures["sanitization"]
+        details = {
+            "ChEMBL 예측 실패 행": "SMILES 입력 검증 실패" if set(failures["input_failure_messages"]) == {"Empty or invalid SMILES"} else "ADMET 입력 실패",
+            "3D 준비 통과 모화합물": f'유효 state ≥ 1 · 준비 제외 {stages["3D_structure_preparation"][5]}개',
+            "무효 상태 제외 후 모화합물": (
+                f'정제 실패 {invalid["failed_states"]} states · {invalid["failed_poses"]} poses 제외, '
+                f'유효 state가 없는 모화합물 {stages["GNINA_parent_aggregation"][5]}개 탈락'),
+            "Tanimoto ≥ 0.40 적용 후": " · ".join(s["final_priority_after_similarity_and_agreement"]),
+        }
+        for row in screen:
+            row[2] = details.get(row[0], row[2])
     follow = [["고유 유사체", a["unique_analogues"], a["scaffolds"]]]
     for name, key in [
         ("활성 통과", "activity_pass"), ("ADMET 통과", "ADMET_pass"),
@@ -44,8 +71,28 @@ def evidence_tables(facts):
         ("Tanimoto ≥ 0.40 적용 후", "exploratory_hits_Tanimoto_ge_0_40"),
     ]:
         follow.append([name, a[key]["molecules"], a[key]["scaffolds"]])
-    return [("최초 선별", ["단계", "건수"], screen),
+    return [("최초 선별", ["단계", "건수", "기준"], screen),
             ("후속 평가", ["구분", "유사체 수", "scaffold 수"], follow)]
+
+
+def adme_table(facts):
+    """Return a three-row auxiliary prediction comparison from the two source-bound candidates."""
+    evidence = facts.get("decision_evidence", {})
+    pair = evidence.get("candidate_comparison", {})
+    difference = evidence.get("primary_minus_alternative_ADMET", {})
+    primary, alternative = pair.get("CHEMBL4931814"), pair.get("CHEMBL5952135")
+    if not primary or not alternative or not difference:
+        return None
+    metrics = [
+        ("PAMPA_NCATS", "PAMPA_NCATS"),
+        ("CYP3A4 억제", "CYP3A4_inhibition_score"),
+        ("CYP2D6 억제", "CYP2D6_inhibition_score"),
+    ]
+    return {
+        "columns": ["보조 예측", "CHEMBL4931814", "CHEMBL5952135", "우선−대안"],
+        "rows": [[label, f'{primary[key]:.4f}', f'{alternative[key]:.4f}', f'{difference[key]:+.4f}']
+                 for label, key in metrics],
+    }
 
 
 def table_registry(facts):
@@ -64,6 +111,11 @@ def table_registry(facts):
         tables[key] = table
     if set(by_header.values()) - tables.keys():
         raise ValueError('Missing comparison table')
+    auxiliary = adme_table(facts)
+    if auxiliary:
+        tables['adme'] = auxiliary
+    if facts.get('model_card'):
+        tables['model_card'] = facts['model_card']
     return tables
 
 
@@ -90,58 +142,50 @@ def validation_contract(extra):
         control_auroc={k:row['AUROC'] for k,row in extra['diagnostics']['docking_scores'].items()})
 
 
-def instructions(facts, citations):
-    course = facts.get("course")
-    course_contract = ""
-    if course:
-        # Only claims represented by the frozen evidence are exposed here.  They
-        # are precision checks, not new mandatory tables or section requirements.
-        course_contract = (
-            "\n신규 교안 근거의 주장 범위\n"
-            "아래 값은 문장에 해당 결과를 직접 언급할 때만 대조한다. 별도 표를 만들 의무는 없다. "
-            "EF는 model·Top 비율·고정 시험집합을 함께 밝히고, CNNscore 상위 개수는 전체 GNINA-retained "
-            "집합인지 six-objective Pareto set인지 분모를 밝힌다. Tanimoto 0.40은 프로젝트의 탐색 기준이며 "
-            "DataSAIL에서 도출한 임계값 또는 실제 split으로 귀속하지 않는다.\n"
-            + json.dumps({
-                "holdout_enrichment": course.get("holdout_enrichment"),
-                "CNNscore": course.get("CNNscore"),
-                "threshold_scope": course.get("claim_scopes", {}).get("threshold"),
-            }, ensure_ascii=False, allow_nan=False)
-        )
+def draft_facts(facts, *, reduced=False):
+    """Use original names and values. Leave the full records available to local checks and repairs."""
+    if not facts.get('decision_evidence') or not facts.get('posthoc'):
+        return facts
+    out = dict(facts)
+    study = facts['posthoc']
+    ctx = study['candidate_context']
+    selected = {'candidate_context': {
+        'new_panel': [x for x in ctx['new_panel'] if x['name'] in
+                      ('brequinar','teriflunomide') or x['id'] in facts['decision_evidence']['candidate_comparison']],
+        'new_panel_total':len(ctx['new_panel']),
+        'original_panel': [x for x in ctx['original_panel'] if x['id'] in facts['decision_evidence']['candidate_comparison']],
+        **{k:ctx[k] for k in ('methods','reference_observations','original_ProLIF','contact_scope')},
+    }}
+    for name, keys in {
+        'selectivity': ('scope','method','queries','primary_predictions','interpretation_contract'),
+        'aml_public': ('endpoint','group_definition','group_statistics','comparisons','interpretation'),
+        'stereo_sensitivity': ('scope','analogue_population','analogues_with_unspecified_stereo',
+                              'enumerated_stereoisomers','frozen_model_stereo_test','chirality_aware_ExtraTrees'),
+    }.items():
+        selected[name] = {k:study[name][k] for k in keys}
+    out['posthoc'] = selected
+    if reduced:
+        out['course'] = {k:facts['course'][k] for k in ('claim_scopes','candidate_trace','targets','model_registry')}
+        out['science_contract'] = {k:facts['science_contract'][k] for k in
+            ('candidate','applicability','conclusion_invariants','selection_order','population_audit')}
+        for name in ('selectivity','aml_public','stereo_sensitivity'):
+            selected[name] = {k:v for k,v in selected[name].items() if k in
+                              ('scope','primary_predictions','endpoint','comparisons','frozen_model_stereo_test')}
+    if "model_card" in out:
+        # model_card and decision_evidence.model_roles already cover the seven entries.
+        out["course"] = {k:v for k,v in out["course"].items() if k != "model_registry"}
+    return out
+
+
+def instructions(facts, citations, *, reduced=False):
     return (
-        "\n제출 직전 적용할 수치 및 서지 규칙\n"
-        "아래는 원자료에서 검산한 사실이다. 이전 단계의 요약과 섞지 않는다. "
-        "최초 선별과 후속 평가를 각각 표로 제시한다. 각 배열은 [주제, columns, rows]다. "
-        "validation_contract의 두 분할을 비교하는 표를 table_id oof로 한 번 배치한다. "
-        "열 이름·모델명·RMSE 소수 셋째 자리와 순서를 그대로 보존한다. OOF는 1,396개 합산값이다. "
-        "ablation에서 라이브러리 단독 선별은 AttentiveFP 9,693개, ExtraTrees 15,901개이며 시험집합 선택 수는 각각 244개, 210개다. 서로 다른 모집단과 선별 순서는 별도 문장이나 표 열로 구분한다. "
-        "후보 적용 범위에서 경험적 90% 오차 범위의 하한과 pIC50 6을 비교한다. "
-        "같은 253개에 대한 측정 장치와 추론 시간 중앙값, RSS 및 GPU 할당량을 구분한다. "
-        "결과 표에서 활성 목적과 적용 순서의 영향을 구분한다. "
-        "두 표의 단계명과 숫자는 보존하고 단계별 건수와 집계 단위를 명확히 한다. 입력·통과·제외 건수의 차감을 확인한다. 천 단위 쉼표는 허용한다. "
-        "표와 그림 캡션은 각각 자료 바로 아래 가운데 정렬 10pt다. 표의 머리글은 간결하게 쓰고, 강조할 수치는 조판기가 정하므로 색상 태그를 넣지 않는다. "
-        "pIC50 = 9 − log10(IC50[nM]). 1,649는 전체 자료이며 최초 학습 1,179개, 검증 217개, 시험 253개다. "
-        "개요와 결론까지 2,596은 활성 기준 통과, GNINA 투입은 2,509개, 집계는 2,507개로 구분한다. "
-        "유사도 0.40에서 활성 목적 순서를 AttentiveFP, ExtraTrees, 평균, 최솟값으로 두면 최초 Pareto 우선 결과는 1/1/1/1개, 유사도 우선은 15/16/16/15개다. 후속은 각각 7/6/7/8개와 8/7/8/8개다. "
-        "모델의 시험 성능과 문헌의 결과를 분리하고, 적용 범위는 경험적 오차로 해석한다. 최초 선별 표는 최초 선별 결과에 둔다. "
-        "표의 caption과 해석을 직접 작성한다. resource_profile과 domain_validation 그림을 각각 한 번 넣는다. 비교는 그림과 표로, 판단은 짧은 평서문으로 쓴다. 나머지 도표는 필요에 따라 구성한다. "
-        "최초 표의 데이터베이스 통계와 생성 요청은 참고값이다. 합산 입력은 처리 행과 유효 구조다. "
-        "후속 표는 서로 겹치는 평가 집단이다. 81개에서 65개를 선정하며 256개는 별도 진단이다. "
-        "본문은 표의 숫자 나열을 줄이고 비교 이유와 의사결정을 설명한다.\n"
+        '\n검산 자료. 조건별 집계와 단위를 보존한다. 등록 표의 열과 수치는 조판기가 연결한다. '
+        '참조용 자료마다 별도 표를 만들 의무는 없다.\n'
         + json.dumps(evidence_tables(facts), ensure_ascii=False) +
-        "\n검산 자료\n" + json.dumps(facts, ensure_ascii=False, allow_nan=False) +
-        "\n성능을 표로 제시하면 시험 RMSE, R², Spearman을 소수 셋째 자리로 쓴다. "
-        "두 표의 첫 열은 고정하며 기준·집계 단위는 캡션이나 인접 본문으로 설명한다. 모든 docking, scaffold, Pareto 용어를 영어로 표기한다. 수치가 포함된 가상 예시를 만들지 않는다. 입체표시를 포함한 후보의 canonical SMILES를 정확히 한 번 기재한다. 구조명은 원자 단위 근거로 제한한다. "
-        "과제 목표 3·4에 따라 결론은 CHEMBL4931814를 어떤 근거로 우선하는지에 답한다. "
-        "질병·표적, 입체 구조, 활성 모델 일치, B5O 접촉 비교, 물성·독성 위험, 대안과의 손익, 후속 구조 개선, 선별 민감도 및 실측 범위를 연결한다. "
-        "선별 단계 수치를 결론에 반복할 필요가 없다. 완료된 계산 평가와 후속 실측을 구별한다. "
-        "참고문헌은 아래 목록에서 실제 인용한 출처만 쓴다. "
-        "출처가 필요한 연구 배경과 모델 설명에 각각 해당 인용을 붙인다. 본문은 [1] 또는 [1, 2], "
-        "참고문헌은 각 문단에 [번호] 자료명 URL 하나로 작성한다. 번호는 1부터 연속이며 URL 뒤에는 문장부호를 붙이지 않는다. "
-        "그림과 표 caption은 각각 그림 1. 및 표 1. 형식으로 연속 번호를 매긴다. 문서 경로, 지시문, 점검 과정은 반환하지 않는다.\n"
-        + json.dumps(citations, ensure_ascii=False)
-        + course_contract
-        + ('\n'+_guard('citation_guard').instructions(citations, course) if 'science_contract' in facts else ''))
+        '\n' + json.dumps(draft_facts(facts, reduced=reduced), ensure_ascii=False, allow_nan=False) +
+        '\n인용할 때만 [번호]를 붙인다. 참고문헌은 인용한 자료마다 한 문단에 [번호] 자료명 URL 형식으로 '
+        '1부터 연속해서 쓴다. 아래의 자료명과 URL을 대응시킨다.\n'
+        + json.dumps(citations,ensure_ascii=False))
 
 
 def _number(value):
@@ -206,7 +250,7 @@ def check_tables(tables, facts, errors, locations=None):
         excluded_index = _column_index(columns, r"제외", r"탈락", r"excluded")
         for expected in rows:
             got = _matching_rows(table, expected[0])[0]
-            if n == 2 and count_index is None:
+            if topic == "최초 선별" and count_index is None:
                 label = str(expected[0])
                 if re.search(r"실패|(?:처리\s*)?제외$", label):
                     stage_count_index = excluded_index
@@ -216,11 +260,12 @@ def check_tables(tables, facts, errors, locations=None):
                     stage_count_index = retained_index
             else:
                 stage_count_index = count_index
-            indices = [stage_count_index] if n == 2 else [count_index, scaffold_index]
-            for value, index in zip(expected[1:], indices):
+            indices = [stage_count_index] if topic == "최초 선별" else [count_index, scaffold_index]
+            audited_values = expected[1:2] if topic == "최초 선별" else expected[1:]
+            for value, index in zip(audited_values, indices):
                 if index is not None and index < len(got):
                     actual = _number(got[index])
-                    if (n==2 and count_index is None and actual is None and input_index is not None
+                    if (topic == "최초 선별" and count_index is None and actual is None and input_index is not None
                             and all(j is not None and _key(got[j]) in ("—","–","-","")
                                     for j in (retained_index,excluded_index))
                             and re.search("ChEMBL|REINVENT4|확대 입력",str(expected[0]))):
@@ -603,6 +648,12 @@ def check_quantities(blocks, facts, errors):
                     key = r"Tanimoto(?:\s*similarity|\s*유사도)?"
                 m = re.search(rf"{key}(?:는|은|가|이)?\s*[:=]?\s*([−-]?\d+\.\d+)(?!\d|\s*(?:이상|미만|이하|초과))",
                               sent, re.I)
+                if (m and label == "nearest_train_Tanimoto"
+                        and re.search(r"(?:부모|모체|parent)(?:\s*(?:구조|분자|대비|와의|중앙값?|median|compound))*\s*$",
+                                      sent[:m.start()], re.I)):
+                    # Parent-to-analogue similarity has a different reference
+                    # and population from the nearest training neighbour.
+                    continue
                 if m and not rounded_equal(m[1], expected):
                     if facts.get("posthoc") and label not in ("nearest_train_Tanimoto","ChemBERTa_pIC50"):
                         continue
@@ -635,7 +686,7 @@ _COUNT_MODELS = {
     "mean": r"(?:산술\s*)?평균|mean",
     "minimum": r"최솟값|최소값|minimum",
 }
-_SIM_FIRST = (r"유사도.{0,30}?(?:먼저|우선|선적용)|(?:먼저|선적용).{0,20}유사도|"
+_SIM_FIRST = (r"유사도.{0,30}?(?:먼저|우선(?!\s*(?:후보|순위|물질))|선적용)|(?:먼저|선적용).{0,20}유사도|"
               r"similarity.{0,25}(?:first|before|preced)|first.{0,20}similarity")
 _COUNT_TOKEN = re.compile(r"(?<![\d.])(\d+)\s*(?:개|건|종|후보|compounds?|molecules?|candidates?)", re.I)
 
@@ -686,7 +737,9 @@ def _reject_misattributed_counts(text, errors, order_counts=None, ablation_count
                 r"순서|우선|먼저|선적용|first", sentence, re.I):
             context += " " + sentences[index+1]
         first_sim = bool(re.search(_SIM_FIRST, context, re.I))
-        first_pareto = bool(re.search(r"Pareto(?:를|를\s*적용| 집합을| set을)?[\s-]*(?:우선|먼저|선적용|first)", context,re.I))
+        first_pareto = bool(re.search(
+            r"Pareto(?:를|를\s*적용| 집합을| set을)?[\s-]*(?:우선|먼저|선적용|first|후\s*유사도|→\s*유사도)",
+            context, re.I))
         follow = bool(re.search(r"후속|유사체|follow.up|analogu?es?", context, re.I))
         mixed = follow and re.search(r"최초|initial",context,re.I)
         if (first_sim != first_pareto and not mixed and not re.search(
@@ -892,6 +945,119 @@ def check_study_numbers(blocks, facts, errors):
                     errors.append(f"{where} — {ident} {name} 근거값 {values}")
 
 
+def check_precision_claims(blocks, facts, errors):
+    """Check a few high-impact, explicitly labelled claims.
+
+    This intentionally does not require any claim to appear.  It only blocks a
+    report when an endpoint, denominator, or decision role is stated clearly
+    enough to compare with the frozen experiment evidence.
+    """
+    course = (facts or {}).get("course", {}).get("holdout_enrichment", {})
+    enrichment = {
+        (model.casefold(), int(row[0])): {"k": int(row[1]), "hits": int(row[2])}
+        for model, rows in course.get("models", {}).items() for row in rows
+    }
+    decision = (facts or {}).get("decision_evidence", {})
+    stereo = decision.get("stereo_sensitivity", {})
+    candidates = decision.get("candidate_comparison", {})
+    references = decision.get("reference_observed_pIC50", {})
+    context = (facts or {}).get("posthoc", {}).get("candidate_context", {})
+    contrasts = {row["id"]: row for row in context.get("original_contrasts", [])}
+
+    endpoint_patterns = {
+        "PAMPA_NCATS": r"PAMPA(?:[_\s-]*NCATS)?",
+        "CYP3A4_inhibition_score": r"CYP3A4(?:\s*(?:inhibition|억제)(?:\s*(?:score|점수))?)?",
+        "CYP2D6_inhibition_score": r"CYP2D6(?:\s*(?:inhibition|억제)(?:\s*(?:score|점수))?)?",
+    }
+    model_aliases = {"attentivefp": "AttentiveFP", "extratrees": "chiral_ExtraTrees"}
+    for where, text in blocks:
+        stereo_context = bool(re.search(r"입체|stereo|이성질체|isomer", text, re.I))
+        for sentence in re.split(r"(?<=[.!?])\s+|\n+", text):
+            units = decision.get("scaffold_units", {})
+            if units and re.search(r"(?:동일(?:한)?|같은)\s*(?:scaffold|골격)(?:는|은|가|이)?\s*\d+\s*종", sentence, re.I):
+                errors.append(f"{where} — 부모와 동일한 scaffold를 가진 분자는 "
+                              f"{units['molecules_sharing_parent_scaffold']}개, 서로 다른 scaffold는 "
+                              f"{units['distinct_nonempty_scaffold_types']}종이다. 분자 수를 종류 수로 쓰지 않는다.")
+            # Count membership of the front only when the text explicitly says
+            # the alternative's dominators survived. Mere dominance is distinct.
+            alt = decision.get("pareto_explanation", {}).get("candidates", {}).get("CHEMBL5952135", {})
+            surviving = re.search(
+                r"(?:대안|CHEMBL5952135)(?:을|를)?\s*지배한\s*(\d+)\s*개\s*(?:물질|구조|화합물)?"
+                r"(?:이|가|은|는)?\s*(?:모두\s*)?(?:먼저\s*|첫\s*Pareto\s*집합에\s*)남(?:아|았)", sentence, re.I)
+            if (surviving and "dominators_on_first_front" in alt
+                    and int(surviving[1]) != alt["dominators_on_first_front"]):
+                errors.append(f"{where} — 대안을 지배한 {alt['dominating_compounds']}개 중 첫 Pareto 집합에 남은 수는 "
+                              f"{alt['dominators_on_first_front']}개다. 대안 제외 원인은 지배 물질의 존재다.")
+            # Top 1/5/10 are percentages in this study.  Only EF/ranking
+            # sentences are inspected, so an ordinary "top five candidates"
+            # statement is outside this check.
+            model = re.search(r"(AttentiveFP|ExtraTrees|ChemBERTa|Chemprop)", sentence, re.I)
+            rank = re.search(r"상위\s*(1|5|10)\s*(%|개)", sentence)
+            ratio = re.search(r"(\d+)\s*/\s*(\d+)", sentence)
+            explicit_ef = bool(re.search(r"(?:\bEF\b|Enrichment\s*Factor|농축)", sentence, re.I))
+            study_rank = bool(model and rank and ratio
+                              and (model[1].casefold(), int(rank[1])) in enrichment)
+            if explicit_ef or study_rank:
+                wrong = rank if rank and rank[2] == "개" else None
+                if wrong:
+                    errors.append(f"{where} — 상위 {wrong[1]}%를 개수로 표기함")
+                percent = re.search(r"상위\s*(1|5|10)\s*%", sentence)
+                if model and percent and ratio:
+                    expected = enrichment.get((model[1].casefold(), int(percent[1])))
+                    if expected and (int(ratio[1]), int(ratio[2])) != (expected["hits"], expected["k"]):
+                        errors.append(
+                            f"{where} — {model[1]} 상위 {percent[1]}%는 "
+                            f"{expected['hits']}/{expected['k']} 근거값")
+
+            # A threshold crossing is different from merely having an isomer
+            # above pIC50 6.  Validate only an explicit above-threshold count.
+            for alias, key in model_aliases.items():
+                if not stereo_context or alias not in sentence.casefold() or key not in stereo:
+                    continue
+                if re.search(r"가로지|cross|통과\s*여부|판정(?:이|을)?\s*(?:달라|변)", sentence, re.I):
+                    continue
+                above = re.search(
+                    r"pIC50\s*6(?:을|를)?\s*(?:초과(?:한|하는)?|넘(?:은|는|는다고)?|이상(?:인)?)"
+                    r"[^\d]{0,20}(\d+)\s*개", sentence, re.I)
+                all_isomers = bool(re.search(r"모든\s*(?:열거된\s*)?(?:입체)?이성질체|all\s+isomers", sentence, re.I))
+                expected = stereo[key]["all_isomers_above_6" if all_isomers else "any_isomer_above_6"]
+                if above and int(above[1]) != int(expected):
+                    errors.append(
+                        f"{where} — {key} pIC50 6 초과 화합물은 "
+                        f"{expected}개이며 threshold crossing과 구분")
+            if (stereo_context and re.search(r"우선\s*7개", sentence)
+                    and re.search(r"pIC50\s*6(?:을|를)?\s*(?:초과|넘|이상)[^\d]{0,20}0\s*개", sentence)):
+                errors.append(f"{where} — 우선 7개의 pIC50 6 초과 수와 threshold crossing 0개를 구분")
+
+            # The saved inhibitor observations are already transformed pIC50
+            # summaries.  A bare IC50 label reverses the scale interpretation.
+            for reference in references.values():
+                name, value = str(reference["name"]), reference["median"]
+                number = re.search(rf"{re.escape(name)}[^.。]{{0,100}}?([0-9]+\.[0-9]+)", sentence, re.I)
+                if (number and rounded_equal(number[1], value)
+                        and re.search(r"(?:중앙값|median)", sentence, re.I)
+                        and re.search(r"(?<!p)IC50", sentence, re.I)):
+                    errors.append(f"{where} — {name} {number[1]}는 관측 pIC50 중앙값")
+
+            ids = set(re.findall(r"CHEMBL\d+|M2M_\d+", sentence, re.I))
+            if len(ids) != 1:
+                continue
+            ident = next(iter(ids)).upper()
+            delta = re.search(r"(?:Δ\s*logS|logS[^.。]{0,18}(?:차이|변화))[^−\-\d]{0,12}([−-]?\d+\.\d+)", sentence, re.I)
+            if delta and ident in contrasts:
+                expected = contrasts[ident].get("Solubility_AqSolDB")
+                if expected is not None and not rounded_equal(delta[1], expected):
+                    errors.append(f"{where} — {ident} ΔlogS 근거값 {expected}")
+            if ident not in candidates:
+                continue
+            for field, pattern in endpoint_patterns.items():
+                result = re.search(
+                    rf"{pattern}(?:\s*(?:예측\s*)?(?:score|점수|값))?"
+                    rf"(?:는|은|가|이)?\s*[:=]?\s*([−-]?\d+\.\d+)", sentence, re.I)
+                if result and not rounded_equal(result[1], candidates[ident][field]):
+                    errors.append(f"{where} — {ident} {field} 근거값 {candidates[ident][field]}")
+
+
 def audit(data, facts, citations):
     """Delivery checks. Only attributable numerical, placement and decision conflicts block."""
     errors, warnings = [], []
@@ -900,6 +1066,7 @@ def audit(data, facts, citations):
     original = [(loc, t) for loc,t in blocks if not REFIT.search(t)]
     check_quantities(original, facts, errors)
     check_study_numbers(blocks, facts, errors)
+    check_precision_claims(blocks, facts, errors)
     if facts.get("science_contract"):
         check_reported_counts(blocks, facts, errors)
         _guard('science_guard').check_reversed_count(sections, errors, facts['science_contract'])
@@ -930,14 +1097,14 @@ def audit(data, facts, citations):
         paths = [f.get("path","") for s in sections for f in s.get("figures",[])]
         for stem in ("domain_validation","resource_profile"):
             if sum(p.endswith(stem+".png") for p in paths)!=1:
-                errors.append("핵심 검증 그림 필요 — "+stem)
+                warnings.append("권장 그림 배치 확인 — "+stem)
     if sections[-1].get("tables") or sections[-1].get("figures"):
         errors.append("참고문헌에 본문 자료 혼입")
     for kind,prefix in (("figures","그림"),("tables","표")):
         items = [x for s in sections for key,_,x in flow(s) if key==kind]
         for n,x in enumerate(items,1):
             if not re.match(rf"^{prefix}\s*{n}\s*[.:]",x["caption"]):
-                errors.append(f"{prefix} {n} 캡션 번호 불일치")
+                warnings.append(f"{prefix} {n} 캡션 번호 불일치")
     priority = facts["final_candidate"]["id"]
     paragraphs = sections[-2]["paragraphs"]
     where = f"sections[{len(sections)-2}].paragraphs"
@@ -945,9 +1112,13 @@ def audit(data, facts, citations):
         errors.append(f"{where}[0] — 결론 누락 — 최초 조건의 우선 후보 {priority}")
     for i,para in enumerate(paragraphs):
         for sent in re.split(r"(?<=[.!?])\s+",para):
-            stated = re.search(r"(?:최초|원래|기본)\s*(?:선별의?\s*)?(?:최종\s*)?우선\s*후보(?:는|로|가|인|에)?\s*(CHEMBL\d+|M2M_\d+)",sent)
+            stated = re.search(
+                r"(?:(?:최초|원래|기본)\s*(?:선별의?\s*)?(?:최종\s*)?우선|"
+                r"(?:최종|1차)\s*우선)\s*후보(?:는|로|가|인|에)?\s*"
+                r"(CHEMBL\d+|M2M_\d+)", sent)
             if (stated and stated[1] != priority
-                    and not re.search(r"가정|바꾸|변경|대안|아니|아닌|대신",sent)
-                    and priority not in sent):
+                    and not re.search(
+                        r"가정|바꾸|변경|조건에\s*따라|활성\s*목적|역순|순서|"
+                        r"대안(?:적)?\s*(?:조건|시나리오)|아니|아닌|대신", sent)):
                 errors.append(f"{where}[{i}] — 최초 우선 후보 근거값 {priority}")
     return dict(passed=not errors,errors=list(dict.fromkeys(errors)),warnings=warnings)

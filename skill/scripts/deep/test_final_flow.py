@@ -42,7 +42,22 @@ class FinalFlow(unittest.TestCase):
             sections[-1]['paragraphs'].append(f'[{i}] {name}. {pa.CITATIONS[name]}')
         first['paragraphs'].append('적용 범위 90% 하한 GPU RSS MiB AttentiveFP Pareto 목적 CHEMBL5952135 redocking.')
         sections[-2]['paragraphs'][0]=sections[-2]['paragraphs'][0].replace('유사도 기준','유사도 ≥ 0.40 기준')
-        self.data=dict(title='검증 시험',overview='검증 자료',sections=json.loads(json.dumps(sections)))
+        self.data=dict(title=self.b.get('report_title','검증 시험'),overview='검증 자료',sections=json.loads(json.dumps(sections)))
+
+    def test_shorter_request_preserves_key_evidence_and_policy(self):
+        b = self.b
+        if not b.get('table_registry'):
+            self.skipTest('Full input checked by isolated replay')
+        original, retry = r.build_request(b), r.build_request(b, reduced=True)
+        self.assertLess(sum(len(m['content']) for m in retry['messages']),
+                        sum(len(m['content']) for m in original['messages']))
+        self.assertEqual(retry['reasoning_effort'], 'max')
+        self.assertEqual(retry['messages'][0]['content'].count(b['solar_policy']), 1)
+        body = retry['messages'][1]['content']
+        self.assertIn(json.dumps(b['facts']['decision_evidence'], ensure_ascii=False), body)
+        for key in (*b['table_registry'], *b['figures'], 'original_ProLIF', 'aml_public', 'selectivity',
+                    '공통 통과 조건', 'ΔpIC50', 'primary_minus_alternative_ADMET', '숫자 열거 대신'):
+            self.assertIn(key, body)
 
     def test_gate(self):
         b,data=self.b,self.data
@@ -50,22 +65,18 @@ class FinalFlow(unittest.TestCase):
         result=r.checks.audit(data,b['facts'],b['citations'])
         self.assertEqual(result['errors'],[])
         gate=r._module('semantic_gate')
-        def verdict(ok):
-            return answer(json.dumps(dict(checks={k:ok or k!='numbers' for k in gate.TOPICS},
-                issues=[] if ok else [dict(topic='numbers',where='sections[0]',error='fixture',evidence='test')])))
-        fixed=dict(data,title='교정 검증 시험')
         with tempfile.TemporaryDirectory() as f, patch('urllib.request.urlopen',side_effect=[
-                answer(json.dumps(data)),verdict(False),answer(json.dumps(fixed)),verdict(True)]) as api:
+                answer(json.dumps(data))]) as api:
             run=Path(f)
             accepted=r.validated_response(b,'fixture',run)[2]
             history=json.loads((run/'attempt_history.json').read_bytes())
-            self.assertEqual([x['outcome'] for x in history],['semantic_rejected','passed'])
-            self.assertEqual(api.call_count,4)
-            self.assertEqual(accepted,fixed)
-            archive=run/'attempts/2'
+            self.assertEqual([x['outcome'] for x in history],['passed'])
+            self.assertEqual(api.call_count,1)
+            self.assertEqual(accepted,data)
+            archive=run/'attempts/1'
             gate.verify_archive(b,accepted,archive,history[-1]['hashes'])
             with self.assertRaises(ValueError):
-                gate.verify_archive(b,data,archive,history[-1]['hashes'])
+                gate.verify_archive(b,dict(data,title='교정 검증 시험'),archive,history[-1]['hashes'])
             self.assertFalse(list(run.rglob('*.docx')))
 
     def test_invalid_anchor_and_swapped_scores(self):
@@ -97,11 +108,9 @@ class FinalFlow(unittest.TestCase):
             run=Path(f)
             doc=run/'fixture.bin'
             doc.write_bytes(b'layout fixture')
-            semantic=run/'attempts/1/semantic_response.json'
-            app.save(semantic,json.loads(answer('fixture').read()))
-            app.save(run/'attempt_history.json',[dict(attempt=1,passed=True,effort='max',
-                hashes={'semantic_response.json':app.digest(semantic)})])
-            app.save(run/'document.json',self.data)
+            with patch('urllib.request.urlopen',return_value=answer(json.dumps(self.data))):
+                _,_,data=r.validated_response(self.b,'fixture',run)
+            app.save(run/'document.json',data)
             app.save(run/'bundle.json',self.b)
             app.save(run/'page_review.json',dict(docx_sha256=app.digest(doc),failures=[],
                 page_count=2,pages=[dict(number=1),dict(number=2)]))

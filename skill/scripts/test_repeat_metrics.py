@@ -18,7 +18,7 @@ class Metrics(unittest.TestCase):
                 put(folder/'run_profile.json',dict(manifest_sha256='input',profile=profile,run_id=i))
                 put(folder/'delivery.json',dict(status=status))
             run=root/'0/runs/x'
-            put(run/'document.json',dict(sections=[dict(paragraphs=['X 433 1 262 81 65 7']),{}]))
+            put(run/'document.json',dict(sections=[dict(paragraphs=['우선 후보 X 선정']),{}]))
             inv=dict(priority='X',six_objective=433,similarity_hits=1,analogue_flow=[262,81,65,7])
             put(run/'bundle.json',dict(facts=dict(science_contract=dict(conclusion_invariants=inv))))
             put(run/'attempt_history.json',[dict(passed=True)])
@@ -35,5 +35,20 @@ class Metrics(unittest.TestCase):
             folders=[*root.iterdir(),root/'0']
             group=metrics.summarize(folders)['groups'][0]
             self.assertEqual((group['completed'],group['approved_rate'],group['conclusion_confirmed']),(3,1/3,1))
+            self.assertIsNone(group["same_candidate_stage_tables"])
+            import shutil
+            for folder,signature in ((root/"0", "same"), (root/"copy","same"), (root/"different","changed")):
+                if folder != root/"0":
+                    shutil.copytree(root/"0",folder)
+                meta=metrics.read(folder/"run_profile.json")
+                put(folder/"run_profile.json",dict(meta,run_id=folder.name))
+                index=folder/"course_replay.json"
+                put(index,dict(evidence_sha256=signature,docx_sha256="abc",core_matches=True))
+                delivery=metrics.read(folder/"delivery.json")
+                put(folder/"delivery.json",dict(delivery,course_index_sha256=metrics.digest(index)))
+            matched=metrics.summarize([root/"0",root/"copy"])["groups"][0]
+            self.assertTrue(matched["same_candidate_stage_tables"])
+            changed=metrics.summarize([root/"0",root/"different"])["groups"][0]
+            self.assertFalse(changed["same_candidate_stage_tables"])
             put(run/'document.json',{})
             self.assertEqual(metrics.summarize(folders)['groups'][0]['approved'],0)

@@ -183,7 +183,7 @@
     },
     {
       "path": "skill/scripts/reproduce.py",
-      "sha256": "3a45a05b7690017eaadf43512ec2d0a520bc7c309a9d3c2aae147d7148bead40"
+      "sha256": "affed675b5a986c7a4d6fd7a06fe5a1b5fc3ae3d75586de463afc03840c85571"
     },
     {
       "path": "skill/references/reproduction.md",
@@ -199,7 +199,7 @@
     },
     {
       "path": "skill/scripts/deep/report.py",
-      "sha256": "52487da9a10fea84a9b963ba3e5b1728c58dda002e768a7414a696a8d9274ff9"
+      "sha256": "459b54abe3fe32a7136c6029a076821b35141dd4ba4367f6c5e743629858b41b"
     },
     {
       "path": "skill/scripts/review_layout.py",
@@ -211,11 +211,11 @@
     },
     {
       "path": "skill/references/deep/writing.md",
-      "sha256": "37682e9cd92cf04a741c25fc654600a47877434edffdaf7595d31158c8e77210"
+      "sha256": "8565531c527af45c52c68a4ad2846586de4bbea3d6a2b8f4d318f3568ab28c6a"
     },
     {
       "path": "skill/references/modules/report-author-qa/guide.md",
-      "sha256": "c94c5017dd333f3dfef126b498ca5a68b62d3bc0de1a9ec866d3a176661c4051"
+      "sha256": "91fbaa6bdbbbe6cffb71ff3e4da8764bd2ea9cef838a02f895d51cc9f1abd92b"
     },
     {
       "path": "skill/scripts/analogue_prepare.py",
@@ -411,7 +411,7 @@
     },
     {
       "path": "skill/SKILL.md",
-      "sha256": "3ab6db93b8b586ad81e1431e3787b2a2a1a20d89c97b8b39dff06a5caa5fbd0b"
+      "sha256": "2785af212e4f6735af9c3c404c3b03320024cbc88d92ca4c1f0ae531de2bf1ad"
     },
     {
       "path": "skill/references/modules/contracts.md",
@@ -419,7 +419,7 @@
     },
     {
       "path": "skill/references/딥러닝_보고서작성.md",
-      "sha256": "9f70cb2787309f91b4c76dd056e34222e8fe2d836948054a9597a70ce54f4bfc"
+      "sha256": "eee5167b3caba9c7d92c8379879363e243cc7fa47049e4f5136a85db6df921e7"
     },
     {
       "path": "skill/references/보고서작성_공통.md",
@@ -443,7 +443,7 @@
     },
     {
       "path": "skill/scripts/deep/test_report.py",
-      "sha256": "52a04d3bcec71493903552df7337a37ac39bfc3c9d679c2b511048bf215a111b"
+      "sha256": "03ab206a79c060ab927922365d70144c33ce3d5ace5e233d9c654ccf4e19e279"
     },
     {
       "path": "skill/references/figures.md",
@@ -471,7 +471,7 @@
     },
     {
       "path": "skill/scripts/deep/source_facts.py",
-      "sha256": "ed1fb52512f382b2d8c2beee01a33ac7d6b2501a47955415f7c0f92b08613d24"
+      "sha256": "446f0fad7691210a10edccd7146a0b9285c5443f0c7167f23dcd5db389e7e7af"
     },
     {
       "path": "skill/scripts/deep/test_source_facts.py",
@@ -479,11 +479,11 @@
     },
     {
       "path": "skill/scripts/deep/submission_checks.py",
-      "sha256": "5834b7cecbd9a94d0e092e17ef8b32fcaba4cec2fb70fd80d5f237c6e351d4f1"
+      "sha256": "001ddc3b381a28887cc12c6620794466fef618e402dfa5f2f3b6aee092870cec"
     },
     {
       "path": "skill/scripts/deep/test_submission_checks.py",
-      "sha256": "88b0e99380161d8d82960f8bc615f94f6978d269ff5d3a8e44c0560ae3c89b29"
+      "sha256": "d298bf6c9e7b2f9767f0d1d81da0d9bf91e792055ab585ddb43e63d0f6ac2399"
     },
     {
       "path": "experiment/benchmark/attentivefp_cpu.json",
@@ -1207,7 +1207,7 @@
     },
     {
       "path": "skill/scripts/test_isolated_replay.py",
-      "sha256": "8e8fc4bbe247984347889df40b350e789837c4f3b3014a4211f43e9c82bd7441"
+      "sha256": "6ef8f6aacc0cafba929e26d0aedff72af328675f3301a039b6efe0482af7d016"
     },
     {
       "path": "skill/scripts/validation_figures.py",
@@ -1215,7 +1215,7 @@
     },
     {
       "path": "skill/scripts/deep/evidence_packet.py",
-      "sha256": "aac83463c7d6a6386e262f284daf3e466964c7dd379167780b83c5ebedfc205a"
+      "sha256": "0da07f097976c1da6fd3ea1b4781578bb491fee39637383f82e482ef9b47bd74"
     },
     {
       "path": "skill/scripts/deep/science_guard.py",
@@ -1223,7 +1223,7 @@
     },
     {
       "path": "skill/scripts/deep/semantic_gate.py",
-      "sha256": "2cb0e62141aba911443d4c8d8e91d0c4b27d63ce4e7cd9ea1f7eb6dfd66fb092"
+      "sha256": "7cbfb01deaf43980bf29bac24b168df84e699183273a6137ca498e65364783ab"
     },
     {
       "path": "skill/scripts/deep/citation_guard.py",
@@ -1231,7 +1231,7 @@
     },
     {
       "path": "skill/scripts/deep/test_repair.py",
-      "sha256": "719eafe3511cd1c8b1f7c5abb84b6f09fc2443ea0f2f3f30d859aa6b032908cf"
+      "sha256": "1ac59beb2d56307d197923ac3886a60a629aea4980766e2cb2c9fcb3236f34ce"
     },
     {
       "path": "skill/scripts/deep/test_science_guard.py",
@@ -1243,11 +1243,11 @@
     },
     {
       "path": "skill/scripts/run_submission.py",
-      "sha256": "0cd026b56360a22a053c3599588c348d8e54d9c06a20308af75519f202bdce7e"
+      "sha256": "36010fa5f45f01eceed45c6432ff7dfcab79fc980110bd6e2d0553df67353d84"
     },
     {
       "path": "skill/scripts/deep/test_final_flow.py",
-      "sha256": "89e8360024dc3df767b74cb5e60dd7871045b14902092725405c3288f38bfcc0"
+      "sha256": "3aea82f7ee75253b3305e883221b7567a07f8169848dbf8737909b193c9eac12"
     },
     {
       "path": "skill/references/과제원문.md",
@@ -1263,7 +1263,7 @@
     },
     {
       "path": "skill/assets/report-style.json",
-      "sha256": "3a8bd600f51b65d3206161b7aaaf745863fc5c37f31b5728de291c741404a93b"
+      "sha256": "226228599c5bdf50ac8ebcdc2f79f729ce71f26de658a7daaa9500352b417c90"
     },
     {
       "path": "skill/references/deep/experiment_workflow.md",
@@ -1387,11 +1387,11 @@
     },
     {
       "path": "skill/scripts/test_run_guard.py",
-      "sha256": "03b2fd3c5b74032c33bf83f4530a8640ae8ed3ad1686fa128c907a9335b4ffd1"
+      "sha256": "3942566bed77636c1e2886d2b077770a42505b084e2f0e6dd3acf13bd2079eb4"
     },
     {
       "path": "skill/scripts/deep/local_edits.py",
-      "sha256": "7cbcf9822104010c9e5380ce0971df97957380820726976121a2d8b35f845197"
+      "sha256": "4cefa42688d768c830ff026d79ef89d96c3c83095de2f5380002487ee51d2d2f"
     },
     {
       "path": "skill/scripts/deep/test_science06.py",
@@ -1399,15 +1399,15 @@
     },
     {
       "path": "skill/scripts/deep/test_semantic_compact.py",
-      "sha256": "bd53927b1503716fd3c2b86f268bae206abad0fd4926e391cb28a9d205099cb8"
+      "sha256": "8929759942697440913634ee5a3ca6e94d217bdf6e77fb8bc2c5b8854c2d263f"
     },
     {
       "path": "skill/scripts/deep/test_local_edits.py",
-      "sha256": "447eead46ff8ff2d1b2fb8941e200236bafea8ce9dbc73e1ecbf2e926f2c0537"
+      "sha256": "bf28ad2e0142d0843e586ce471eb18ad5b9af3df92b9d3a28f2b072d7065e0dd"
     },
     {
       "path": "skill/references/course-evidence.md",
-      "sha256": "6acd4dd1b00d13ae2f722649e4d0c5603eedd72ffe72d7daa766620d46d8d342"
+      "sha256": "bdab6c8af1a52f06b08bd87a0ba47a915be6e2280b1037902b354a5c52b4349e"
     },
     {
       "path": "skill/scripts/course_evidence.py",
@@ -1415,7 +1415,7 @@
     },
     {
       "path": "skill/scripts/deep/layout_helpers.py",
-      "sha256": "e838344d5908a1b852f34db947abc914f253fc89535ecc798272948f033e152f"
+      "sha256": "f82c25c630a110ecef939c741cd86a888d061ed1343f2ab39ba3389af58869ba"
     },
     {
       "path": "skill/scripts/deep/test_course_claims.py",
@@ -1423,11 +1423,11 @@
     },
     {
       "path": "skill/scripts/deep/test_layout_helpers.py",
-      "sha256": "c6d0969c4dfd0ab3472c9e9c86bb4b6665f42d534ce720f77eb146b528a261f1"
+      "sha256": "e40912538d0d0fca17f31d4bfd56905f0efcf2329639f949ee4fd9568b157781"
     },
     {
       "path": "skill/scripts/deep/test_semantic_retry.py",
-      "sha256": "9add859736a2d4231a94e20018491ee930f1f02f907b8684992094cf753d9d56"
+      "sha256": "788593b6bba634055e1a825012d9bfa961dfba81de61e8e542e5d95d92bd7e9e"
     },
     {
       "path": "skill/scripts/model_inventory.py",
@@ -1515,7 +1515,7 @@
     },
     {
       "path": "skill/scripts/deep/test_final_resume.py",
-      "sha256": "41dce057e037d2d48d67c7b21cd8d5747592abe326c9d275f58b5ef4381b3634"
+      "sha256": "c0b0c3961b2083cf7483032ed2cced6c6b9bf901fdc1b9379e107f871004c33a"
     },
     {
       "path": "skill/assets/solar-profile.json",
@@ -1523,7 +1523,7 @@
     },
     {
       "path": "skill/scripts/deep/structure.py",
-      "sha256": "d821bfbf9eeabe3e256a4578e3ed0dbf85be39894045698782082b3fb49cab36"
+      "sha256": "440a25e034fbb7d8dae745287a7f0a7d60278c03fe7226d52d557383e765320e"
     },
     {
       "path": "skill/scripts/deep/test_partial07.py",
@@ -1539,15 +1539,15 @@
     },
     {
       "path": "skill/scripts/deep/test_style07.py",
-      "sha256": "3f0af8772ca3ac685448e20d72fd6ad31523b874347352694350a1e6eb4f914a"
+      "sha256": "eb5c4ee1eab1d8f0a29e93037c32c39441a1d007729472763704163f228807f9"
     },
     {
       "path": "skill/scripts/repeat_metrics.py",
-      "sha256": "02ac4c7c130d069ee8216c208e0b090ce1d2a1d963c00694158775aeaa9fdf21"
+      "sha256": "d7f8d5b423b4d75f6cfa97f462e8ec88aa5984726574269058179c59cd9c95a0"
     },
     {
       "path": "skill/scripts/test_repeat_metrics.py",
-      "sha256": "43f7d8571722841703eb46b4a7cb03deb9bc3c6189119a3579e29b2b8f606301"
+      "sha256": "a5149c186718edaeef9c8215d7495f50ed74cfbf0b64345604519bfc27cd2f54"
     },
     {
       "path": "experiment/research_analysis/pareto_scenarios.csv",
@@ -1559,7 +1559,7 @@
     },
     {
       "path": "skill/scripts/deep/test_policy.py",
-      "sha256": "ee17b7201faa47d4854d2cd5d92486a1845265d211478cec5925bac36c86cfbd"
+      "sha256": "23435686541c5bf334a2fcc46822db32df577cc43c9016f04db064472b1d18bd"
     },
     {
       "path": "skill/scripts/skill_integrity.py",
@@ -1703,7 +1703,7 @@
     },
     {
       "path": "skill/scripts/deep/test_final_recovery.py",
-      "sha256": "f502557128407d1e0299c44d7f6343f0751a60a99f8d7971b5b7d4d234633418"
+      "sha256": "4d42d4dafb0fde3fb0ae996e462af4cafc2d33959a9ac40333ea26b1f1864d0e"
     },
     {
       "path": "skill/scripts/deep/test_generation_metric_guard.py",
@@ -1719,7 +1719,7 @@
     },
     {
       "path": "skill/scripts/deep/test_table_repair.py",
-      "sha256": "726071ccddbffe27efddb90d167d04c483b2c33700c99a5c8bb756fabf6e358f"
+      "sha256": "21ed6d49ef33988393aaa59b1bb4eac48ad609b190493cd8fe7163216b9bba51"
     },
     {
       "path": "experiment/aml_public/dhodh_dependency.png",
@@ -1831,11 +1831,11 @@
     },
     {
       "path": "skill/references/experiment/post_selection.md",
-      "sha256": "8fe6c1fe643c6d2f09bbc877b1ebfcad754cd39e66b009edcd80521a72e72083"
+      "sha256": "2de8661e6a6024a115b9acdbcc4aef07ecc7e5dffc353893df89ce72e32675f7"
     },
     {
       "path": "skill/scripts/deep/test_focused_review.py",
-      "sha256": "1831230e230a6446deeb03efba5f6d5688c39a1b6321774b60fa8f3be50bd3b3"
+      "sha256": "e9e2a63a46e3571be8221296f89270482bfa2dd437083dcfadf53a14575c8924"
     },
     {
       "path": "skill/scripts/experiment/aml_public/analyze.py",
@@ -1888,6 +1888,98 @@
     {
       "path": "skill/scripts/posthoc.py",
       "sha256": "60c5b4b502fcff88416f1cd701b1039d552fc6d87bff0a9cff785b77347c12b3"
+    },
+    {
+      "path": "skill/scripts/deep/test_decision_evidence.py",
+      "sha256": "166d1c054f5f5c7601c6cae099740d1e97fbc6a1da2256dd5ef4c5997d5b6396"
+    },
+    {
+      "path": "skill/scripts/deep/test_report_units.py",
+      "sha256": "3e5e6eda17eb1e981252f68f49bc0dce4feff00da47d3865298a0af00cf19215"
+    },
+    {
+      "path": "experiment/research_analysis/candidate_three_models.csv",
+      "sha256": "6ecbe46a7dadd734dccb18a75499d2e01ddf470901e4f1d9c15dc63b9403250e"
+    },
+    {
+      "path": "skill/scripts/deep/test_review_evidence.py",
+      "sha256": "7ab6f10aa91ebe30e613fd0cd9b6207da3e24e8218ba3b92b5dc04d6847e4b4b"
+    },
+    {
+      "path": "experiment/admet/endpoint_metadata.csv",
+      "sha256": "d55d350ffde6c8ffdbde52d401f8910fb35e3728f54df5c9665cb9167c3d211d"
+    },
+    {
+      "path": "experiment/admet/failures.csv",
+      "sha256": "ff44e9869c4ef6d17498819e6d77f2c1e7401e44d14edbeb076bf6f4060bc1ab"
+    },
+    {
+      "path": "experiment/admet/run_metadata.json",
+      "sha256": "1fd69bad170647418ded063a3c51ebe6ffd0de387f8f8381f0f15c66bd722567"
+    },
+    {
+      "path": "experiment/generated/generation_plan.json",
+      "sha256": "019bfebd179493db921247b55de8ab10f98d17cb690830faf00dc1375c3905da"
+    },
+    {
+      "path": "experiment/model_inventory/course_models.csv",
+      "sha256": "61688c4754ca9428ea086a40361663b1984b74482bc514a4c16c8581ca21f5f5"
+    },
+    {
+      "path": "experiment/research_analysis/baseline_metrics.json",
+      "sha256": "b5e5b566152c9fc5efb9fc507f20651745d3b3b2c3f626e80d600606887c316a"
+    },
+    {
+      "path": "experiment/research_analysis/chemberta_metrics.json",
+      "sha256": "b9e11786ddb64fd7af6007aec2300f834132fb354421c2d107917c5982b4dad3"
+    },
+    {
+      "path": "experiment/research_analysis/chemprop_metrics.json",
+      "sha256": "2642aa5cc0547dee2e4ebc7b433a88e76b92a7f9b83f0aabc110676333e4c305"
+    },
+    {
+      "path": "experiment/selection_trace/course_sources.json",
+      "sha256": "00aad2ac04e96c2405e04340ca5b4deb9b6ecd714eee3ae5c51441d74d61b5b7"
+    },
+    {
+      "path": "experiment/selection_trace/course_trace.json",
+      "sha256": "5c069697b3db3106c5d6afe35e29e8e05d36f0feeb22c869469194a73d18d483"
+    },
+    {
+      "path": "experiment/target.json",
+      "sha256": "7d9fb62f122b2d26d5cc5ca751d8648759461f7aebfb443a0960a7514286417f"
+    },
+    {
+      "path": "skill/scripts/course_audit.py",
+      "sha256": "1f3e94a5a4860f6dcbb382b06e9f72fbb3cfcd9602b90bb94590a677b6d9d35c"
+    },
+    {
+      "path": "skill/scripts/course_models.py",
+      "sha256": "815a96bacb1f243fed400ef3ab4c3455347569113e4d83601d3b6d00b714a596"
+    },
+    {
+      "path": "skill/scripts/course_sources.py",
+      "sha256": "7d938215a42d0c01390dc2bc67d1aa6a415d01b27dc757cb0b91217301b31f65"
+    },
+    {
+      "path": "skill/scripts/course_trace.py",
+      "sha256": "e604cda3dad5aac3d0b1c84c80920d5ead3b0b2351e0c535dc20eec426235add"
+    },
+    {
+      "path": "skill/scripts/test_course_audit.py",
+      "sha256": "46660583b5605a690207d5f28fcc71bb723140d1a38a67fa6160af7c1f264ca8"
+    },
+    {
+      "path": "skill/scripts/test_course_models.py",
+      "sha256": "e608ebeb54f6fccc8938d051e4f070f1f7ac3d6a1337ac83b2b8e3ac2f0d6ed5"
+    },
+    {
+      "path": "skill/scripts/test_course_sources.py",
+      "sha256": "432244812352638cdeef6d42d430e7fef0573c1ff24998dd83ab4394f2983d10"
+    },
+    {
+      "path": "skill/scripts/test_course_trace.py",
+      "sha256": "8448c00295dd82067e7df8cefe6b41511f06629616f2f4140353a987f30df921"
     }
   ],
   "workflow": "skill/SKILL.md"

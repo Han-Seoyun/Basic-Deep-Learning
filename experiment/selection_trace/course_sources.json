@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "figures": {
+    "experiment/aml_public/dhodh_dependency.png": {
+      "sources": [
+        {
+          "path": "experiment/aml_public/dhodh_depmap22q2.csv",
+          "columns": [
+            "depmap_id",
+            "lineage",
+            "primary_disease",
+            "dependency",
+            "comparison_group"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/experiment/aml_public/analyze.py"
+    },
+    "experiment/analogue_evaluation/01_activity_admet.png": {
+      "sources": [
+        {
+          "path": "experiment/analogue_evaluation/analogue_results.csv",
+          "columns": [
+            "gnn_pIC50_mean",
+            "ecfp_extratrees_pIC50",
+            "activity_pass",
+            "admet_pass",
+            "joint_pass"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/analogue_figures.py"
+    },
+    "experiment/analogue_evaluation/02_docking_scaffolds.png": {
+      "sources": [
+        {
+          "path": "experiment/analogue_evaluation/analogue_results.csv",
+          "columns": [
+            "dock_available",
+            "dock_status",
+            "supplementary",
+            "pose_pass",
+            "joint_pass",
+            "gnn_pIC50_mean",
+            "best_CNNaffinity",
+            "scaffold_id"
+          ]
+        },
+        {
+          "path": "experiment/analogue_evaluation/scaffold_summary.csv",
+          "columns": [
+            "scaffold_id",
+            "n",
+            "joint_pass_n"
+          ]
+        },
+        {
+          "path": "experiment/expanded_screen/expected/pareto_scenarios.csv",
+          "columns": [
+            "id",
+            "gnn_pIC50_mean",
+            "best_CNNaffinity"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/analogue_figures.py"
+    },
+    "experiment/candidate_context/matched_comparison.png": {
+      "sources": [
+        {
+          "path": "experiment/candidate_context/comparison.csv",
+          "columns": [
+            "id",
+            "name",
+            "AttentiveFP",
+            "ExtraTrees",
+            "CNNscore",
+            "CNNaffinity",
+            "Solubility_AqSolDB",
+            "AMES",
+            "hERG",
+            "DILI"
+          ]
+        },
+        {
+          "path": "experiment/candidate_context/analogue_deltas.csv",
+          "columns": [
+            "id",
+            "gnn_pIC50_mean",
+            "Solubility_AqSolDB",
+            "DILI",
+            "strictly_better"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/experiment/candidate_context/figure.py"
+    },
+    "experiment/figures/dhodh/01_models.png": {
+      "sources": [
+        {
+          "path": "experiment/research_analysis/test_similarity_error_diagnostics.csv",
+          "columns": [
+            "chembl_id",
+            "split",
+            "pIC50",
+            "gnn_mean",
+            "ecfp_extratrees",
+            "chemberta_pred_pIC50",
+            "chemprop_pred_pIC50"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/figures.py"
+    },
+    "experiment/figures/dhodh/02_selection.png": {
+      "sources": [
+        {
+          "path": "experiment/research_analysis/pareto_scenarios.csv",
+          "columns": [
+            "id",
+            "gnn_pIC50_mean",
+            "best_CNNaffinity",
+            "Solubility_AqSolDB",
+            "AMES",
+            "hERG",
+            "DILI",
+            "nearest_train_tanimoto",
+            "ecfp_extratrees_pIC50",
+            "front_activity",
+            "front_activity_docking",
+            "front_activity_admet",
+            "front_activity_docking_admet",
+            "domain_and_agreement"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/figures.py"
+    },
+    "experiment/figures/dhodh/03_candidates.png": {
+      "sources": [
+        {
+          "path": "experiment/research_analysis/pareto_scenarios.csv",
+          "columns": [
+            "id",
+            "best_state_id",
+            "best_CNNscore",
+            "best_CNNaffinity",
+            "nearest_train_tanimoto",
+            "gnn_pIC50_mean",
+            "ecfp_extratrees_pIC50"
+          ]
+        },
+        {
+          "path": "experiment/research_analysis/candidate_three_models.csv",
+          "columns": [
+            "id",
+            "chemberta_pred_pIC50"
+          ]
+        },
+        {
+          "path": "experiment/research_analysis/posebusters_representatives.csv",
+          "columns": [
+            "state_id",
+            "mol_pred_loaded",
+            "mol_cond_loaded",
+            "sanitization",
+            "inchi_convertible",
+            "all_atoms_connected",
+            "no_radicals",
+            "bond_lengths",
+            "bond_angles",
+            "internal_steric_clash",
+            "aromatic_ring_flatness",
+            "non-aromatic_ring_non-flatness",
+            "double_bond_flatness",
+            "internal_energy",
+            "protein-ligand_maximum_distance",
+            "minimum_distance_to_protein",
+            "minimum_distance_to_organic_cofactors",
+            "minimum_distance_to_inorganic_cofactors",
+            "minimum_distance_to_waters",
+            "volume_overlap_with_protein",
+            "volume_overlap_with_organic_cofactors",
+            "volume_overlap_with_inorganic_cofactors",
+            "volume_overlap_with_waters"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/figures.py"
+    },
+    "experiment/figures/dhodh/04_structure.png": {
+      "sources": [
+        {
+          "path": "experiment/research_analysis/pareto_scenarios.csv",
+          "columns": [
+            "id",
+            "source",
+            "canonical_smiles",
+            "Solubility_AqSolDB",
+            "AMES",
+            "hERG",
+            "DILI"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/figures.py"
+    },
+    "experiment/ranking_study/holdout_enrichment.png": {
+      "sources": [
+        {
+          "path": "experiment/research_analysis/test_similarity_error_diagnostics.csv",
+          "columns": [
+            "chembl_id",
+            "split",
+            "pIC50",
+            "gnn_mean",
+            "ecfp_extratrees",
+            "chemberta_pred_pIC50",
+            "chemprop_pred_pIC50",
+            "gnn_seed17",
+            "gnn_seed29",
+            "gnn_seed43"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/ranking_study.py"
+    },
+    "experiment/selectivity/cross_target_predictions.png": {
+      "sources": [
+        {
+          "path": "experiment/selectivity/candidate_cross_target_predictions.csv",
+          "columns": [
+            "candidate_id",
+            "target",
+            "predicted_pIC50",
+            "nearest_target_training_tanimoto",
+            "structural_support_ge_0_40"
+          ]
+        },
+        {
+          "path": "experiment/selectivity/scaffold_5fold_metrics.csv",
+          "columns": [
+            "target",
+            "n",
+            "RMSE"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/experiment/selectivity/run.py"
+    },
+    "experiment/validation_figures/candidate_pair.png": {
+      "sources": [
+        {
+          "path": "experiment/robustness/candidates.csv",
+          "columns": [
+            "id",
+            "canonical_smiles",
+            "gnn_pIC50_mean",
+            "ecfp_extratrees_pIC50",
+            "best_CNNaffinity",
+            "Solubility_AqSolDB",
+            "DILI"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/validation_figures.py"
+    },
+    "experiment/validation_figures/docking_controls.png": {
+      "sources": [
+        {
+          "path": "experiment/docking_controls/control_scores.csv",
+          "columns": [
+            "pIC50",
+            "CNNscore",
+            "CNNaffinity"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/validation_figures.py"
+    },
+    "experiment/validation_figures/domain_validation.png": {
+      "sources": [
+        {
+          "path": "experiment/validation_cv/oof_predictions.csv",
+          "columns": [
+            "validation_mode",
+            "nearest_inner_train_tanimoto",
+            "pIC50",
+            "attentivefp_mean",
+            "extratrees"
+          ]
+        },
+        {
+          "path": "experiment/validation_cv/candidate_uncertainty.csv",
+          "columns": [
+            "id",
+            "gnn_pIC50_mean",
+            "ecfp_extratrees_pIC50",
+            "attentivefp_global_q90",
+            "extratrees_global_q90"
+          ]
+        },
+        {
+          "path": "experiment/research_analysis/test_similarity_error_diagnostics.csv",
+          "columns": [
+            "nearest_train"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/validation_figures.py"
+    },
+    "experiment/validation_figures/group_validation.png": {
+      "sources": [
+        {
+          "path": "experiment/validation_cv/oof_predictions.csv",
+          "columns": [
+            "validation_mode",
+            "outer_fold",
+            "pIC50",
+            "attentivefp_mean",
+            "extratrees"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/validation_figures.py"
+    },
+    "experiment/validation_figures/matched_sampling.png": {
+      "sources": [
+        {
+          "path": "experiment/robustness/diversity.csv",
+          "columns": [
+            "method",
+            "seed",
+            "unique_nonparent",
+            "ring_scaffolds",
+            "IntDiv",
+            "parent_similarity"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/validation_figures.py"
+    },
+    "experiment/validation_figures/objective_order.png": {
+      "sources": [
+        {
+          "path": "experiment/robustness/threshold.csv",
+          "columns": [
+            "scope",
+            "activity",
+            "threshold",
+            "retained"
+          ]
+        },
+        {
+          "path": "experiment/robustness/order.csv",
+          "columns": [
+            "scope",
+            "activity",
+            "domain_first",
+            "reverse"
+          ]
+        },
+        {
+          "path": "experiment/research_analysis/pareto_scenarios.csv",
+          "columns": [
+            "front_activity_docking_admet",
+            "nearest_train_tanimoto"
+          ]
+        },
+        {
+          "path": "experiment/analogue_evaluation/analogue_results.csv",
+          "columns": [
+            "pareto_6",
+            "nearest_train_tanimoto"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/validation_figures.py"
+    },
+    "experiment/validation_figures/resource_profile.png": {
+      "sources": [
+        {
+          "path": "experiment/benchmark/benchmark.csv",
+          "columns": [
+            "model",
+            "device",
+            "inference_median_seconds",
+            "peak_rss_mib",
+            "peak_cuda_allocated_mib"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/validation_figures.py"
+    }
+  },
+  "tables": {
+    "initial": {
+      "sources": [
+        {
+          "path": "experiment/selection_trace/course_trace.json",
+          "columns": [
+            "candidate_trace.stages",
+            "failures_and_exclusions.gnina_sanitization",
+            "failures_and_exclusions.input_failure_messages"
+          ]
+        },
+        {
+          "path": "experiment/selection_trace/trace.csv",
+          "columns": [
+            "stage",
+            "unit",
+            "input",
+            "failed",
+            "retained",
+            "excluded",
+            "candidate_status"
+          ]
+        },
+        {
+          "path": "experiment/generated/diversity_summary.json",
+          "columns": [
+            "requested",
+            "unique_valid_structures"
+          ]
+        },
+        {
+          "path": "experiment/expanded_screen/filters/summary.json",
+          "columns": [
+            "rows",
+            "criteria",
+            "first_outcome_counts"
+          ]
+        },
+        {
+          "path": "experiment/expanded_screen/outputs/replay_summary.json",
+          "columns": [
+            "structure_verified_parents",
+            "ranking",
+            "front_counts",
+            "final_priority_ids"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/deep/submission_checks.py:evidence_tables"
+    },
+    "followup": {
+      "sources": [
+        {
+          "path": "experiment/analogue_evaluation/analogue_results.csv",
+          "columns": [
+            "smiles",
+            "scaffold",
+            "activity_pass",
+            "admet_pass",
+            "joint_pass",
+            "dock_status",
+            "dock_available",
+            "pose_pass",
+            "pareto_6",
+            "exploratory_hit"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/deep/submission_checks.py:evidence_tables"
+    },
+    "oof": {
+      "sources": [
+        {
+          "path": "experiment/validation_cv/oof_predictions.csv",
+          "columns": [
+            "validation_mode",
+            "outer_fold",
+            "pIC50",
+            "attentivefp_mean",
+            "extratrees"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/deep/submission_checks.py:validation_contract"
+    },
+    "candidates": {
+      "sources": [
+        {
+          "path": "experiment/validation_figures/evidence.json",
+          "columns": [
+            "research.candidates"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/deep/science_guard.py:contract"
+    },
+    "order": {
+      "sources": [
+        {
+          "path": "experiment/robustness/order.csv",
+          "columns": [
+            "scope",
+            "activity",
+            "pareto",
+            "after",
+            "domain_first",
+            "reverse"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/deep/science_guard.py:contract"
+    },
+    "ablation": {
+      "sources": [
+        {
+          "path": "experiment/validation_figures/evidence.json",
+          "columns": [
+            "research.ablation.gates"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/deep/science_guard.py:contract"
+    },
+    "controls": {
+      "sources": [
+        {
+          "path": "experiment/validation_figures/evidence.json",
+          "columns": [
+            "diagnostics.docking_scores"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/deep/science_guard.py:contract"
+    },
+    "adme": {
+      "sources": [
+        {
+          "path": "experiment/expanded_screen/outputs/selected_for_structure_preparation.csv",
+          "columns": [
+            "id",
+            "PAMPA_NCATS",
+            "CYP3A4_Veith",
+            "CYP2D6_Veith"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/deep/submission_checks.py:adme_table"
+    },
+    "model_card": {
+      "sources": [
+        {
+          "path": "experiment/model_inventory/course_models.csv",
+          "columns": [
+            "model_version",
+            "training",
+            "input",
+            "output_direction"
+          ]
+        }
+      ],
+      "generator": "skill/scripts/course_models.py"
+    }
+  }
+}

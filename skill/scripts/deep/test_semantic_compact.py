@@ -1,5 +1,4 @@
 """Network-free tests for the compact Solar semantic-review packet."""
-import copy
 import json
 import unittest
 
@@ -21,21 +20,26 @@ class CompactSemanticPacketTests(unittest.TestCase):
                        'citations':{'source':'https://example.test'},
                        'evidence':json.dumps(evidence,ensure_ascii=False)}
 
-    def test_packet_retains_manuscript_and_hashes_omitted_evidence(self):
-        request=gate.request_for(self.bundle,self.data)
+    def test_packet_sends_only_decision_scope_after_measurement(self):
+        self.data['sections'].append({'heading':'참고문헌','paragraphs':['[1]']})
+        page = dict(pages=[dict(number=1),dict(number=2)],failures=[],
+                    placements=[dict(number=1,page=1,caption_page=1,interpretation_page=1),
+                                dict(number=1,page=1,caption_page=2,data_row_pages=[1,2])])
+        request=gate.request_for(self.bundle,self.data,page)
+        self.assertGreater(request['max_tokens'], 16384)
+        self.assertGreater(gate.request_for(self.bundle,self.data,page,retry=True)['max_tokens'],request['max_tokens'])
         packet=json.loads(request['messages'][1]['content'])
-        self.assertEqual(request['max_tokens'],24000)
-        self.assertEqual(packet['manuscript'],self.data)
-        self.assertNotIn('large/raw/table.csv',packet['evidence']['support'])
-        self.assertIn('large/raw/table.csv',packet['evidence']['item_sha256'])
+        self.assertNotIn('manuscript',packet)
+        self.assertEqual(packet['measured_pages'],[1,2])
+        self.assertEqual(packet['placement']['figure_pages'],[1])
+        self.assertEqual(packet['placement']['table_end_pages'],[2])
+        self.assertNotIn('large/raw/table.csv',str(request))
+        self.assertNotIn('valid_locations',str(request))
         self.assertLess(len(request['messages'][1]['content']),10000)
-
-        changed=copy.deepcopy(self.bundle)
-        raw=json.loads(changed['evidence']); raw['large/raw/table.csv']='y'*100000
-        changed['evidence']=json.dumps(raw)
-        packet2=json.loads(gate.request_for(changed,self.data)['messages'][1]['content'])
-        self.assertNotEqual(packet['evidence']['full_evidence_sha256'],
-                            packet2['evidence']['full_evidence_sha256'])
+        self.assertIn('근거 문장',str(packet))
+        page['placements'][0]['caption_page']=2
+        with self.assertRaises(ValueError):
+            gate.request_for(self.bundle,self.data,page)
 
     def test_actual_course_source_and_missing_evidence(self):
         evidence = {key: {'present': True} for key in gate.SUPPORT_KEYS}
@@ -45,7 +49,7 @@ class CompactSemanticPacketTests(unittest.TestCase):
         self.bundle['evidence'] = json.dumps(evidence)
         self.assertNotIn('experiment/ranking_study/summary.json', gate.SUPPORT_KEYS)
         gate.validate_support(self.bundle)
-        support = gate._compact_evidence(self.bundle)['support']
+        support = json.loads(self.bundle['evidence'])
         self.assertEqual(support['experiment/source_review/course_evidence.json'], course)
         del evidence['target.json']
         self.bundle['evidence'] = json.dumps(evidence)
@@ -56,21 +60,3 @@ class CompactSemanticPacketTests(unittest.TestCase):
         self.bundle['evidence'] = json.dumps(evidence)
         with self.assertRaisesRegex(ValueError, 'holdout_enrichment'):
             gate.validate_support(self.bundle)
-
-    def test_rejection_requires_exact_location_and_bounded_text(self):
-        checks={key:key!='numbers' for key in gate.TOPICS}
-        def response(where,error='구체 오류'):
-            verdict={'checks':checks,'issues':[{'topic':'numbers','where':where,
-                       'error':error,'evidence':'sections[0] 근거'}]}
-            return {'model':gate.MODEL,'choices':[{'finish_reason':'stop',
-                    'message':{'content':json.dumps(verdict,ensure_ascii=False)}}]}
-        valid=gate._locations(self.data)
-        self.assertFalse(gate.inspect_result(response('sections[0].paragraphs[0]'),valid)['passed'])
-        with self.assertRaisesRegex(ValueError,'exact manuscript location'):
-            gate.inspect_result(response('결과 부분'),valid)
-        with self.assertRaisesRegex(ValueError,'Overlong'):
-            gate.inspect_result(response('sections[0]','오류'*300),valid)
-
-
-if __name__ == '__main__':
-    unittest.main()

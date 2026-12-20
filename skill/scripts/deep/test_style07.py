@@ -54,7 +54,7 @@ class Style07RegressionTests(unittest.TestCase):
         required = qa.evidence_tables(self.facts)
         _, _, rows = required[0]
         expanded_rows = []
-        for stage, count in rows:
+        for stage, count, _criteria in rows:
             if qa.re.search(r"실패|(?:처리\s*)?제외$", stage):
                 expanded_rows.append([stage, "개", count, 0, count, "frozen evidence"])
             else:

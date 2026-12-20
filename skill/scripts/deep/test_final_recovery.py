@@ -52,15 +52,14 @@ class Recovery(unittest.TestCase):
         bad = dict(passed=False,errors=['표 1 캡션 번호 불일치'],warnings=[])
         ok = dict(passed=True,errors=[],warnings=[])
         edit = dict(path='sections[0].tables[0].caption',value='표 1. T')
-        verdict = dict(checks=dict.fromkeys(r._module('semantic_gate').TOPICS,True),issues=[])
         responses = [answer(json.dumps(data)),answer('',finish='length'),
-                     answer(json.dumps(dict(values=[edit['value']]))),answer(json.dumps(verdict))]
+                     answer(json.dumps(dict(values=[edit['value']])))]
         with TemporaryDirectory() as td, patch.object(r.checks,'instructions',return_value=''), \
                 patch.object(r,'validate_submission'), patch.object(r.checks,'audit',side_effect=[bad,ok]), \
                 patch('urllib.request.urlopen',side_effect=responses) as api:
             run = Path(td)
             _,_,accepted = r.validated_response(b,'fixture',run)
-            self.assertEqual(api.call_count,4)
+            self.assertEqual(api.call_count,3)
             requests = [json.loads((run/f'attempts/{i}/request.json').read_bytes()) for i in (2,3)]
             self.assertEqual([x['max_tokens'] for x in requests],[32768,49152])
             initial, retry = [json.loads(x['messages'][1]['content']) for x in requests]

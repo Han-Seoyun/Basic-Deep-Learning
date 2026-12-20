@@ -1,0 +1,8 @@
+id,model_version,training,input,output_direction,source
+AttentiveFP ensemble,AttentiveFP · dgllife 0.3.2,"human DHODH IC50→pIC50, 3 seeds",isomeric SMILES→분자 graph,평균 pIC50↑,experiment/model_inventory/summary.json; experiment/models/gnn_config.json
+ECFP ExtraTrees,ECFP ExtraTrees · scikit-learn 1.9.1,동일 DHODH pIC50 split,Morgan ECFP fingerprint,예측 pIC50↑,experiment/model_inventory/summary.json; experiment/research_analysis/baseline_metrics.json
+Frozen ChemBERTa + Ridge,ChemBERTa-77M-MLM + Ridge,"encoder 고정, DHODH pIC50",tokenized SMILES,"pIC50↑, 비교 전용",experiment/model_inventory/summary.json; experiment/research_analysis/chemberta_metrics.json
+Chemprop D-MPNN,Chemprop D-MPNN 2.3.1,"DHODH pIC50, early stopping",SMILES→directed graph,"pIC50↑, 비교 전용",experiment/model_inventory/summary.json; experiment/research_analysis/chemprop_metrics.json
+ADMET-AI,ADMET-AI 2.0.1,ADMET endpoint별 사전학습,RDKit isomeric SMILES,"logS↑, 독성 점수↓, 그 외 endpoint별",experiment/model_inventory/summary.json; experiment/admet/run_metadata.json; experiment/admet/endpoint_metadata.csv
+GNINA,GNINA sha256:9da3dc61eef2…,결합 자세·친화도 사전학습,receptor·box·3D ligand,"CNNscore↑, CNNaffinity↑",experiment/model_inventory/summary.json; experiment/docking_controls/metadata.json
+REINVENT4,REINVENT4 4.8.24,PubChem·Mol2Mol prior,prior 또는 lead SMILES,SMILES 생성 후 별도 평가,experiment/model_inventory/summary.json; experiment/generated/generation_plan.json; experiment/generated/seeded/environment.json

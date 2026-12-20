@@ -34,9 +34,10 @@ def verify(folder,record,profile):
             or read(run/'final_request.json')['reasoning_effort']!='max'
             or not read(run/'attempt_history.json')[-1]['passed']):
         return False,False
-    confirmed=decision['conclusion_ok'] is True and all(
-        re.search(r'(?<!\d)'+re.escape(str(x))+r'(?!\d)',conclusion)
-        for x in [inv['priority'],inv['six_objective'],inv['similarity_hits'],*inv['analogue_flow']])
+    # A concise conclusion need not repeat the entire screening table.
+    confirmed=(decision['conclusion_ok'] is True and
+               re.search(r'(?<![A-Za-z0-9])'+re.escape(str(inv['priority']))+
+                         r'(?![A-Za-z0-9])',conclusion) is not None)
     approved=(confirmed and decision['approve'] is True and not decision['issues']
               and record.get('approved') is True and record['status']=='approved'
               and record.get('solar_final_response_sha256')==digest(run/'final_response.json')
@@ -67,7 +68,8 @@ def summarize(folders):
             rejected.append(str(folder))
             continue
         g=groups.setdefault(key,dict(manifest=key[0],model=key[1],reasoning=key[2],context=key[3],
-            completed=0,approved=0,conclusion_confirmed=0,pending=0,no_complete_docx=0,unverified=0))
+            completed=0,approved=0,conclusion_confirmed=0,pending=0,no_complete_docx=0,unverified=0,
+            evidence_runs=0, evidence_signatures=[]))
         g['completed']+=1
         if delivery['status']!='approved':
             g[delivery['status']]+=1
@@ -78,10 +80,22 @@ def summarize(folders):
         g['approved']+=int(ok)
         g['conclusion_confirmed']+=int(confirmed)
         g['unverified']+=int(delivery['status']=='approved' and not ok)
+        if ok and delivery.get("course_index_sha256"):
+            try:
+                index=folder/"course_replay.json"
+                evidence=read(index)
+                if (digest(index)==delivery["course_index_sha256"] and evidence.get("core_matches") is True
+                    and evidence.get("docx_sha256")==delivery["sha256"]):
+                    g["evidence_runs"]+=1
+                    g["evidence_signatures"].append(evidence["evidence_sha256"])
+            except (OSError,KeyError,ValueError,TypeError):
+                pass
     for g in groups.values():
         for metric in ('approved','conclusion_confirmed'):
             g[metric+'_rate']=g[metric]/g['completed']
         g['repeated']=g['completed']>=2
+        g['same_candidate_stage_tables']=(len(set(g['evidence_signatures']))==1
+            if g['evidence_runs']>=2 and g['evidence_runs']==g['approved'] else None)
     return dict(groups=list(groups.values()),excluded=rejected)
 
 

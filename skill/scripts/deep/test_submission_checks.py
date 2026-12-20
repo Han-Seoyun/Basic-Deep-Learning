@@ -72,6 +72,22 @@ class CheckTests(unittest.TestCase):
                 self.data["sections"][0]["figures"][0]["interpretation"] = phrase
                 self.check_result(label)
 
+    def test_parent_similarity_and_priority_words_have_different_scopes(self):
+        errors = []
+        qa.check_quantities([("결과", "CHEMBL4931814를 입력으로 한 부모 중앙 Tanimoto 0.660714이다.")],
+                            self.facts, errors)
+        qa._reject_misattributed_counts(
+            "유사도를 먼저 적용하면 AttentiveFP 15개가 남는다. "
+            "반대로 Pareto 후 유사도는 433개에서 1개로 줄며, 우선 후보가 AttentiveFP에 따라 바뀐다.",
+            errors)
+        self.assertEqual(errors, [])
+        qa.check_quantities([("결과", "CHEMBL4931814의 최근접 학습 Tanimoto 0.660714이다.")],
+                            self.facts, errors)
+        self.assertIn("nearest_train_Tanimoto", str(errors))
+        errors.clear()
+        qa._reject_misattributed_counts("유사도를 먼저 적용하면 AttentiveFP 1개가 남는다.", errors)
+        self.assertIn("15개", str(errors))
+
     def test_actual_request_shares_verified_rows(self):
         report = load("report")
         request = report.build_request({"instructions": "test", "evidence": "[]",
@@ -79,7 +95,7 @@ class CheckTests(unittest.TestCase):
         self.assertEqual((request["model"], request["reasoning_effort"]), ("solar-mini-4-5-261203", "max"))
         end = request["messages"][-1]["content"].split("End of evidence.")[-1]
         for phrase in ("표준 docking", "검산 자료", "https://example.org/a", "CHEMBL4931814",
-                       "간결함", "20쪽", "11pt", "0.40", "104종", "표 1."):
+                       "짧은 평서문", "20쪽", "11pt", "0.40", "104", "표 1."):
             self.assertIn(phrase, end)
         self.assertIn(qa.json.dumps(qa.evidence_tables(self.facts), ensure_ascii=False), end)
 
@@ -87,9 +103,19 @@ class CheckTests(unittest.TestCase):
         for table in self.data["sections"][0]["tables"]:
             for row in table["rows"]:
                 with self.subTest(row=row):
-                    row[-1] += 1
+                    value_index = next(i for i, value in enumerate(row[1:], 1)
+                                       if isinstance(value, (int, float)))
+                    row[value_index] += 1
                     self.check_result("행 불일치")
-                    row[-1] -= 1
+                    row[value_index] -= 1
+
+    def test_initial_table_exposes_criteria_without_changing_count_audit(self):
+        topic, columns, rows = qa.evidence_tables(self.facts)[0]
+        self.assertEqual((topic, columns), ("최초 선별", ["단계", "건수", "기준"]))
+        criteria = {row[0]: row[2] for row in rows}
+        self.assertIn("MW 150–550", criteria["확대 필터 통과 ChEMBL"])
+        self.assertIn("AttentiveFP·ExtraTrees pIC50 ≥ 6", criteria["두 모델 활성 기준 통과"])
+        self.assertEqual(criteria["Tanimoto ≥ 0.40 적용 후"], "학습 최근접 Tanimoto ≥ 0.40")
 
     def test_complete_reference_order_is_advisory(self):
         self.data["sections"][0]["paragraphs"][0] = "[2, 1]"

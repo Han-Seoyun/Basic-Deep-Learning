@@ -1,23 +1,12 @@
 """Network-free tests for the bounded semantic verdict retry and local evidence edits."""
 import hashlib
-import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 import local_edits
 import semantic_gate as gate
-
-
-def response(content, finish='stop', model=gate.MODEL):
-    return io.BytesIO(json.dumps({'model':model,'choices':[{
-        'finish_reason':finish,'message':{'content':content}}]}).encode())
-
-
-def accepted():
-    return json.dumps({'checks':dict.fromkeys(gate.TOPICS,True),'issues':[]},ensure_ascii=False)
 
 
 class SemanticRetryTests(unittest.TestCase):
@@ -33,52 +22,37 @@ class SemanticRetryTests(unittest.TestCase):
                      'citations':{'Sykes2016':'https://example.test/paper'},
                      'evidence':json.dumps(evidence,ensure_ascii=False)}
 
-    def test_malformed_first_verdict_gets_one_compact_max_retry(self):
-        with tempfile.TemporaryDirectory() as folder, patch.object(
-                gate.urllib.request,'urlopen',side_effect=[response('{'),response(accepted())]) as api:
-            archive=Path(folder)
-            result=gate.review(self.bundle,self.data,'key',archive,timeout=10)
-            self.assertTrue(result['passed'])
-            self.assertEqual(api.call_count,2)
-            retry=json.loads((archive/'semantic_retry_request.json').read_bytes())
-            self.assertEqual((retry['model'],retry['reasoning_effort'],retry['max_tokens']),
-                             (gate.MODEL,'max',49152))
-            packet=json.loads(retry['messages'][1]['content'])
-            self.assertEqual(packet['manuscript_sha256'],gate._digest(self.data))
-            self.assertIn('experiment/source_review/course_evidence.json',packet['evidence']['support'])
+    def test_retry_reduces_scope_and_preserves_conclusion(self):
+        self.data['overview']='중복되지 않은 개요'
+        page=dict(pages=[dict(number=1)],failures=[],placements=[])
+        original=gate.request_for(self.bundle,self.data,page)
+        retry=gate.request_for(self.bundle,self.data,page,retry=True)
+        self.assertEqual((retry['model'],retry['reasoning_effort']),(gate.MODEL,'max'))
+        first=original['messages'][1]['content']
+        second=retry['messages'][1]['content']
+        self.assertLess(len(second),len(first))
+        self.assertIn('개요',first)
+        self.assertNotIn('개요',second)
+        self.assertIn('결론 문장',second)
+        self.assertEqual(json.loads(first)['measured_pages'],json.loads(second)['measured_pages'])
 
-    def test_length_and_timeout_are_retryable_but_wrong_model_and_rejection_are_not(self):
-        for first in (response('{',finish='length'),TimeoutError('timed out')):
-            with self.subTest(first=type(first).__name__), tempfile.TemporaryDirectory() as folder, patch.object(
-                    gate.urllib.request,'urlopen',side_effect=[first,response(accepted())]) as api:
-                self.assertTrue(gate.review(self.bundle,self.data,'key',Path(folder),timeout=10)['passed'])
-                self.assertEqual(api.call_count,2)
-        with tempfile.TemporaryDirectory() as folder, patch.object(
-                gate.urllib.request,'urlopen',return_value=response(accepted(),model='wrong')) as api:
-            with self.assertRaises(gate.SemanticModelError):
-                gate.review(self.bundle,self.data,'key',Path(folder),timeout=10)
-            self.assertEqual(api.call_count,1)
-        rejected=json.dumps({'checks':{**dict.fromkeys(gate.TOPICS,True),'numbers':False},'issues':[
-            {'topic':'numbers','where':'overview','error':'모호함','evidence':'overview'}]},ensure_ascii=False)
-        with tempfile.TemporaryDirectory() as folder, patch.object(
-                gate.urllib.request,'urlopen',return_value=response(rejected)) as api:
-            self.assertFalse(gate.review(self.bundle,self.data,'key',Path(folder),timeout=10)['passed'])
-            self.assertEqual(api.call_count,1)
-
-    def test_retry_archive_replays_identical_inputs(self):
-        with tempfile.TemporaryDirectory() as folder, patch.object(
-                gate.urllib.request,'urlopen',side_effect=[response('{',finish='length'),response(accepted())]):
+    def test_archive_bound_to_inputs_and_solar_manuscript(self):
+        with tempfile.TemporaryDirectory() as folder:
             archive=Path(folder)
-            gate.review(self.bundle,self.data,'key',archive,timeout=10)
             for name in ('request.json','response.json'):
                 (archive/name).write_text('{}',encoding='utf-8')
             for name in ('submission_checks.json','deterministic_checks.json'):
                 (archive/name).write_text('{"passed":true}',encoding='utf-8')
+            (archive/'review_scope.json').write_text(json.dumps(gate.review_scope(self.bundle,self.data)),encoding='utf8')
             hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in archive.iterdir()}
             gate.verify_archive(self.bundle,self.data,archive,hashes)
-            changed=dict(self.data,overview='변경')
             with self.assertRaisesRegex(ValueError,'does not match'):
-                gate.verify_archive(self.bundle,changed,archive,hashes)
+                gate.verify_archive(self.bundle,dict(self.data,overview='변경'),archive,hashes)
+            with self.assertRaisesRegex(ValueError,'does not match'):
+                gate.verify_archive(dict(self.bundle,evidence='{}'),self.data,archive,hashes)
+            (archive/'response.json').write_text('{"changed":true}',encoding='utf8')
+            with self.assertRaisesRegex(ValueError,'Changed'):
+                gate.verify_archive(self.bundle,self.data,archive,hashes)
 
     def test_local_edits_resolve_heading_and_pass_only_registered_support(self):
         findings={'passed':False,'errors':['참고문헌 문단 1 인용 오류 및 ranking 근거 오류'],'warnings':[]}

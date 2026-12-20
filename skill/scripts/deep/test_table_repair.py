@@ -14,10 +14,24 @@ class TableRepair(unittest.TestCase):
         cls.b = dict(f.b, table_registry=r.checks.table_registry(f.b['facts']))
         cls.data = f.data
 
-    def test_seven_links_reconstruct_all_registered_values(self):
+    def test_registered_links_reconstruct_all_registered_values(self):
         data = copy.deepcopy(self.data)
         registry = self.b['table_registry']
-        self.assertEqual(len(registry), 7)
+        self.assertEqual(len(registry), 8)
+        self.assertEqual(registry['initial']['columns'], ['단계','건수','기준'])
+        criteria = str(registry['initial']['rows'])
+        for label in ('logP', 'MW', 'HBA', 'HBD', 'TPSA', 'logS', 'AMES', 'hERG', 'DILI'):
+            self.assertIn(label, criteria)
+        adme = {'table_id':'adme','caption':'표 1. 흡수·대사 예측','after_paragraph':1}
+        fixture = {'sections':[dict(paragraphs=['보조 예측'], tables=[adme])]}
+        normalized = r.normalize(fixture, self.b)
+        self.assertEqual(normalized['sections'][0]['tables'][0]['rows'], registry['adme']['rows'])
+        self.assertNotIn('rows', adme)
+        self.assertEqual(registry['adme']['rows'], [
+            ['PAMPA_NCATS', '0.9835', '0.5372', '+0.4464'],
+            ['CYP3A4 억제', '0.0511', '0.0214', '+0.0297'],
+            ['CYP2D6 억제', '0.0201', '0.0418', '-0.0217'],
+        ])
         for table in data['sections'][0]['tables']:
             key, = [key for key, spec in registry.items() if spec['columns'] == table['columns']]
             table.pop('columns')

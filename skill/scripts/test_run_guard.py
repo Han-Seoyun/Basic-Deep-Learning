@@ -149,6 +149,55 @@ class Reservation(unittest.TestCase):
             self.assertEqual(record['status'],'pending')
             self.assertFalse(record['retryable_before_paid'])
 
+    def test_published_candidate_survives_terminal_record_failure(self):
+        with tempfile.TemporaryDirectory(dir='D:/') as folder:
+            archive=Path(folder)/'audit'; archive.mkdir()
+            pending=Path(folder)/'missing-pending.docx'
+            published=Path(folder)/'12_fixture_DHODH_Virtual_Screening.docx'
+            published.write_bytes(b'complete measured Solar manuscript')
+            app.record_unhandled_failure(archive,pending,OSError('delivery record failed'),
+                                         archive/'api_started',[],published)
+            record=app.read(archive/'delivery.json')
+            self.assertEqual(record['status'],'pending')
+            self.assertFalse(record['approved'])
+            self.assertEqual(record['file'],published.name)
+            self.assertEqual(record['sha256'],app.digest(published))
+            self.assertEqual(record['preserved_stage'],'published_before_terminal_record')
+
+    def test_pending_checkpoint_is_preferred_until_a_published_candidate_exists(self):
+        with tempfile.TemporaryDirectory(dir='D:/') as folder:
+            archive=Path(folder)/'audit'; archive.mkdir()
+            pending=Path(folder)/'pending.docx'; pending.write_bytes(b'best checkpoint')
+            missing=Path(folder)/'missing.docx'
+            app.record_unhandled_failure(archive,pending,RuntimeError('final verifier unavailable'),
+                                         archive/'api_started',[],missing)
+            record=app.read(archive/'delivery.json')
+            self.assertEqual(record['status'],'pending')
+            self.assertEqual(record['file'],pending.name)
+            self.assertNotIn('preserved_stage',record)
+
+    def test_final_verifier_transport_failure_does_not_spend_a_retry(self):
+        with tempfile.TemporaryDirectory(dir='D:/') as folder, \
+                patch.dict(app.os.environ,{'UPSTAGE_API_KEY':'offline'}):
+            run=Path(folder); doc=run/'measured.docx'; doc.write_bytes(b'measured Solar manuscript')
+            app.save(run/'page_review.json',dict(docx_sha256=app.digest(doc),failures=[],
+                page_count=1,pages=[dict(number=1,bottom_whitespace_ratio=.1)]))
+            app.save(run/'layout_validation.json',dict(docx_sha256=app.digest(doc)))
+            app.save(run/'attempt_history.json',[dict(attempt=1,passed=True,effort='max',
+                response_model='solar-mini-4-5-261203',requested_model='solar-mini-4-5-261203',hashes={})])
+            app.save(run/'document.json',{})
+            app.save(run/'bundle.json',{})
+            (run/'attempts/1').mkdir(parents=True)
+            from deep import semantic_gate
+            request={'model':'solar-mini-4-5-261203','messages':[]}
+            with patch.object(semantic_gate,'verify_archive'), \
+                    patch.object(semantic_gate,'request_for',return_value=request), \
+                    patch('urllib.request.urlopen',side_effect=TimeoutError('offline')) as api:
+                with self.assertRaisesRegex(ValueError,'Incomplete Solar final verdict'):
+                    app.final_approval(run,doc)
+            self.assertEqual(api.call_count,1)
+            self.assertFalse((run/'verdict_retry.json').exists())
+
     def test_delivery_survives_corrupt_state(self):
         with tempfile.TemporaryDirectory() as folder:
             archive=Path(folder); state=archive/'orchestration/a/state.json'

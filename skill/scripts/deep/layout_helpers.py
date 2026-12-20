@@ -5,6 +5,33 @@ import re
 import unicodedata
 
 
+def report_header(section, label: str) -> None:
+    """Show the student ID and name in the upper-right header on every page."""
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.shared import Mm, Pt
+
+    section.header_distance = Mm(10)
+    header = section.header.paragraphs[0].clear()
+    header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    header.paragraph_format.space_before = Pt(0)
+    header.paragraph_format.space_after = Pt(0)
+    header.paragraph_format.line_spacing = Pt(15)
+    header.add_run(label).font.size = Pt(11)
+
+
+def report_footer(section) -> None:
+    """Keep only the automatic page number at the right margin."""
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+
+    footer = section.footer.paragraphs[0].clear()
+    footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    field = OxmlElement("w:fldSimple")
+    field.set(qn("w:instr"), "PAGE")
+    footer._p.append(field)
+
+
 def visible_width(value) -> float:
     return sum(2 if unicodedata.east_asian_width(char) in "WFA" else 1 for char in str(value))
 
@@ -29,8 +56,15 @@ def column_widths(columns, rows, total_mm=171.0):
         widths = sorted(visible_width(row[j]) for row in content)
         representative = widths[min(len(widths) - 1, round((len(widths) - 1) * .85))]
         kind = kinds[j]
-        floor = 34.0 if kind == "identifier" else (15.0 if kind == "numeric" else 17.0)
-        floor = max(floor, min(30.0, visible_width(heading) * 1.05 + 4.0))
+        if re.search(r"(?:^|[_\s])ID(?:$|[_\s])|identifier", str(heading), re.I):
+            kind = "identifier"
+        floor = 34.0 if kind == "identifier" else (18.0 if kind == "numeric" else 17.0)
+        # At 11 pt, Latin metric names need about 1.5 mm per visible
+        # character. Reserve that width before distributing spare space so a
+        # label such as CNNaffinity does not strand its final letter.
+        floor = max(floor, min(34.0, visible_width(heading) * 1.55 + 4.0))
+        if heading == "모델·버전":
+            floor = max(floor, 35.0)
         floors.append(floor)
         weights.append(max(4.0, min(30.0, representative)))
     if sum(floors) > total_mm:
@@ -46,6 +80,36 @@ def column_widths(columns, rows, total_mm=171.0):
     # Make the sum deterministic despite floating-point rounding.
     floors[-1] += total_mm - sum(floors)
     return floors
+
+
+_COUNT_HEADING = re.compile(
+    r"(?:^n$|건수|개수|분자\s*수|화합물\s*수|유사체\s*수|scaffold\s*수|"
+    r"입력|유지|제외|통과|성공|실패|retained|excluded|count)", re.I)
+
+
+def display_value(heading, value):
+    """Format count cells for reading while leaving the source object intact."""
+    raw = str(value)
+    normalized = raw.strip().replace(",", "")
+    if _COUNT_HEADING.search(str(heading)) and re.fullmatch(r"[+-]?\d+", normalized):
+        return f"{int(normalized):,}"
+    return raw
+
+
+def no_wrap(value) -> bool:
+    """Keep compact identifiers, numeric values and short headers on one line."""
+    text = str(value).strip()
+    return bool(text) and visible_width(text) <= 22 and (
+        _kind([text]) in {"identifier", "numeric"} or " " not in text
+        or bool(re.search(r"(?:pIC50|CNN|Tanimoto|RMSE|AUROC)", text, re.I)))
+
+
+def exhibit_lead_in(text) -> bool:
+    """Recognize an explicit table/figure lead-in that should travel with it."""
+    value = str(text).strip()
+    return len(value) <= 240 and bool(re.search(
+        r"(?:그림|표)\s*\d+[^.。]*(?:보여|제시|비교|정리|나타)|"
+        r"(?:아래|다음)\s*(?:그림|표)", value, re.I))
 
 
 _HIGHER = re.compile(r"(?:↑|maximize|higher|R[²2]|AUC|AUROC|accuracy|precision|recall|coverage|validity|uniqueness|Spearman|IntDiv|diversity|pIC50)", re.I)
@@ -82,8 +146,9 @@ def emphasis_cells(columns, rows):
     return selected
 
 
-def keep_row_with_next(row_index, row_count, keep_rows=4):
+def keep_row_with_next(row_index, row_count, keep_rows=4, *, column_count=None, allow_split=False):
     """Bind headers to first data and final data to caption without stranding large tables."""
-    if row_count <= keep_rows:
+    compact_limit = 12 if column_count is not None and column_count <= 4 else keep_rows
+    if not allow_split and row_count <= max(keep_rows, compact_limit):
         return row_index < row_count
     return row_index in (0, 1, row_count - 2, row_count - 1)

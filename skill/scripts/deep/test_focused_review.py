@@ -49,9 +49,11 @@ class FocusedReview(unittest.TestCase):
     def test_three_topics_only(self):
         gate=r._module('semantic_gate')
         self.assertEqual(set(gate.TOPICS),{'numbers','placement','conclusion'})
-        for fn in (gate.request_for,gate.retry_request_for):
-            payload=json.loads(fn(self.b,self.data)['messages'][-1]['content'])
-            self.assertIn('original_ProLIF',payload['facts']['posthoc']['candidate_context'])
+        for retry in (False,True):
+            payload=json.loads(gate.request_for(self.b,self.data,dict(pages=[dict(number=1)]),retry=retry)['messages'][-1]['content'])
+            self.assertNotIn('posthoc',payload)
+            self.assertIn('CHEMBL4931814',payload['basis']['priority'])
+            self.assertLess(len(json.dumps(payload,ensure_ascii=False)),13000)
             self.assertEqual(set(payload['topics']),set(gate.TOPICS))
 
     def test_draft_contains_scientific_instructions(self):

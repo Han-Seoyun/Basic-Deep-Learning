@@ -134,6 +134,16 @@ class ReportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Title must be written in Korean'):
             r.validate_document(data, ['experiment/figures/test.png'])
 
+    def test_only_duplicate_closing_token_can_be_recovered(self):
+        data = {"sections":[{"heading":"참고문헌","paragraphs":["[1] 문자열 ]] 유지."],"tables":[],"figures":[]}]}
+        raw = json.dumps(data, ensure_ascii=False)
+        malformed = raw.replace('], "tables"', ']], "tables"')
+        self.assertEqual(r.solar_document(malformed), data)
+        with self.assertRaises(json.JSONDecodeError):
+            r.solar_document(malformed[:-1])
+        with self.assertRaises(json.JSONDecodeError):
+            r.solar_document(raw.replace('], "tables"', '],, "tables"'))
+
     def test_request_explicitly_requires_academic_korean(self):
         request = r.build_request({'instructions': 'SYSTEM', 'evidence': '{"test": true}',
                                    'figures': ['1.png', '2.png', '3.png', '4.png']})
@@ -248,6 +258,7 @@ class ReportTests(unittest.TestCase):
             self.assertEqual([v.pt for v in [fmt.line_spacing, fmt.space_before, fmt.space_after]], [15, 3, 6])
             self.assertEqual([doc.styles[n].font.size.pt for n in ['Title', 'Heading 1', 'Caption']], [22, 16, 10])
             self.assertEqual(doc.paragraphs[1].text, '개요 시험')
+            self.assertEqual(doc.sections[0].header.paragraphs[0].text, '20251261한서윤')
             self.assertFalse(any(p.paragraph_format.page_break_before for p in doc.paragraphs))
             i = next(i for i,p in enumerate(doc.paragraphs) if p.text == '그림 1. 시험')
             self.assertTrue(doc.paragraphs[i-1].paragraph_format.keep_with_next)

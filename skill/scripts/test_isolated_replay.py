@@ -69,7 +69,10 @@ def run():
         if (req['messages'][0]['content'].count(policy)!=1 or b['solar_policy']!=policy
                 or any(t in req['messages'][0]['content'] for t in ('UPSTAGE_API_KEY','새 에이전트 실행','변경한 지침 파일'))):
             raise ValueError('Incomplete author instructions or leaked host instructions')
-        table_ids = {'initial','followup','oof','candidates','order','ablation','controls'}
+        title = "인간 DHODH 표적 가상 스크리닝을 통한 급성 골수성 백혈병 치료 후보물질 선별"
+        if b.get('report_title') != title or req['messages'][0]['content'].count(title) != 1:
+            raise ValueError('Fixed title missing from the isolated author request')
+        table_ids = {'initial','followup','oof','candidates','order','ablation','controls','adme','model_card'}
         if (set(b.get('table_registry', {})) != table_ids
                 or 'table_id' not in req['messages'][0]['content']
                 or '최종 표 배치 규칙' not in req['messages'][-1]['content']
@@ -84,6 +87,21 @@ def run():
             raise ValueError('Actual Solar packet lacks the verified course contract')
         profile=json.loads((work/'skill/assets/solar-profile.json').read_bytes())
         full='\n'.join(m['content'] for m in req['messages'])
+        mapping=json.loads((work/'experiment/selection_trace/course_sources.json').read_bytes())
+        if set(mapping["tables"]) != table_ids or set(mapping["figures"]) != set(b["figures"]):
+            raise ValueError("Course source map differs from the actual Solar registries")
+        for field in ("model_card","course_focus"):
+            if json.dumps(b["facts"][field],ensure_ascii=False) not in full:
+                raise ValueError("Missing course evidence in actual request: "+field)
+        from course_audit import exhibits
+        fixture = {"sections":[{"tables":list(b["table_registry"].values()),
+            "figures":[{"path":path} for path in b["figures"]]},
+            {"paragraphs":[b["facts"]["final_candidate"]["id"]]}, {}]}
+        proof = exhibits(fixture,b,mapping,{})
+        if not proof["core_matches"] or proof["linked_tables"]!=len(table_ids) or proof["linked_figures"]!=len(b["figures"]):
+            raise ValueError("Registered output values cannot be traced to their inputs")
+        if len(full)>60000 or full.count('"candidate_comparison":')!=1:
+            raise ValueError('Repeated study records or unbounded author input')
         if (profile['context_window']!='512K' or req['max_tokens']!=profile['draft_tokens']
                 or any(t not in full for t in ('512K','population_audit','B5O','0.723161','논증과 교정의 공통 기준'))
                 or 'solar-pro4-260806' in full or 'Solar Pro 4' in full):
@@ -97,6 +115,20 @@ def run():
                 '과제 목표 3·4','결론의 연구 논리','완료된 계산 평가와 후속 실측','original_ProLIF',
                 'DHODH gene effect','M2M_0023','AttentiveFP_enumerated_isomers')):
             raise ValueError('Missing study or decision guidance')
+        decision=b['facts']['decision_evidence']
+        if (len(b['table_registry']['adme']['rows']) != 3
+                or b['table_registry']['initial']['columns'][-1] != '기준'
+                or any(t not in full for t in ('generation_sets','final_analogue_structure_units',
+                                                'activity_model_gap','7.209571','CYP2D6','주 활성'))):
+            raise ValueError('Missing linked comparisons in the author request')
+        for path in decision['sources'].values():
+            if b['hashes'].get(path)!=digest(work/path):
+                raise ValueError('Missing decision source hash: '+path)
+        pdb=json.loads(b['evidence'])['target.json']['pdb']
+        if ('ORO' in pdb['cofactors'] or 'orotate' not in pdb['bound_reaction_product']
+                or 'GroupShuffleSplit' not in full or '학습 분할은 GroupKFold' in full
+                or json.dumps(decision,ensure_ascii=False) not in full):
+            raise ValueError('Incorrect projected scientific interpretation or missing decisions')
         if not audit['gate_final_report'] or b['missing_roles']:
             raise ValueError('Failed audit')
         assert len(before)==len(list((ROOT/'report').glob('*.docx')))

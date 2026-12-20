@@ -64,11 +64,18 @@ def prepare():
     if request["messages"][0]["content"].count("FILE: SKILL.md\n"+policy+"\n")!=1:
         raise ValueError("Missing project skill in Solar instructions")
     payload = request["messages"][-1]["content"]
-    for token in ("matched_comparison.png","cross_target_predictions.png","candidate_context","aml_public","stereo_sensitivity","original_ProLIF","selectivity","holdout_enrichment.png", "candidate_trace", "model_registry", "claim_scopes", "shared_by_three_seeds", "CHEMBL5952135", "domain_validation.png", "resource_profile.png", "samplings_mean_3_seeds", "DataSAIL", "0.280", "JNJ-74856665", "독립 검증"):
-        if token not in payload:
-            raise ValueError("Missing evidence in Solar input: " + token)
+    # Verify the dispatched evidence object below. Editorial wording, rounded
+    # examples and optional image basenames are not preconditions for inference.
     work = ROOT / "report/orchestration" / run_id
     bundle=json.loads((work/'preflight.json').read_bytes())
+    decisions=bundle['facts']['decision_evidence']
+    # Test the dispatched data, not merely the presence of words in the skill.
+    if json.dumps(decisions,ensure_ascii=False,allow_nan=False) not in payload:
+        raise ValueError('Missing source-derived decision evidence in the draft request')
+    for key in ('PAMPA_NCATS','CYP3A4_inhibition_score','CYP2D6_inhibition_score',
+                'max_dominator_similarity','threshold_crossings','improved_all_six'):
+        if key not in payload:
+            raise ValueError('Missing decision evidence: '+key)
     if bundle.get('solar_policy')!=policy or bundle['solar_policy_sha256']!=hashlib.sha256(policy.encode()).hexdigest():
         raise ValueError('Solar policy and skill disagree')
     (work/'request_audit.json').write_text(json.dumps(dict(

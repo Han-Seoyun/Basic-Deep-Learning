@@ -14,11 +14,6 @@ app=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(app)
 
 
-def scientific_verdict():
-    gate=r._module('semantic_gate')
-    return answer(json.dumps(dict(checks={k:True for k in gate.TOPICS},issues=[])))
-
-
 class FinalFeedback(unittest.TestCase):
     def setUp(self):
         sample=fixtures.FinalFlow()
@@ -37,7 +32,7 @@ class FinalFeedback(unittest.TestCase):
                   DHODH_PENDING_DOCX='')):
             p.start()
             self.addCleanup(p.stop)
-        with patch('urllib.request.urlopen',side_effect=[answer(json.dumps(self.data)),scientific_verdict()]):
+        with patch('urllib.request.urlopen',side_effect=[answer(json.dumps(self.data))]):
             r.generate(self.b,'demo')
         orig,=(self.work/'report/runs').iterdir()
         self.run=orig
@@ -66,9 +61,9 @@ class FinalFeedback(unittest.TestCase):
         changed='교정된 검증 자료'
         edit=answer(json.dumps(dict(edits=[dict(path='overview',value=changed)])))
         with patch.object(app,'fit',side_effect=self.measured) as measured,patch(
-                'urllib.request.urlopen',side_effect=[self.decision(False),edit,scientific_verdict(),self.decision(True)]) as api:
+                'urllib.request.urlopen',side_effect=[self.decision(False),edit,self.decision(True)]) as api:
             doc,signature=app.finish_review(self.work,self.run,self.invoke,'demo')
-        self.assertEqual((api.call_count,measured.call_count),(4,2))
+        self.assertEqual((api.call_count,measured.call_count),(3,2))
         self.assertEqual(doc,self.doc)
         self.assertEqual(signature,app.digest(self.run/'final_response.json'))
         self.assertEqual(app.read(self.run/'document.json'),dict(self.data,overview=changed))
@@ -88,17 +83,29 @@ class FinalFeedback(unittest.TestCase):
         self.assertEqual(api.call_count,2)
         self.assertEqual(app.read(self.run/'final_request.json')['reasoning_effort'],'max')
         self.assertEqual(len(app.read(self.run/'attempt_history.json')),1)
+        first=app.read(self.run/'first_final_request.json')['messages'][-1]['content']
+        retry=app.read(self.run/'final_request.json')['messages'][-1]['content']
+        self.assertLess(len(retry),len(first))
+
+    def test_output_exhaustion_never_rewrites_or_approves(self):
+        with patch.object(app,'fit',side_effect=self.measured) as measured,patch(
+                'urllib.request.urlopen',side_effect=[answer('',finish='length'),answer('',finish='length')]) as api:
+            with self.assertRaisesRegex(ValueError,'Incomplete Solar final verdict'):
+                app.finish_review(self.work,self.run,self.invoke,'demo')
+        self.assertEqual((measured.call_count,api.call_count),(1,2))
+        self.assertTrue((self.run/'page_review.json').exists())
+        self.assertFalse((self.run/'final_decision.json').exists())
+        self.assertFalse((self.run/'revision_feedback.json').exists())
 
     def test_layout_feedback_is_bounded_and_cannot_self_approve(self):
         def rejected(*args):
             self.measured()
             raise app.ReviewObjection('layout',['21쪽'])
         with patch.object(app,'fit',side_effect=rejected) as measurements,patch(
-                'urllib.request.urlopen',side_effect=[answer(json.dumps(dict(self.data,title='교정된 시험'))),
-                                                    scientific_verdict()]) as api:
+                'urllib.request.urlopen',side_effect=[answer(json.dumps(dict(self.data,title='교정된 시험')))]) as api:
             with self.assertRaises(app.ReviewObjection):
                 app.finish_review(self.work,self.run,self.invoke,'demo')
-        self.assertEqual((api.call_count,measurements.call_count),(2,2))
+        self.assertEqual((api.call_count,measurements.call_count),(1,2))
         self.assertFalse((self.run/'final_decision.json').exists())
         self.assertEqual(app.read(self.run/'revision_feedback.json')['stage'],'layout')
 

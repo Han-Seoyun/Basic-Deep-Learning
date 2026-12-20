@@ -15,6 +15,16 @@ def solar_policy(markdown):
     return policy
 
 
+def report_title(policy):
+    """Read the user-specified title from the same policy sent to Solar."""
+    prefix, suffix = '고정 보고서 제목은 「', '」이다.'
+    titles = [line[len(prefix):-len(suffix)].strip() for line in policy.splitlines()
+              if line.startswith(prefix) and line.endswith(suffix)]
+    if len(titles) != 1 or not titles[0]:
+        raise ValueError('Expected one fixed report title in the Solar policy')
+    return titles[0]
+
+
 def project(records, inherited, figures):
     # Exclude pilot runs, logs, duplicated handoff metadata and binary paths.
     selected = {}
@@ -43,11 +53,20 @@ def project(records, inherited, figures):
             'experiment/analogue_evaluation/summary.json','experiment/generated/seeded/environment.json'}:
             selected[path if path.startswith(('experiment/', 'skill/references/experiment/')) else name] = (
                 json.loads(row['content']) if name.endswith('.json') else row['content'])
+    # This frozen target record predates screening. Project only the structural
+    # metadata, with FMN and orotate separated according to the reaction.
+    target = selected.get('target.json', {})
+    pdb = target.get('pdb', {})
+    if pdb.get('id') == '6J3B':
+        components = pdb.get('cofactors', [])
+        if 'ORO' in components:
+            pdb['cofactors'] = [x for x in components if x != 'ORO']
+            pdb['bound_reaction_product'] = 'ORO (orotate)'
     if set(selected['figures'])!=set(figures):
         raise ValueError('Figure registry differs from the approved handoff')
     if 'experiment/validation_figures/evidence.json' not in selected:
         raise ValueError('Missing independently checked evidence')
-    # writing.md beyond this marker is included once as the final user constraints.
+    # Verify the full reference set. Only the two author-facing SKILL blocks go to the system role.
     keep={'SKILL.md','references/common/guide.md','references/common/scientific-writing.md',
           'references/deep/screening.md',
           'references/deep/writing.md'}
@@ -65,4 +84,51 @@ def project(records, inherited, figures):
             parts.append('FILE: '+item.split('## JSON output constraints')[0])
     if len(parts)!=len(keep) or {p.splitlines()[0] for p in parts}!={'FILE: '+k for k in keep}:
         raise ValueError('Missing authoritative skill instructions')
-    return json.dumps(selected,ensure_ascii=False,separators=(',',':'),allow_nan=False),'\n'.join(parts)
+    return json.dumps(selected,ensure_ascii=False,separators=(',',':'),allow_nan=False),next(p for p in parts if p.startswith('FILE: SKILL.md\n'))
+
+def course_focus(trace):
+    """Forward the missing context only. The numeric ledger is already in course."""
+    target = trace["target_and_structure"]
+    failures = trace["failures_and_exclusions"]
+    generated = trace["mol2mol_evaluation"]
+    return {
+        "target": {k:target[k] for k in ("disease", "target", "action", "uniprot", "species",
+                                        "pdb", "chain", "mutation", "resolution_A", "reference_ligand")},
+        "failures": {
+            **{k:failures[k] for k in ("rule", "input_failure_messages", "preparation_exclusion_reasons")},
+            "sanitization": {k:v for k,v in failures["gnina_sanitization"].items() if k != "state_ids"},
+        },
+        "generation": {k:generated[k] for k in ("parent","criteria","dock_exceptions","evaluation_counts")},
+    }
+
+
+def draft_sources(bundle, *, reduced=False):
+    """Project the frozen file bundle once. Never pass a second copy of the course and study records."""
+    if not bundle.get('table_registry'):
+        return bundle['evidence'] + '\n' + json.dumps(bundle.get('figures', []), ensure_ascii=False)
+    raw = json.loads(bundle['evidence'])
+    validation = raw['experiment/validation_figures/evidence.json']
+    result = {
+        'target': {k:v for k,v in raw['target.json'].items() if k!='sources'},
+        'criteria': raw['experiment/expanded_screen/filters/summary.json']['criteria'],
+        'descriptors': raw['figure_summary']['descriptors'],
+        'hardware': validation['hardware'],
+        'benchmark': [{k:row[k] for k in ('model','device','n','inference_median_seconds',
+                                         'peak_rss_mib','peak_cuda_allocated_mib')}
+                      for row in validation['benchmark']],
+        'samplings_mean_3_seeds': validation['research']['samplings_mean_3_seeds'],
+        'figures': raw['figures'],
+    }
+    # Structure-download metadata predates the completed docking experiment.
+    if "pdb" in result["target"]:
+        result["target"]["pdb"] = {k:v for k,v in result["target"]["pdb"].items()
+                                   if k not in ("preparation_status","docking_completed")}
+    if not reduced:
+        for key in ('experiment/generated/seeded/summary.json','experiment/research_analysis/split_integrity.json',
+                    'experiment/models/gnn_config.json','experiment/target_comparison.csv'):
+            result[key] = raw[key]
+        # The raw summary's same_scaffold counts molecules, not scaffold types.
+        # The unambiguous, recalculated quantities are in decision_evidence.
+        key = 'experiment/generated/seeded/summary.json'
+        result[key] = {k:v for k,v in result[key].items() if k not in ('same_scaffold','distinct_nonempty_scaffolds')}
+    return json.dumps(result,ensure_ascii=False,separators=(',',':'),allow_nan=False)

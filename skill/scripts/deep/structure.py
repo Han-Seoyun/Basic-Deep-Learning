@@ -69,6 +69,15 @@ def normalize(data,allowed,catalog, *, repair_figures=False, table_registry=None
     doc=copy.deepcopy(data)
     if not isinstance(doc,dict) or not isinstance(doc.get('sections'),list):
         return doc
+    # Canonicalize only an unambiguous bibliography label. Preserve the
+    # original response, all citations, and any substantive section heading.
+    if doc['sections']:
+        last = doc['sections'][-1]
+        heading = last.get('heading', '')
+        if isinstance(heading, str) and re.fullmatch(
+                r'\s*(?:\d+[.)]?\s*)?(?:참고\s*문헌(?:\s*\(References\))?|References)\s*',
+                heading, re.I):
+            last['heading'] = '참고문헌'
     for s in doc['sections']:
         for table in s.get('tables', []):
             if 'table_id' not in table:
