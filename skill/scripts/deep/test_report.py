@@ -258,7 +258,7 @@ class ReportTests(unittest.TestCase):
             self.assertEqual([v.pt for v in [fmt.line_spacing, fmt.space_before, fmt.space_after]], [15, 3, 6])
             self.assertEqual([doc.styles[n].font.size.pt for n in ['Title', 'Heading 1', 'Caption']], [22, 16, 10])
             self.assertEqual(doc.paragraphs[1].text, '개요 시험')
-            self.assertEqual(doc.sections[0].header.paragraphs[0].text, '20251261한서윤')
+            self.assertTrue(doc.sections[0].header.paragraphs[0].text.endswith('20251261한서윤'))
             self.assertFalse(any(p.paragraph_format.page_break_before for p in doc.paragraphs))
             i = next(i for i,p in enumerate(doc.paragraphs) if p.text == '그림 1. 시험')
             self.assertTrue(doc.paragraphs[i-1].paragraph_format.keep_with_next)

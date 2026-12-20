@@ -199,7 +199,7 @@
     },
     {
       "path": "skill/scripts/deep/report.py",
-      "sha256": "459b54abe3fe32a7136c6029a076821b35141dd4ba4367f6c5e743629858b41b"
+      "sha256": "9b074fe1df378b41555fc6f7bd2258d15ad87cf230275ac6dc068a6bf42a952f"
     },
     {
       "path": "skill/scripts/review_layout.py",
@@ -411,7 +411,7 @@
     },
     {
       "path": "skill/SKILL.md",
-      "sha256": "2785af212e4f6735af9c3c404c3b03320024cbc88d92ca4c1f0ae531de2bf1ad"
+      "sha256": "1a488daef3a36fc6594d8472a24c7378c69a84c13d4ff14d3f255c4d4d1df38c"
     },
     {
       "path": "skill/references/modules/contracts.md",
@@ -443,7 +443,7 @@
     },
     {
       "path": "skill/scripts/deep/test_report.py",
-      "sha256": "03ab206a79c060ab927922365d70144c33ce3d5ace5e233d9c654ccf4e19e279"
+      "sha256": "fb47721a84e9fbb38c8bc93126b75ed0b82729c81dc91c2160588d18fa917062"
     },
     {
       "path": "skill/references/figures.md",
@@ -1263,7 +1263,7 @@
     },
     {
       "path": "skill/assets/report-style.json",
-      "sha256": "226228599c5bdf50ac8ebcdc2f79f729ce71f26de658a7daaa9500352b417c90"
+      "sha256": "1db0df606d5908f3ab5f5b167f4af05d73dd2ee95b6835b7c9c1a534a17129f3"
     },
     {
       "path": "skill/references/deep/experiment_workflow.md",
@@ -1415,7 +1415,7 @@
     },
     {
       "path": "skill/scripts/deep/layout_helpers.py",
-      "sha256": "f82c25c630a110ecef939c741cd86a888d061ed1343f2ab39ba3389af58869ba"
+      "sha256": "aefdec72fe3940f4b7484a64908d06bea68c7613155e3dfc9e2b951f50c41fb9"
     },
     {
       "path": "skill/scripts/deep/test_course_claims.py",
@@ -1423,7 +1423,7 @@
     },
     {
       "path": "skill/scripts/deep/test_layout_helpers.py",
-      "sha256": "e40912538d0d0fca17f31d4bfd56905f0efcf2329639f949ee4fd9568b157781"
+      "sha256": "a5aee9d57f97ed7cb7fb1397f971db87d525c233612884c46e307eaa0fa996aa"
     },
     {
       "path": "skill/scripts/deep/test_semantic_retry.py",

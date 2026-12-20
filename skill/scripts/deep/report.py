@@ -592,7 +592,6 @@ def checkpoint(run, b, result, attempt, target, *, recover=False):
             section.left_margin = section.right_margin = Cm(1.95)
             section.top_margin = section.bottom_margin = Cm(1.87)
             layout = _module('layout_helpers')
-            layout.report_header(section, json.loads((SKILL_ROOT/'assets/report-style.json').read_bytes())['header_right'])
             layout.report_footer(section)
             from docx.oxml import OxmlElement
             for name,size in [('Normal',11),('Title',22),('Heading 1',16),('Caption',10)]:
@@ -639,8 +638,9 @@ def checkpoint(run, b, result, attempt, target, *, recover=False):
                         doc.add_paragraph(item['interpretation']).paragraph_format.keep_together=True
         write(run/'attempts'/str(attempt)/'layout_warning.json',warning)
     doc.core_properties.author='Upstage Solar Mini 4.5'
-    label = '부분 원고 · 응답 중단 또는 형식 오류 · 검증 대기' if recover else '검증 대기 · 제출 승인 전'
-    doc.sections[0].header.paragraphs[0].add_run(label).bold=True
+    label = '부분 원고 · 검증 대기' if recover else '검증 대기 · 제출 승인 전'
+    header_fmt = json.loads((SKILL_ROOT/'assets/report-style.json').read_bytes())
+    _module('layout_helpers').report_header(doc.sections[0], header_fmt, status=label)
     source_hash=digest(run/'attempts'/str(attempt)/'response.json')
     tmp=target.with_suffix(f'.{attempt}.part')
     with tmp.open('xb') as stream:
@@ -1043,7 +1043,7 @@ def compose(run, b, data, hashes, asset_root):
         style.paragraph_format.keep_together = True
         style.paragraph_format.keep_with_next = name != 'Caption'
     doc.styles['Title'].paragraph_format.space_before = Pt(0)
-    layout.report_header(sec, fmt['header_right'])
+    layout.report_header(sec, fmt)
     layout.report_footer(sec)
     opts_path = run / 'layout_options.json'
     opts = json.loads(opts_path.read_text(encoding='utf8')) if opts_path.exists() else {}

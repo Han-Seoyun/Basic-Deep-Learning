@@ -5,18 +5,46 @@ import re
 import unicodedata
 
 
-def report_header(section, label: str) -> None:
-    """Show the student ID and name in the upper-right header on every page."""
+def report_header(section, fmt, *, status: str = "") -> None:
+    """Keep the running title and student ID on one line above a full-width rule."""
     from docx.enum.text import WD_ALIGN_PARAGRAPH
-    from docx.shared import Mm, Pt
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.shared import Mm, Pt, RGBColor
 
     section.header_distance = Mm(10)
     header = section.header.paragraphs[0].clear()
-    header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    header.alignment = WD_ALIGN_PARAGRAPH.LEFT
     header.paragraph_format.space_before = Pt(0)
     header.paragraph_format.space_after = Pt(0)
     header.paragraph_format.line_spacing = Pt(15)
-    header.add_run(label).font.size = Pt(11)
+    title = header.add_run(fmt["header_left"])
+    title.font.size = Pt(10)
+    title.font.bold = True
+    title.font.color.rgb = RGBColor.from_string(fmt["header_title_rgb"])
+    if status:
+        note = header.add_run("   " + status)
+        note.font.size = Pt(9)
+        note.bold = True
+    tab = OxmlElement("w:ptab")
+    tab.set(qn("w:alignment"), "right")
+    tab.set(qn("w:relativeTo"), "margin")
+    tab.set(qn("w:leader"), "none")
+    header.add_run()._r.append(tab)
+    header.add_run(fmt["header_right"]).font.size = Pt(11)
+
+    props = header._p.get_or_add_pPr()
+    old = props.find(qn("w:pBdr"))
+    if old is not None:
+        props.remove(old)
+    border = OxmlElement("w:pBdr")
+    rule = OxmlElement("w:bottom")
+    rule.set(qn("w:val"), "single")
+    rule.set(qn("w:sz"), "4")  # 0.5 pt in eighths of a point
+    rule.set(qn("w:space"), "3")
+    rule.set(qn("w:color"), fmt["header_rule_rgb"])
+    border.append(rule)
+    props.insert_element_before(border, "w:spacing", "w:ind", "w:jc")
 
 
 def report_footer(section) -> None:

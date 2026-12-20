@@ -18,15 +18,24 @@ class LayoutHelperTests(unittest.TestCase):
         doc.add_heading("제목", 0)
         doc.add_paragraph("연구 개요")
         section = doc.sections[0]
+        fmt = json.loads((HERE.parents[1]/"assets/report-style.json").read_bytes())
         for _ in range(2):
-            layout.report_header(section, "20251261한서윤")
+            layout.report_header(section, fmt)
             layout.report_footer(section)
         self.assertFalse(section.different_first_page_header_footer)
         self.assertEqual([p.text for p in doc.paragraphs], ["제목", "연구 개요"])
         header = section.header.paragraphs[0]
-        self.assertEqual(header.text, "20251261한서윤")
-        self.assertEqual(header.alignment, 2)
-        self.assertEqual(header.runs[0].font.size.pt, 11)
+        self.assertEqual(header._p.xpath("./w:r/w:t/text()"), [fmt["header_left"], "20251261한서윤"])
+        self.assertEqual(header.alignment, 0)
+        self.assertEqual(header.runs[0].font.size.pt, 10)
+        self.assertEqual(header.runs[-1].font.size.pt, 11)
+        self.assertEqual(header._p.xpath("./w:r/w:ptab/@w:alignment"), ["right"])
+        self.assertEqual(header._p.xpath("./w:pPr/w:pBdr/w:bottom/@w:val"), ["single"])
+        self.assertEqual(header._p.xpath("./w:pPr/w:pBdr/w:bottom/@w:sz"), ["4"])
+        layout.report_header(section, fmt, status="부분 원고 · 검증 대기")
+        self.assertIn("부분 원고", header.text)
+        self.assertTrue(header.text.endswith("20251261한서윤"))
+        self.assertEqual(len(header._p.xpath("./w:pPr/w:pBdr")), 1)
         footer = section.footer.paragraphs[0]
         self.assertEqual(footer.text, "")
         self.assertEqual(footer.alignment, 2)
@@ -115,7 +124,9 @@ class LayoutHelperTests(unittest.TestCase):
             Image.new("RGB",(20,20),"white").save(png)
             data["sections"][0]["figures"]=[dict(path=png.name,caption="그림 1. 시험",interpretation="검사 자료",after_paragraph=2)]
             doc = report.compose(Path(folder), {"figures": [png.name]}, data, {png.name:report.digest(png)}, Path(folder))
-            self.assertEqual(doc.sections[0].header.paragraphs[0].text, "20251261한서윤")
+            header = doc.sections[0].header.paragraphs[0]
+            self.assertTrue(header.text.startswith("AML 치료 후보 선별을 위한 인간 DHODH 가상 스크리닝"))
+            self.assertTrue(header.text.endswith("20251261한서윤"))
             self.assertFalse(any("20251261한서윤" in p.text for p in doc.paragraphs))
             self.assertEqual(doc.sections[0].footer.paragraphs[0].text, "")
             self.assertEqual(len(doc.inline_shapes),1)
