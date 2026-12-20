@@ -69,6 +69,14 @@ class PrecisionClaimTests(unittest.TestCase):
         self.assertIn("24/26", str(self.errors("AttentiveFP 상위 10%는 24/25이고 EF는 1.204다.")))
         self.assertFalse(self.errors("CNNscore 상위 5개에서 3/5가 기하 검사를 통과했다."))
 
+    def test_stereo_scope_is_local_to_each_count(self):
+        self.assertFalse(self.errors("입체 분석 AttentiveFP pIC50 6 초과 기준 교차 6개다."))
+        self.assertTrue(self.errors("입체 분석 AttentiveFP pIC50 6 초과 기준 교차 5개다."))
+        pair = "입체 분석 ExtraTrees에서 한 이성질체가 pIC50 6을 초과하는 화합물 84개, 모든 이성질체가 6을 초과하는 화합물 82개다."
+        self.assertFalse(self.errors(pair))
+        self.assertTrue(self.errors(pair.replace("82개", "84개")))
+        self.assertTrue(self.errors(pair.replace("84개", "82개")))
+
     def test_stereo_crossing_is_not_above_threshold_count(self):
         self.assertFalse(self.errors("AttentiveFP에서 pIC50 6 기준을 가로지르는 화합물은 6개다."))
         self.assertFalse(self.errors("입체 분석에서 AttentiveFP의 하나 이상 이성질체가 pIC50 6을 넘는 화합물은 125개다."))

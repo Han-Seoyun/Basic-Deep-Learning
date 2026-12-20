@@ -2,7 +2,7 @@
 
 ## 보고서 준비
 
-CPython 3.12.1과 [고정 패키지](../scripts/requirements.txt)를 사용한다. 원본 바이트가 유지되도록 Git의 줄바꿈 변환을 끈다. 프로젝트 루트에 experiment와 skill만 있어도 실행할 수 있다.
+Windows 설치와 OMX 실행은 [환경 준비 안내](windows-omx.md)를 따른다. 기준 PC는 CPython 3.12.1이다. Windows 실행기는 CPython 3.12 x64와 [고정 패키지](../scripts/requirements-windows.lock.txt)를 사용한다. 원본 바이트가 유지되도록 Git의 줄바꿈 변환을 끈다. 프로젝트 루트에 experiment와 skill만 있어도 실행할 수 있다.
 
 보고서 작성 요청은 [첨부 자료로 보고서 재현](../SKILL.md)을 따른다. 다음은 그중 오프라인 준비 단계다.
 

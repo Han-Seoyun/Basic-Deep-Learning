@@ -646,7 +646,10 @@ def check_quantities(blocks, facts, errors):
                 key = re.escape(label).replace("_pIC50", r"(?:\s*예측)?\s*pIC50")
                 if label == "nearest_train_Tanimoto":
                     key = r"Tanimoto(?:\s*similarity|\s*유사도)?"
-                m = re.search(rf"{key}(?:는|은|가|이)?\s*[:=]?\s*([−-]?\d+\.\d+)(?!\d|\s*(?:이상|미만|이하|초과))",
+                # A filter threshold is not a candidate value. Continue looking
+                # for the measured/estimated value in the same sentence.
+                suffix = r"|\s*(?:기준|임계|경계|컷오프|cutoff|threshold)" if label == "nearest_train_Tanimoto" else ""
+                m = re.search(rf"{key}(?:는|은|가|이)?\s*[:=]?\s*([−-]?\d+\.\d+)(?!\d|\s*(?:이상|미만|이하|초과){suffix})",
                               sent, re.I)
                 if (m and label == "nearest_train_Tanimoto"
                         and re.search(r"(?:부모|모체|parent)(?:\s*(?:구조|분자|대비|와의|중앙값?|median|compound))*\s*$",
@@ -891,7 +894,7 @@ def diagnostic_audit(data, facts, citations):
             warnings.append(f"{label} 설명의 문헌 근거와 인용 위치 확인")
     if sections[-1].get("tables") or sections[-1].get("figures"):
         errors.append("참고문헌에 본문 자료 혼입")
-    if facts["final_candidate"]["id"] not in " ".join(sections[-2]["paragraphs"]):
+    if facts["final_candidate"]["id"] not in " ".join(sections[_guard("structure").conclusion_index(sections)]["paragraphs"]):
         errors.append("결론 누락 — 후보 ID")
     if facts["final_candidate"]["canonical_isomeric_SMILES"] not in body:
         errors.append("우선 후보의 입체화학을 포함한 SMILES 누락 또는 불일치")
@@ -1016,15 +1019,31 @@ def check_precision_claims(blocks, facts, errors):
                     continue
                 if re.search(r"가로지|cross|통과\s*여부|판정(?:이|을)?\s*(?:달라|변)", sentence, re.I):
                     continue
-                above = re.search(
-                    r"pIC50\s*6(?:을|를)?\s*(?:초과(?:한|하는)?|넘(?:은|는|는다고)?|이상(?:인)?)"
-                    r"[^\d]{0,20}(\d+)\s*개", sentence, re.I)
-                all_isomers = bool(re.search(r"모든\s*(?:열거된\s*)?(?:입체)?이성질체|all\s+isomers", sentence, re.I))
-                expected = stereo[key]["all_isomers_above_6" if all_isomers else "any_isomer_above_6"]
-                if above and int(above[1]) != int(expected):
-                    errors.append(
-                        f"{where} — {key} pIC50 6 초과 화합물은 "
-                        f"{expected}개이며 threshold crossing과 구분")
+                # Bind quantifiers to individual clauses, not the whole sentence.
+                # A following "all isomers" must not relabel the preceding "any".
+                if len([k for k in model_aliases if k in sentence.casefold()]) > 1:
+                    continue
+                seen_threshold = False
+                for clause in re.split(r"[,;(，](?!\d)", sentence):
+                    explicit = bool(re.search(r"pIC50\s*6\b|pIC50\s*6[을를]", clause, re.I))
+                    if not explicit and not (seen_threshold and re.search(r"이성질체|isomers", clause, re.I)):
+                        continue
+                    seen_threshold |= explicit
+                    above = re.search(
+                        r"(?:pIC50\s*)?6(?:을|를)?\s*(?:초과(?:한|하는)?|넘(?:은|는|는다고)?|이상(?:인)?)"
+                        r"([^\d]{0,20})(\d+)\s*개", clause, re.I)
+                    if not above:
+                        continue
+                    if "교차" in above[1]:
+                        field = "threshold_crossings"
+                    elif re.search(r"모든\s*(?:열거된\s*)?(?:입체)?이성질체|all\s+isomers", clause[:above.end()], re.I):
+                        field = "all_isomers_above_6"
+                    else:
+                        field = "any_isomer_above_6"
+                    if field in stereo[key] and int(above[2]) != int(stereo[key][field]):
+                        scope = {"threshold_crossings":"기준 교차", "all_isomers_above_6":"모든 이성질체 초과",
+                                 "any_isomer_above_6":"하나 이상 이성질체 초과"}[field]
+                        errors.append(f"{where} — {key} pIC50 6 {scope} 화합물은 {stereo[key][field]}개")
             if (stereo_context and re.search(r"우선\s*7개", sentence)
                     and re.search(r"pIC50\s*6(?:을|를)?\s*(?:초과|넘|이상)[^\d]{0,20}0\s*개", sentence)):
                 errors.append(f"{where} — 우선 7개의 pIC50 6 초과 수와 threshold crossing 0개를 구분")
@@ -1106,8 +1125,9 @@ def audit(data, facts, citations):
             if not re.match(rf"^{prefix}\s*{n}\s*[.:]",x["caption"]):
                 warnings.append(f"{prefix} {n} 캡션 번호 불일치")
     priority = facts["final_candidate"]["id"]
-    paragraphs = sections[-2]["paragraphs"]
-    where = f"sections[{len(sections)-2}].paragraphs"
+    idx = _guard("structure").conclusion_index(sections)
+    paragraphs = sections[idx]["paragraphs"]
+    where = f"sections[{idx}].paragraphs"
     if not any(re.search(rf"(?<![A-Za-z0-9]){re.escape(priority)}(?!\d)",s) for s in paragraphs):
         errors.append(f"{where}[0] — 결론 누락 — 최초 조건의 우선 후보 {priority}")
     for i,para in enumerate(paragraphs):

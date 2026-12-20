@@ -87,6 +87,12 @@ def run():
             raise ValueError('Actual Solar packet lacks the verified course contract')
         profile=json.loads((work/'skill/assets/solar-profile.json').read_bytes())
         full='\n'.join(m['content'] for m in req['messages'])
+        if ("실험 과정의 시행착오와 개선 결과" not in req["messages"][-1]["content"]
+                or b["facts"]["course_focus"]["generation"]["docking_coverage"] !=
+                {"standard":259, "supplementary":2, "combined":261, "untested":1}
+                or b["facts"]["course_focus"]["failures"]["filter_failures"]["initial_REINVENT_invalid"] != 53
+                or b["facts"]["course_focus"]["generation"]["invalid"] != 15):
+            raise ValueError("Missing or inconsistent evidence for the post-conclusion experiment note")
         mapping=json.loads((work/'experiment/selection_trace/course_sources.json').read_bytes())
         if set(mapping["tables"]) != table_ids or set(mapping["figures"]) != set(b["figures"]):
             raise ValueError("Course source map differs from the actual Solar registries")
@@ -100,7 +106,12 @@ def run():
         proof = exhibits(fixture,b,mapping,{})
         if not proof["core_matches"] or proof["linked_tables"]!=len(table_ids) or proof["linked_figures"]!=len(b["figures"]):
             raise ValueError("Registered output values cannot be traced to their inputs")
-        if len(full)>60000 or full.count('"candidate_comparison":')!=1:
+        # Budget the post-conclusion docking evidence separately and require exactly
+        # one verbatim copy. Keep the original cap on all remaining input.
+        note = json.dumps(b["facts"]["course_focus"]["generation"], ensure_ascii=False)
+        if full.count(note) != 1 or len(note) > 1200:
+            raise ValueError("Missing, duplicated or oversized docking recovery evidence")
+        if len(full) - len(note) > 60000 or full.count('"candidate_comparison":') != 1:
             raise ValueError('Repeated study records or unbounded author input')
         if (profile['context_window']!='512K' or req['max_tokens']!=profile['draft_tokens']
                 or any(t not in full for t in ('512K','population_audit','B5O','0.723161','논증과 교정의 공통 기준'))

@@ -13,6 +13,9 @@ from pathlib import Path
 import re
 from typing import Any
 
+from runpy import run_path
+conclusion_index = run_path(str(Path(__file__).with_name("structure.py")))["conclusion_index"]
+
 
 def _f(value: float, digits: int = 3) -> str:
     return f"{float(value):.{digits}f}"
@@ -502,7 +505,8 @@ def check_reversed_count(sections, errors, contract):
     expected = contract.get("conclusion_invariants", {}).get("similarity_hits")
     if expected is None:
         return
-    for j, para in enumerate(sections[-2].get("paragraphs", [])):
+    idx = conclusion_index(sections)
+    for j, para in enumerate(sections[idx].get("paragraphs", [])):
         for sent in re.split(r"(?<=[.!?])\s+", para):
             if re.search(r"후속|유사체|Mol2Mol|M2M|가정|변경|바꾸|대안|아니|아닌|대조|다른\s*목적", sent, re.I):
                 continue
@@ -510,4 +514,4 @@ def check_reversed_count(sections, errors, contract):
                 r"Pareto(?:를)?\s*(?:우선|먼저|선적용)[^.!?]{0,16}?유사도\s*"
                 r"(?:기준|필터)?\s*(?:적용)?\s*(?:후|뒤|결과|에서|한 결과)\s*(\d+)\s*개", sent, re.I)
             if claimed and int(claimed[1]) != expected:
-                errors.append(f"sections[{len(sections)-2}].paragraphs[{j}] — 최초 Pareto 우선 후 유사도 적용은 {expected}개")
+                errors.append(f"sections[{idx}].paragraphs[{j}] — 최초 Pareto 우선 후 유사도 적용은 {expected}개")

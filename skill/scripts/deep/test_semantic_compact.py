@@ -20,13 +20,29 @@ class CompactSemanticPacketTests(unittest.TestCase):
                        'citations':{'source':'https://example.test'},
                        'evidence':json.dumps(evidence,ensure_ascii=False)}
 
+    def test_experiment_note_is_reviewed_separately_from_conclusion(self):
+        self.data["sections"].extend([
+            {"heading":"결론", "paragraphs":["후보 판단"]},
+            {"heading":"실험 과정의 시행착오와 개선 결과", "paragraphs":["보충 계산"]},
+            {"heading":"참고문헌", "paragraphs":["[1]"]}])
+        self.bundle["facts"]["course_focus"] = {"failures":{"filter_failures":{"initial_REINVENT_invalid":53}},
+                                               "generation":{"invalid":15}}
+        for retry in (False, True):
+            packet = gate.request_for(self.bundle,self.data,
+                dict(pages=[dict(number=1)],failures=[],placements=[]), retry=retry)
+            data = json.loads(packet["messages"][1]["content"])
+            self.assertEqual(data["claims"]["sections[1].paragraphs[0]"],"후보 판단")
+            self.assertEqual(data["claims"]["sections[2].paragraphs[0]"],"보충 계산")
+            self.assertEqual(data["basis"]["experiment_note"]["generation"]["invalid"],15)
+
     def test_packet_sends_only_decision_scope_after_measurement(self):
         self.data['sections'].append({'heading':'참고문헌','paragraphs':['[1]']})
         page = dict(pages=[dict(number=1),dict(number=2)],failures=[],
                     placements=[dict(number=1,page=1,caption_page=1,interpretation_page=1),
                                 dict(number=1,page=1,caption_page=2,data_row_pages=[1,2])])
         request=gate.request_for(self.bundle,self.data,page)
-        self.assertGreater(request['max_tokens'], 16384)
+        self.assertGreater(request['max_tokens'], 40960)  # both smaller ceilings exhausted by reasoning
+        self.assertIn('Make one pass', request['messages'][0]['content'])
         self.assertGreater(gate.request_for(self.bundle,self.data,page,retry=True)['max_tokens'],request['max_tokens'])
         packet=json.loads(request['messages'][1]['content'])
         self.assertNotIn('manuscript',packet)

@@ -8,6 +8,9 @@ import sys
 
 SOURCE_MAP = "experiment/selection_trace/course_sources.json"
 
+from runpy import run_path
+conclusion_index = run_path(str(Path(__file__).parent / "deep/structure.py"))["conclusion_index"]
+
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -83,7 +86,7 @@ def exhibits(data, bundle, mapping, page):
     facts = bundle["facts"]
     lead = facts["final_candidate"]["id"]
     trace = facts["course"]["candidate_trace"]
-    conclusion = " ".join(data["sections"][-2]["paragraphs"])
+    conclusion = " ".join(data["sections"][conclusion_index(data["sections"])]["paragraphs"])
     mentioned = bool(re.search(r"(?<![A-Za-z0-9])"+re.escape(lead)+r"(?![A-Za-z0-9])",conclusion))
     ids = [str(r[0]) for r in registry.get("candidates",{}).get("rows",[])]
     core = ("initial","followup","candidates")

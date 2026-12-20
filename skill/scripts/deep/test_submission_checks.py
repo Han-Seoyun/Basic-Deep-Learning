@@ -72,6 +72,13 @@ class CheckTests(unittest.TestCase):
                 self.data["sections"][0]["figures"][0]["interpretation"] = phrase
                 self.check_result(label)
 
+    def test_similarity_cutoff_does_not_mask_candidate_score(self):
+        for value, wrong in [("0.4054", False), ("0.4321", True)]:
+            errors = []
+            qa.check_quantities([("결과", f"Tanimoto 0.40 기준을 적용한 CHEMBL4931814의 학습 Tanimoto는 {value}다.")],
+                                self.facts, errors)
+            self.assertEqual(bool(errors), wrong)
+
     def test_parent_similarity_and_priority_words_have_different_scopes(self):
         errors = []
         qa.check_quantities([("결과", "CHEMBL4931814를 입력으로 한 부모 중앙 Tanimoto 0.660714이다.")],

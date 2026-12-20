@@ -319,7 +319,7 @@ def validate_submission(data, allowed):
         sections = data['sections']
         if len(sections) < 3 or sections[-1]['heading'].strip() != '참고문헌':
             raise ValueError('Missing final references section')
-        last = sections[-2]
+        last = sections[structure.conclusion_index(sections)]
         conclusion = ' '.join(last['paragraphs'] + [f['interpretation'] for f in last.get('figures', [])])
         if 'CHEMBL4931814' not in conclusion:
             raise ValueError('Missing evidence-backed priority in final discussion')
@@ -406,7 +406,14 @@ def build_request(b, *, reduced=False):
         final_rules += (
             "\n교안 적용. course_focus.target은 문헌과, course.candidate_trace는 initial·candidates·Mol2Mol 원구조와 연결한다. "
             "failures와 generation을 근거로 행·state·pose·모화합물을 구분한다. 보충 docking과 평가 불가의 처리 결과를 짚는다. "
-            "개요와 결론의 조건부 우선 후보, 대안, 확장 결과가 일치하는지 확인한다.")
+            "개요와 결론의 조건부 우선 후보, 대안, 확장 결과가 일치하는지 확인한다. "
+            "마지막 세 sections의 heading은 순서대로 결론, 실험 과정의 시행착오와 개선 결과, 참고문헌이다. "
+            "가운데 절은 paragraphs에 짧은 평서문 한 문단만 쓰고 tables·figures는 빈 배열로 둔다. "
+            "course_focus.generation에서 표준 도킹으로 평가하지 못한 세 구조, 원래 SMILES로 보충한 두 ID, "
+            "남은 한 ID의 제외 원인과 전후 평가 범위를 연결한다. 개선된 것은 평가 범위다. "
+            "실패 원인 추정, 성공률을 효능 개선으로 해석하는 표현, 같은 설명의 결과 절 반복을 피한다. "
+            "초기 prior 무효와 후속 Mol2Mol 무효 및 ChEMBL 입력 실패는 각각 별도 실행이다. "
+            "최초 PoseBusters 전체와 그중 Pareto 부분집합을 구분하며 CYP 억제 점수가 높은 것을 우선 근거로 삼지 않는다.")
     if b.get('required_figures'):
         final_rules += ('\n아래 그림을 각각 한 번씩 figures 배열에 넣는다. 계산 비용 문단 뒤 resource_profile, '
                         '적용 범위 문단 뒤 domain_validation을 배치하고 캡션과 해석을 모두 쓴다. '
@@ -879,6 +886,16 @@ def generate(b, harness_run=None, resume=None):
         feedback = json.loads((run/'revision_feedback.json').read_bytes())
     pending = os.environ.get('DHODH_PENDING_DOCX')
     request, result, data = validated_response(b, key, run, Path(pending) if pending else None, feedback)
+    persist_checked_run(b, run, request, result, data, harness_run, resume, feedback)
+
+
+def persist_checked_run(b, run, request, result, data, harness_run, resume, feedback):
+    """Bind only a verified Solar response to the layout and final-review stage."""
+    history = json.loads((run/'attempt_history.json').read_bytes())
+    last = run/'attempts'/str(len(history))
+    if not history[-1]['passed'] or data != replay_document(last,b):
+        raise ValueError('No verified Solar manuscript to render')
+    _module('semantic_gate').verify_archive(b, data, last, history[-1]['hashes'])
     write(run / 'editorial_review.json', editorial_review(data))
     # Snapshot figures so future source changes cannot silently change this run.
     for relative in b['figures']:
@@ -1059,6 +1076,9 @@ def compose(run, b, data, hashes, asset_root):
         heading = doc.add_heading(s['heading'], level=1)
         heading.paragraph_format.page_break_before = number in breaks
         elements=list(checks.flow(s))
+        if s['heading'] == structure.EXPERIMENT_NOTE:
+            heading.paragraph_format.keep_with_next = True
+            heading.paragraph_format.page_break_before = False
         for pos,(kind,idx,item) in enumerate(elements):
             if kind == 'paragraphs':
                 para = doc.add_paragraph(item)
@@ -1069,6 +1089,8 @@ def compose(run, b, data, hashes, asset_root):
                     para.paragraph_format.space_before = Pt(0)
                     para.paragraph_format.space_after = Pt(3)
                     para.paragraph_format.widow_control = False
+                if s['heading'] == structure.EXPERIMENT_NOTE:
+                    para.paragraph_format.keep_together = True
                 if '결론' in s['heading'] and len(item)<=450:
                     para.paragraph_format.keep_together=True
                     if pos+1<len(elements) and elements[pos+1][0]=='paragraphs' and len(item)+len(elements[pos+1][2])<=640:

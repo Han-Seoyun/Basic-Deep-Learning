@@ -6,6 +6,20 @@ CITE = re.compile(r'\[(\d+(?:\s*,\s*\d+)*)\]')
 REF = re.compile(r'^\[(\d+)\](\s+.+)$')
 
 
+EXPERIMENT_NOTE = "실험 과정의 시행착오와 개선 결과"
+
+
+def conclusion_index(sections):
+    """Find the scientific conclusion in both old and new report layouts."""
+    for i in range(len(sections) - 2, -1, -1):
+        if re.search(r"결론", sections[i].get("heading", "")):
+            return i
+    i = len(sections) - 2
+    if i > 0 and EXPERIMENT_NOTE in sections[i].get("heading", ""):
+        return i - 1
+    return i
+
+
 def _fields(data):
     """Yield mutable parent/key pairs in rendered order, excluding bibliography."""
     if 'overview' in data:
@@ -78,6 +92,15 @@ def normalize(data,allowed,catalog, *, repair_figures=False, table_registry=None
                 r'\s*(?:\d+[.)]?\s*)?(?:참고\s*문헌(?:\s*\(References\))?|References)\s*',
                 heading, re.I):
             last['heading'] = '참고문헌'
+            # Preserve only Solar-authored prose. Move a text-only note as a unit.
+            notes = [s for s in doc['sections'][:-1] if isinstance(s, dict) and
+                     re.fullmatch(r"(?:\d+[.)]?\s*)?실험\s*과정의\s*시행착오와\s*개선\s*결과",
+                                  str(s.get("heading", "")).strip())]
+            if len(notes) == 1 and not notes[0].get("tables") and not notes[0].get("figures"):
+                note = notes[0]
+                note['heading'] = EXPERIMENT_NOTE
+                doc['sections'].remove(note)
+                doc['sections'].insert(-1, note)
     for s in doc['sections']:
         for table in s.get('tables', []):
             if 'table_id' not in table:

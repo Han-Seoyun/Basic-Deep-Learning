@@ -5,6 +5,9 @@ import hashlib
 import json
 import re
 
+from runpy import run_path
+conclusion_index = run_path(str(Path(__file__).parent / "deep/structure.py"))["conclusion_index"]
+
 
 def read(path):
     return json.loads(path.read_bytes())
@@ -25,7 +28,7 @@ def verify(folder,record,profile):
         return False,False
     doc=read(run/'document.json')
     inv=read(run/'bundle.json')['facts']['science_contract']['conclusion_invariants']
-    conclusion=' '.join(doc['sections'][-2]['paragraphs']).replace(',','')
+    conclusion=' '.join(doc['sections'][conclusion_index(doc['sections'])]['paragraphs']).replace(',','')
     decision=read(run/'final_decision.json')
     response=read(run/'final_response.json')
     first=response['choices'][0]

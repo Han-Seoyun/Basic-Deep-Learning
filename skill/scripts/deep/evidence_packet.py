@@ -91,14 +91,22 @@ def course_focus(trace):
     target = trace["target_and_structure"]
     failures = trace["failures_and_exclusions"]
     generated = trace["mol2mol_evaluation"]
+    exceptions = generated["dock_exceptions"]
+    extra = sum(r["dock_status"] == "supplement_original_SMILES" for r in exceptions)
+    total = generated["evaluation_counts"]["dock_available"]["molecules"]
     return {
         "target": {k:target[k] for k in ("disease", "target", "action", "uniprot", "species",
                                         "pdb", "chain", "mutation", "resolution_A", "reference_ligand")},
         "failures": {
-            **{k:failures[k] for k in ("rule", "input_failure_messages", "preparation_exclusion_reasons")},
+            **{k:failures[k] for k in ("rule", "input_failure_messages", "preparation_exclusion_reasons", "filter_failures")},
             "sanitization": {k:v for k,v in failures["gnina_sanitization"].items() if k != "state_ids"},
         },
-        "generation": {k:generated[k] for k in ("parent","criteria","dock_exceptions","evaluation_counts")},
+        "generation": {
+            **{k:generated[k] for k in ("parent","criteria","dock_exceptions","evaluation_counts",
+                                         "requested","valid","invalid","unique_nonparent")},
+            "docking_coverage": {"standard":total-extra, "supplementary":extra,
+                                 "combined":total, "untested":generated["unique_nonparent"]-total},
+        },
     }
 
 

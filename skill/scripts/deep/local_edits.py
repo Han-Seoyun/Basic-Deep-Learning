@@ -50,6 +50,9 @@ def _registered_support(bundle, findings, originals=()):
     contract = bundle['facts']['science_contract']
     support = {'science_contract': contract}
     context = errors + ' ' + ' '.join(str(v) for v in originals)
+    if re.search(r'시행착오|보충|무효|MMFF|SMILES|M2M_01|GNINA 정제', context, re.I):
+        focus = bundle['facts'].get('course_focus', {})
+        support['experiment_note'] = {k:focus[k] for k in ('failures','generation') if k in focus}
     # Keep a correction scoped to the numerical relation in the feedback.
     details = bundle['facts'].get('decision_evidence', {})
     groups = {'scaffold_units': r'scaffold|부모|골격',
