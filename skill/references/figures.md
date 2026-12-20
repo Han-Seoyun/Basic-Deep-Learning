@@ -4,7 +4,7 @@
 
 ## 오프라인 재현
 
-skill/과 experiment/가 있는 디렉터리에서 `python skill/scripts/figures.py`를 실행한 다음 `python skill/scripts/check_figures.py`를 실행한다. 두 번째 명령은 임시 저장소에서 다시 렌더링한 결과를 PNG 4개 및 index.json과 비교하고 공개 수치를 검사한다. CPython 3.12.1과 skill/scripts/requirements.txt의 버전을 사용한다. 한국어 차트 글꼴은 `C:/Windows/Fonts/malgun.ttf`의 맑은 고딕으로 고정한다. 체크아웃 시 원본 바이트를 보존한다. 장비, 글꼴 래스터라이저 또는 패키지가 달라지면 PNG 해시도 바뀔 수 있으므로 기준 파일을 교체하기 전에 차이를 검토한다.
+skill/과 experiment/가 있는 디렉터리에서 `python skill/scripts/figures.py`를 실행한 다음 `python skill/scripts/check_figures.py`를 실행한다. 두 번째 명령은 임시 저장소에서 다시 렌더링한 결과를 PNG 4개 및 index.json과 비교하고 공개 수치를 검사한다. CPython 3.12.1과 skill/scripts/requirements-windows.lock.txt의 버전을 사용한다. 한국어 차트 글꼴은 `C:/Windows/Fonts/malgun.ttf`의 맑은 고딕으로 고정한다. 체크아웃 시 원본 바이트를 보존한다. 장비, 글꼴 래스터라이저 또는 패키지가 달라지면 PNG 해시도 바뀔 수 있으므로 기준 파일을 교체하기 전에 차이를 검토한다.
 
 모든 PNG와 index.json은 experiment/figures/dhodh/에 있다. 별도 표기가 없는 아래 입력 이름은 experiment/research_analysis/ 기준이다. 함수는 skill/scripts/figures.py에 있다. UTF-8 CSV를 읽고, 비어 있지 않은 고유 키를 요구하며, 키 오름차순으로 정렬하고 유한하지 않은 플롯 수치를 거부한다. 행을 대치하거나 조용히 버리지 않는다. 모화합물 열은 id를 기준으로 experiment/integrity_20261213/parent_scores_valid.csv와 일치시킨다. 포즈 조인에는 best_state_id를 유지한다. index 입력에는 원본과 코드의 SHA-256을 기록한다. Solar는 이미지 픽셀 대신 파일 설명을 받으므로 수치는 index.summary를 사용한다.
 

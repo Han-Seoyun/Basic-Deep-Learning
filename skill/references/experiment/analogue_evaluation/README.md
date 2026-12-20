@@ -42,7 +42,7 @@ python -B skill/scripts/analogue_figures.py
 | 3 | `python skill/scripts/analogue_prepare.py` 다음 `python skill/scripts/analogue_supplement.py` | Python 3.12, RDKit 2025.9.6, dimorphite-dl 2.1.0, pandas, NumPy |
 | 4 | `python skill/scripts/analogue_dock.py` 다음 `python skill/scripts/analogue_dock.py 3` | Docker, NVIDIA GPU, 스크립트에 고정한 GNINA 이미지와 상자, CPU 4개씩 표준 3개 배치 및 별도 배치 |
 | 5 | `python skill/scripts/analogue_poses.py` | PoseBusters 0.6.5 dock, RDKit 2026.3.6, pandas. 새 추론 시 이전 qc_cache를 재사용하지 않는다. |
-| 6 | `python skill/scripts/analogue_summary.py` 다음 위 검증·그림 명령 | skill/scripts/requirements.txt 사용 |
+| 6 | `python skill/scripts/analogue_summary.py` 다음 위 검증·그림 명령 | skill/scripts/requirements-windows.lock.txt 사용 |
 
 ## 그림 생성
 

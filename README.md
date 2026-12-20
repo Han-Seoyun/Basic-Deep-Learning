@@ -2,6 +2,8 @@
 
 [제출 보고서](report/딥러닝_최종보고서_20251261한서윤.docx) · [재현 스킬](skill/SKILL.md) · [실험 근거](experiment/) · [Windows 설치와 문제 해결](skill/references/windows-omx.md)
 
+[기본 Python 패키지](requirements.txt)는 저장소 최상위에 있다. 기존 Python 3.12 가상환경에서는 `python -m pip install -r requirements.txt`로 설치한다. Windows 자동 설치는 [독립 설치 목록](skill/scripts/requirements-windows.lock.txt)에 고정된 기본 패키지와 하위 의존성을 함께 설치하므로 두 방법을 모두 실행할 필요가 없다.
+
 ## Windows에서 처음 실행하기
 
 기존 보고서를 입력에서 제외하고 `skill`과 `experiment`로 한국어 DOCX를 새로 만든다. Oh-My-Codex(OMX)가 실행을 맡고 Upstage Solar Mini 4.5 MAX가 작성·교정·최종 판정을 맡는다. GPU나 모델 재학습은 필요하지 않다.
@@ -9,7 +11,7 @@
 **사전 준비** 64비트 Windows PowerShell, Git과 비공개 저장소 접근 권한, WinGet, Codex 로그인 수단, 본인의 Upstage API 키와 사용 한도가 필요하다. 처음 두 줄은 이미 복제한 경우 생략하고 저장소 루트로 이동한다.
 
 ~~~powershell
-git clone https://github.com/han-seo-yun/Basic-Deep-Learning.git
+git clone https://github.com/Han-Seoyun/Basic-Deep-Learning.git
 Set-Location Basic-Deep-Learning
 powershell.exe -NoProfile -File .\skill\scripts\windows.ps1 -Action Check
 powershell.exe -NoProfile -File .\skill\scripts\windows.ps1 -Action Install -ConfigureOmx

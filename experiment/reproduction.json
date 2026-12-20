@@ -194,10 +194,6 @@
       "sha256": "a3eab49c01530e6203304ab150d5be18f706ef92f332e2c7e71f85ade3171ba1"
     },
     {
-      "path": "skill/scripts/requirements.txt",
-      "sha256": "bb122461cd38daaffad646f1e8ffd46207fd95e1c7780803a31a60dffde909f6"
-    },
-    {
       "path": "skill/scripts/deep/report.py",
       "sha256": "7d780e141f36b59335f99fb9aa93659f055e4af40ccf196bdae2264678d1e28b"
     },
@@ -251,7 +247,7 @@
     },
     {
       "path": "skill/references/experiment/analogue_evaluation/README.md",
-      "sha256": "bd2ea0e7cad6106eff82a24407e6e67f5193d014381452f5ec70d3148e38cca6"
+      "sha256": "071f1107277fe8e1801aec652d2c747a2033b4684e5d402cd7853e41df051572"
     },
     {
       "path": "experiment/analogue_evaluation/analogue_results.csv",
@@ -411,7 +407,7 @@
     },
     {
       "path": "skill/SKILL.md",
-      "sha256": "42692bf1ee2f5af3fd934c4af0eee4cf25b5cb9d6fc911a01d5818e6734c0961"
+      "sha256": "497652e0868c2ede53c2180efcfd0906a9fe9e06708e62a161af576f6b59ebf6"
     },
     {
       "path": "skill/references/modules/contracts.md",
@@ -447,7 +443,7 @@
     },
     {
       "path": "skill/references/figures.md",
-      "sha256": "b8b74279e2b214f4a8b0e1d37afe5b2f803cc7203af4e16a719da7a94cd900da"
+      "sha256": "7d16c7e6c81aa77873f6a148a0cb3f512277233f25f54604706f5e667a6c068b"
     },
     {
       "path": "skill/references/deep/readiness.md",
@@ -1571,7 +1567,7 @@
     },
     {
       "path": "skill/scripts/test_skill_integrity.py",
-      "sha256": "691a21970ba622fe5222f01fc7fe9ff2855f179d6eaa0ec1e96e65c1322e8c06"
+      "sha256": "5a7b0a9e6c5e30e51f792f9e1db0a47b5c6d6c6f40dd122148c475ed7ee83079"
     },
     {
       "path": "skill/assets/opencode.json",
@@ -1587,7 +1583,7 @@
     },
     {
       "path": "skill/references/experiment/README.md",
-      "sha256": "f0172957a8c662cd22b2c56f6d359e496ec1b166f6e618c1303b98bc49ec58ef"
+      "sha256": "9dd8d957374c97924567efdbf7c67bee6a6b06408b960c5154cb3a545672cf54"
     },
     {
       "path": "skill/references/experiment/audit/project_audit.md",
@@ -1983,11 +1979,11 @@
     },
     {
       "path": "skill/references/windows-omx.md",
-      "sha256": "14795a01dabe4eae78afb63fdbf1a468d3cd58abb9659c5a64345727f254051d"
+      "sha256": "c6cce2b08ee4a91e1c6b3335cccd50c4a71d611d626841361354623a5dd85016"
     },
     {
       "path": "skill/scripts/requirements-windows.lock.txt",
-      "sha256": "bfc4bf1dc89451745823510c3231f55580539cab2056d836dc1acfc9328922f2"
+      "sha256": "168c997ec997d9f97439fbee8f966c6be9d9c7fd9d1032aed71248eea70d7902"
     },
     {
       "path": "skill/scripts/windows.ps1",
@@ -1995,7 +1991,7 @@
     },
     {
       "path": "skill/scripts/windows_ready.py",
-      "sha256": "229ca7288c105393fc3dc6ff1c9422a6da7ff5bb1d4aa3f7c18c840dd4475664"
+      "sha256": "5056c9ccfbe961409e978b08b627b557570392908240aa9ba6984980dfb51c82"
     }
   ],
   "workflow": "skill/SKILL.md"

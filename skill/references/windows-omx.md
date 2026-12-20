@@ -15,7 +15,7 @@ winget install --id Git.Git --exact --source winget
 이미 복제했다면 해당 폴더로 이동한다. 아래의 D 드라이브는 예시다. 이후 명령은 모두 저장소 루트에서 실행한다.
 
 ~~~powershell
-git clone https://github.com/han-seo-yun/Basic-Deep-Learning.git D:\DL
+git clone https://github.com/Han-Seoyun/Basic-Deep-Learning.git D:\DL
 Set-Location D:\DL
 $env:DHODH_WINDOWS_HOME = 'D:\DL-runtime'
 powershell.exe -NoProfile -File .\skill\scripts\windows.ps1 -Action Check
@@ -34,7 +34,7 @@ powershell.exe -NoProfile -File .\skill\scripts\windows.ps1 -Action Install -Con
 |---|---|---|
 | Git for Windows | Git.Git | 비공개 저장소를 복제할 권한 |
 | Python | Python.Python.3.12 | CPython 3.12 x64, venv와 pip 포함. 기준 PC는 3.12.1 |
-| Python 패키지 | [Windows 버전 목록](../scripts/requirements-windows.lock.txt) | [직접 의존성](../scripts/requirements.txt) 8개와 하위 의존성 11개. 바이너리 배포본만 설치 |
+| Python 패키지 | [Windows 버전 목록](../scripts/requirements-windows.lock.txt) | 저장소 최상위 requirements.txt의 직접 의존성 8개와 하위 의존성 11개를 모두 포함한다. skill과 experiment만 있어도 설치할 수 있다. 바이너리 배포본만 설치 |
 | Node.js와 npm | OpenJS.NodeJS.LTS | OMX용 20 이상. 기준 PC의 Node.js는 24.18.0 |
 | Codex CLI | @openai/codex@0.179.0 | 에이전트 실행과 로그인. [Windows 안내](https://developers.openai.com/codex/windows/) |
 | Oh-My-Codex | oh-my-codex@0.21.3 | [공식 저장소](https://github.com/Yeachan-Heo/oh-my-codex). Windows에서는 대화형 direct 모드를 사용한다. tmux와 WSL이 필요 없는 경로이며 공식 프로젝트는 네이티브 Windows 지원이 제한적임을 알린다. |

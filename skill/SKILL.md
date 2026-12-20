@@ -10,7 +10,7 @@ description: 딥러닝 기말 프로젝트의 AML·DHODH 가상 스크리닝 결
 1. GitHub 링크를 받으면 깨끗한 사본에서 이 파일이 있는 `skill`과 그 옆의 `experiment`를 찾는다. 두 폴더의 공통 부모가 실행 루트다. 압축파일도 같은 구조를 유지한다. 기존 `report`, 상위 폴더, 이전 대화와 다른 연구 자료는 입력에서 제외한다.
 2. 자연어로 작성이나 재현을 요청하면 [재현 모듈](scripts/reproduce.py)의 generate 기능으로 준비부터 DOCX 전달까지 한 번에 실행한다. 예를 들어 “이 저장소의 스킬을 읽고 보고서를 작성하라. 근거를 추적할 수 없는 결과는 추가하지 마라.”라는 요청에 적용한다. 특정 문구에 의존하지 않는다. 열람·검토·준비만 요청하면 유료 호출과 원고 생성을 하지 않는다.
 3. 호스트는 실행과 파일 전달을 담당한다. 원고 작성, 교정, 과학 검토, 최종 판정은 아래 모델만 맡는다. 호스트나 다른 AI가 원고를 쓰거나 고치거나 승인하지 않는다. [과제 원문](references/과제원문.md)은 초기 공지다. 실행 모델은 제출자가 전달한 최신 허용 범위에서 선택한 [고정 설정](assets/solar-profile.json)을 따른다.
-4. [의존성](scripts/requirements.txt)과 실행 권한을 확인한다. 실제 생성에는 유료 호출 권한과 실행 프로세스의 `UPSTAGE_API_KEY`가 필요하다. 인증값은 채팅·파일·로그에 남기지 않는다. 환경이 부족하면 해당 단계와 사유를 알리고 대필하지 않는다. 기본 호스트는 Oh-My-Codex(OMX) CLI다. OMX와 범용 에이전트는 이 파일을 직접 읽는다. OpenCode 사용 시에만 [선택 구성](assets/opencode.json)을 OPENCODE_CONFIG 환경 변수로 지정한다.
+4. 저장소 최상위의 requirements.txt 또는 [Windows 독립 설치 목록](scripts/requirements-windows.lock.txt)과 실행 권한을 확인한다. 실제 생성에는 유료 호출 권한과 실행 프로세스의 `UPSTAGE_API_KEY`가 필요하다. 인증값은 채팅·파일·로그에 남기지 않는다. 환경이 부족하면 해당 단계와 사유를 알리고 대필하지 않는다. 기본 호스트는 Oh-My-Codex(OMX) CLI다. OMX와 범용 에이전트는 이 파일을 직접 읽는다. OpenCode 사용 시에만 [선택 구성](assets/opencode.json)을 OPENCODE_CONFIG 환경 변수로 지정한다.
 
 ### Windows와 Oh-My-Codex에서 실행
 

@@ -48,7 +48,7 @@ GNN 시험 RMSE 약 1.05 pIC50는 여전히 큰 오차다. ECFP ExtraTrees가 �
 
 | 범위 | 환경 | 제출 재현에서의 역할 |
 |---|---|---|
-| 보고서·저장 결과 검산 | `skill/scripts/requirements.txt` | 기본 경로. `skill`과 `experiment`만 사용한다. |
+| 보고서·저장 결과 검산 | `skill/scripts/requirements-windows.lock.txt` | 기본 경로. `skill`과 `experiment`만 사용한다. |
 | AttentiveFP 재학습 | `skill/scripts/gnn-requirements.lock.txt` | 선택적 원시 재계산. 별도 Python 환경에서 실행한다. |
 | Mol2Mol 재생성 | `skill/scripts/mol2mol-requirements.txt` | 선택적 원시 재계산. 저장 prior와 명시한 REINVENT4 환경을 사용한다. |
 | ChemBERTa·Chemprop·DataSAIL·PoseBusters·ProLIF | `research_analysis/ENVIRONMENT.md`와 각 실험 README | 선택적 추가 실험. 필요한 패키지를 활성 환경에 설치하거나 `DHODH_LOCAL_RUNTIME`으로 전용 번들 위치를 명시한다. |

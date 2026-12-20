@@ -8,6 +8,20 @@ import unittest
 import skill_integrity as integrity
 
 
+class DependencyLayoutTests(unittest.TestCase):
+    def test_windows_lock_is_self_contained_and_matches_root(self):
+        folder = Path(__file__).resolve().parent
+        lines = (folder / "requirements-windows.lock.txt").read_text(encoding="utf-8").splitlines()
+        pins = [line for line in lines if line and not line.startswith("#")]
+        self.assertTrue(pins and all("==" in line and not line.startswith("-") for line in pins))
+        self.assertEqual(len(pins), len({line.split("==")[0] for line in pins}))
+        direct = folder.parents[1] / "requirements.txt"
+        if direct.exists():  # The two-folder submission deliberately omits the root.
+            for line in direct.read_text(encoding="utf-8").splitlines():
+                if line and not line.startswith("#"):
+                    self.assertIn(line, pins)
+
+
 class SkillIntegrityTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

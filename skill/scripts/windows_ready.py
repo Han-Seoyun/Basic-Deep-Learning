@@ -16,12 +16,12 @@ ROOT = HERE.parents[1]
 
 def expected_versions():
     versions = {}
-    for name in ("requirements.txt", "requirements-windows.lock.txt"):
-        for line in (HERE / name).read_text(encoding="utf-8").splitlines():
-            if not line.strip() or line.startswith(("#", "-r ")):
-                continue
-            package, version = line.split(";")[0].split("==")
-            versions[package] = version
+    lock = HERE / "requirements-windows.lock.txt"
+    for line in lock.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        package, version = line.split(";")[0].split("==")
+        versions[package] = version
     return versions
 
 
